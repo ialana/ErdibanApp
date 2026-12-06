@@ -23,6 +23,16 @@
             android:textSize="26sp" />
 
         <TextView
+            android:id="@+id/about_based_on"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:autoLink="web"
+            android:gravity="center"
+            android:text="@string/about_based_on"
+            android:textColor="@color/fg_default_low" />
+
+        <TextView
             android:id="@+id/about_version_title"
             style="?android:attr/listSeparatorTextViewStyle"
             android:layout_width="match_parent"

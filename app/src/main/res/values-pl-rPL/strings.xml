@@ -5,7 +5,7 @@
   <string name="action_create_bill">Nowy rachunek</string>
   <string name="action_settings">Ustawienia aplikacji</string>
   <string name="action_projects">Ptojekty</string>
-  <string name="action_scan_qrcode">Zeskanuj kod QRCode z Cospend/MoneyBuster</string>
+  <string name="action_scan_qrcode">Zeskanuj kod QRCode z Cospend/Erdibanapp</string>
   <string name="action_add_project">Dodaj projekt</string>
   <string name="action_save_bill">Zapisz rachunek</string>
   <string name="action_edit_project">Edytuj projekt</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Lokalny</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Zeskanuj kod QR MoneyBustera</string>
+  <string name="new_project_scan">Zeskanuj kod QR Erdibanappa</string>
   <string name="todo_join">Dołącz do istniejącego projektu</string>
   <string name="todo_join_label">Dołącz</string>
   <string name="todo_create_label">Utwórz</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Działa tylko wtedy, gdy anonimowe tworzenie projektu jest dozwolone w instancji</string>
   <string name="setting_email_long">E-mail kontaktowy</string>
   <string name="setting_email">E-mail (zdalny)</string>
-  <string name="project_added_success">Projekt pomyślnie dodany do MoneyBuster</string>
+  <string name="project_added_success">Projekt pomyślnie dodany do Erdibanapp</string>
   <string name="action_search">Szukaj</string>
   <string name="action_search_in_project">Search in %s</string>
   <string name="simple_error">Błąd</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Ładowanie</string>
   <string name="simple_remove">Usuń</string>
   <string name="sync_error_dialog_title">Synchronizacja projektu nie powiodła się</string>
-  <string name="sync_error_dialog_full_content">Synchronization with project %1$s failed. Error message:\n\n%2$s\n\nThe associated remote project might not exist anymore. If so, you could remove this project from MoneyBuster.</string>
+  <string name="sync_error_dialog_full_content">Synchronization with project %1$s failed. Error message:\n\n%2$s\n\nThe associated remote project might not exist anymore. If so, you could remove this project from Erdibanapp.</string>
   <string name="error_maintenance_mode">The Nextcloud instance is probably in maintenance mode</string>
   <string name="error_400">400 Bad request</string>
   <string name="error_401">401 Unauthorized</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Add</string>
   <string name="simple_edit_bill">Edytuj rachunek</string>
   <string name="simple_new_bill">Nowy rachunek</string>
-  <string name="simple_add_project">Dodaj projekt w MoneyBuster</string>
+  <string name="simple_add_project">Dodaj projekt w Erdibanapp</string>
   <string name="simple_edit_project">Edytuj projekt</string>
   <string name="simple_about">O</string>
   <string name="share_impossible">Nie można udostępnić tego projektu</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Utwórz rachunek</string>
   <string name="settle_bill_what">Rachunek rozliczeniowy</string>
   <string name="simple_stats_share">Udostępnij statystyki</string>
-  <string name="simple_share_share">Udostępnij link MoneyBuster</string>
+  <string name="simple_share_share">Udostępnij link Erdibanapp</string>
   <string name="action_bill_deleted">Rachunek usunięty</string>
   <string name="action_bill_restored">Rachunek przywrócony</string>
   <string name="action_undo">Cofnij</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Zdalne operacje na projektach wymagają łączności sieciowej</string>
   <string name="member_edit_weight_error">Waga użytkownika jest nieprawidłowa</string>
   <string name="bill_info_dialog_title">O %s</string>
-  <string name="welcome_dialog_title">Witaj w MoneyBuster /%s</string>
+  <string name="welcome_dialog_title">Witaj w Erdibanapp /%s</string>
   <string name="welcome_dialog_content_v12">Co nowego?\n\n* Skanowanie QRCode\n* Lepszy interfejs\n* Import projektu Nextcloud\n* Ulepszone statystyki\n* I wiele więcej :-)</string>
   <string name="welcome_dialog_content_v13">Co nowego?\n\n* Filtry w statystykach\n* Automatyczne tworzenie rachunków rozliczeniowych\n* Szukaj według nazwy\n* I wiele więcej :-)</string>
   <string name="first_welcome_dialog_content">Najpierw skonfiguruj konto Nextcloud lub stwórz/dołącz do projektu (IHateMoney lub Nextcloud Cospend), a następnie dodaj niektórych członków i/lub stwórz rachunki!\n\nInne główne działania:\n* Uzupełnij projekt do wygenerowania globalnego planu spłaty\n* Pokaż statystyki projektu\n* Udostępnij: wygeneruj QRCode, który inni mogą zeskanować, aby dołączyć do projektu\n\nNa Androidzie &gt;= 8. możesz przytrzymać przycisk akcji, aby wyświetlić pomoc.</string>
@@ -202,7 +202,7 @@
   <string name="settings_network_category">Sieć</string>
   <string name="settings_sync_category">Synchronizacja</string>
   <string name="settings_other_category">Inne</string>
-  <string name="settings_about">O MoneyBuster</string>
+  <string name="settings_about">O Erdibanapp</string>
   <string name="settings_server_settings">Konto Nextcloud</string>
   <string name="settings_url">Adres serwera</string>
   <string name="settings_url_warn_http">OSTRZEŻENIE: \"http\" jest niebezpieczne. Proszę użyć \"https\".</string>
@@ -264,20 +264,20 @@
   <string name="project_create_success_message">Project %1$s was successfully created</string>
   <string name="project_add_success_title">Projekt dodany</string>
   <string name="project_create_success_title">Project created</string>
-  <string name="import_bad_url">Nieprawidłowy link MoneyBuster, niemożliwe do zaimportowania</string>
+  <string name="import_bad_url">Nieprawidłowy link Erdibanapp, niemożliwe do zaimportowania</string>
   <string name="import_no_data">Coś poszło nie tak podczas dodawania nowego projektu</string>
   <string name="fab_scan_qrcode_import">Importuj MB QRCode</string>
   <string name="statistic_dialog_title">Statystyki projektu</string>
   <string name="settle_dialog_title">Rozlicz projekt</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Udostepnij ten projekt</string>
-  <string name="share_project_dialog_message">Zeskanuj ten kod QRCode za pomocą MoneyBuster lub skanera na urządzeniu z systemem Android, na którym zainstalowany jest MoneyBuster. Możesz również po prostu wysyłać/udostępniać link MoneyBuster powyżej.</string>
+  <string name="share_project_dialog_message">Zeskanuj ten kod QRCode za pomocą Erdibanapp lub skanera na urządzeniu z systemem Android, na którym zainstalowany jest Erdibanapp. Możesz również po prostu wysyłać/udostępniać link Erdibanapp powyżej.</string>
   <string name="share_project_public_url_dialog_message">Udostępnij ten link internetowy, aby umożliwić innym dostęp do projektu za pomocą przeglądarki internetowej.</string>
   <string name="share_project_public_url_title">Link internetowy</string>
-  <string name="share_project_public_qrcode_title">Link MoneyBuster</string>
-  <string name="qrcode_link_open_attempt_warning">Udostępnij ten link użytkownikowi MoneyBuster.</string>
-  <string name="share_share_intent_title">Link MoneyBuster z %1$s</string>
-  <string name="share_share_chooser_title">Udostępnij link MoneyBuster %1$s</string>
+  <string name="share_project_public_qrcode_title">Link Erdibanapp</string>
+  <string name="qrcode_link_open_attempt_warning">Udostępnij ten link użytkownikowi Erdibanapp.</string>
+  <string name="share_share_intent_title">Link Erdibanapp z %1$s</string>
+  <string name="share_share_chooser_title">Udostępnij link Erdibanapp %1$s</string>
   <string name="share_settle_intro">Oto jak rozliczyć projekt %1$s:</string>
   <string name="share_settle_sentence">%1$s jest winien %3$.2f do %2$s</string>
   <string name="share_settle_title">Rozlicz projekt %1$s</string>
@@ -303,8 +303,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">MoneyBuster - bezpieczeństwo połączenia</string>
-  <string name="trust_certificate_unknown_certificate_found">MoneyBuster napotkał nieznany certyfikat. Czy chcesz mu zaufać?</string>
+  <string name="certificate_notification_connection_security">Erdibanapp - bezpieczeństwo połączenia</string>
+  <string name="trust_certificate_unknown_certificate_found">Erdibanapp napotkał nieznany certyfikat. Czy chcesz mu zaufać?</string>
   <string name="error_project_connect_check">Impossible to reach the remote project:\n\n%1$s</string>
   <string name="error_sync">Synchronizacja projektu nie powiodła się: %1$s</string>
   <string name="error_invalid_login">Nieprawidłowy login: %1$s</string>

@@ -28,7 +28,7 @@ Se vuoi ospitare un progetto in Nextcloud Cospend:
 
 * istanza Nextcloud in esecuzione con l'app Cospend installata
 
-Se vuoi essere in grado di creare progetti remoti da MoneyBuster: abilita la creazione di progetti pubblici sulla tua istanza IHateMoney o Nextcloud Cospend.
+Se vuoi essere in grado di creare progetti remoti da Erdibanapp: abilita la creazione di progetti pubblici sulla tua istanza IHateMoney o Nextcloud Cospend.
 
 L'app è compatibile con Android>=5
 

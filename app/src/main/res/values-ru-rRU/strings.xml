@@ -83,7 +83,7 @@
   <string name="where_local_short">Локально</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Сканировать QRCode для MoneyBuster</string>
+  <string name="new_project_scan">Сканировать QRCode для Erdibanapp</string>
   <string name="todo_join">Присоединиться к существующему проекту</string>
   <string name="todo_join_label">Присоединиться</string>
   <string name="todo_create_label">Создать</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Работает только если разрешено создание проекта анонимно</string>
   <string name="setting_email_long">Контактный e-mail</string>
   <string name="setting_email">E-mail (внешний)</string>
-  <string name="project_added_success">Проект успешно добавлен в MoneyBuster</string>
+  <string name="project_added_success">Проект успешно добавлен в Erdibanapp</string>
   <string name="action_search">Поиск</string>
   <string name="action_search_in_project">Поиск в %s</string>
   <string name="simple_error">Ошибка</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Загружается</string>
   <string name="simple_remove">Удалить</string>
   <string name="sync_error_dialog_title">Не удалось синхронизировать проект</string>
-  <string name="sync_error_dialog_full_content">Не удалось синхронизировать с проектом %1$s. Сообщение об ошибке:\n\n%2$s\n\nВозможно, связанный удаленный проект больше не существует. Если это так, то вы можете удалить этот проект из MoneyBuster.</string>
+  <string name="sync_error_dialog_full_content">Не удалось синхронизировать с проектом %1$s. Сообщение об ошибке:\n\n%2$s\n\nВозможно, связанный удаленный проект больше не существует. Если это так, то вы можете удалить этот проект из Erdibanapp.</string>
   <string name="error_maintenance_mode">Экземпляр Nextcloud вероятно находится в режиме обслуживания</string>
   <string name="error_400">400 Неверный запрос</string>
   <string name="error_401">401 Неавторизовано</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Добавить</string>
   <string name="simple_edit_bill">Редактировать счет</string>
   <string name="simple_new_bill">Новый счет</string>
-  <string name="simple_add_project">Добавить проект в MoneyBuster</string>
+  <string name="simple_add_project">Добавить проект в Erdibanapp</string>
   <string name="simple_edit_project">Редактировать проект</string>
   <string name="simple_about">О программе</string>
   <string name="share_impossible">Невозможно поделиться этим проектом</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Создать счета</string>
   <string name="settle_bill_what">Счет для окончательного расчета</string>
   <string name="simple_stats_share">Поделиться статистикой</string>
-  <string name="simple_share_share">Поделиться ссылкой MoneyBuster</string>
+  <string name="simple_share_share">Поделиться ссылкой Erdibanapp</string>
   <string name="action_bill_deleted">Счет удален</string>
   <string name="action_bill_restored">Счет восстановлен</string>
   <string name="action_undo">Отмена</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Операции с внешними проектами требуют сетевого подключения</string>
   <string name="member_edit_weight_error">Некорректный вес участника</string>
   <string name="bill_info_dialog_title">О %s</string>
-  <string name="welcome_dialog_title">Добро пожаловать на MoneyBuster v%s</string>
+  <string name="welcome_dialog_title">Добро пожаловать на Erdibanapp v%s</string>
   <string name="welcome_dialog_content_v12">Что нового?\n\n* Сканирование QRCode \n* Улучшенный интерфейс\n* Импорт проекта Nextcloud\n* Улучшенная статистика\n* И многое другое :-)</string>
   <string name="welcome_dialog_content_v13">Что нового?\n\n* Фильтры в статистике\n* Автоматическое создание счетов по расчету\n* Поиск по имени владельца\n* И многое другое :-)</string>
   <string name="first_welcome_dialog_content">Сначала настройте учетную запись Nextcloud или создайте/присоединитесь к проекту (IHateMoney или Nextcloud Cospend), затем добавьте участников и/или создайте счета!\n\nДругие основные действия:\n* Сделать расчет по проекту для создания общего плана погашения\n* Показать статистику проекта\n* Как поделиться: сгенерируйте QRCode, который другие могут отсканировать, чтобы присоединиться к проекту\n\nНа Android &gt;= 8.0 вы можете использовать долгое нажатие кнопок для отображения подсказки.</string>
@@ -202,7 +202,7 @@
   <string name="settings_network_category">Сеть</string>
   <string name="settings_sync_category">Синхронизация</string>
   <string name="settings_other_category">Другое</string>
-  <string name="settings_about">О программе MoneyBuster</string>
+  <string name="settings_about">О программе Erdibanapp</string>
   <string name="settings_server_settings">Аккаунт Nextcloud</string>
   <string name="settings_url">Адрес сервера</string>
   <string name="settings_url_warn_http">ВНИМАНИЕ: Протокол «http» небезопасен. Пожалуйста, используйте «https».</string>
@@ -264,20 +264,20 @@
   <string name="project_create_success_message">Проект %1$s успешно создан</string>
   <string name="project_add_success_title">Проект добавлен</string>
   <string name="project_create_success_title">Проект создан</string>
-  <string name="import_bad_url">Неправильная ссылка MoneyBuster, невозможно импортировать</string>
+  <string name="import_bad_url">Неправильная ссылка Erdibanapp, невозможно импортировать</string>
   <string name="import_no_data">Что-то пошло не так при добавлении нового проекта</string>
   <string name="fab_scan_qrcode_import">Импортировать MB QRCode</string>
   <string name="statistic_dialog_title">Статистика проекта</string>
   <string name="settle_dialog_title">Расчитать проект</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Поделиться этим проектом</string>
-  <string name="share_project_dialog_message">Сканируйте этот QRCode с помощью MoneyBuster или приложения сканирования на устройстве Android, где установлен MoneyBuster. Вы также можете просто отправить/поделиться ссылкой на MoneyBuster выше.</string>
+  <string name="share_project_dialog_message">Сканируйте этот QRCode с помощью Erdibanapp или приложения сканирования на устройстве Android, где установлен Erdibanapp. Вы также можете просто отправить/поделиться ссылкой на Erdibanapp выше.</string>
   <string name="share_project_public_url_dialog_message">Поделитесь этой ссылкой, чтобы другие пользователи могли получить доступ к проекту через веб-браузер.</string>
   <string name="share_project_public_url_title">Ссылка</string>
-  <string name="share_project_public_qrcode_title">Ссылка на MoneyBuster</string>
-  <string name="qrcode_link_open_attempt_warning">Поделитесь этой ссылкой с пользователем MoneyBuster.</string>
-  <string name="share_share_intent_title">Ссылка MoneyBuster для %1$s</string>
-  <string name="share_share_chooser_title">Поделиться ссылкой MoneyBuster на %1$s</string>
+  <string name="share_project_public_qrcode_title">Ссылка на Erdibanapp</string>
+  <string name="qrcode_link_open_attempt_warning">Поделитесь этой ссылкой с пользователем Erdibanapp.</string>
+  <string name="share_share_intent_title">Ссылка Erdibanapp для %1$s</string>
+  <string name="share_share_chooser_title">Поделиться ссылкой Erdibanapp на %1$s</string>
   <string name="share_settle_intro">Как рассчитаться по проекту %1$s:</string>
   <string name="share_settle_sentence">%1$s должен %3$.2f %2$s</string>
   <string name="share_settle_title">Расчитать проект %1$s</string>
@@ -303,7 +303,7 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">MoneyBuster - безопасность соединения</string>
+  <string name="certificate_notification_connection_security">Erdibanapp - безопасность соединения</string>
   <string name="trust_certificate_unknown_certificate_found">PhoneTrack обнаружил неизвестный сертификат. Вы хотите доверить ему?</string>
   <string name="error_project_connect_check">Невозможно достичь удаленного проекта:\n\n%1$s</string>
   <string name="error_sync">Не удалось синхронизировать проект: %1$s</string>

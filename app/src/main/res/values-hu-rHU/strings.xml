@@ -5,7 +5,7 @@
   <string name="action_create_bill">Új számla</string>
   <string name="action_settings">Alkalmazás beállításai</string>
   <string name="action_projects">Projektek</string>
-  <string name="action_scan_qrcode">Cospend/MoneyBuster QR-kód beolvasása</string>
+  <string name="action_scan_qrcode">Cospend/Erdibanapp QR-kód beolvasása</string>
   <string name="action_add_project">Projekt hozzáadása</string>
   <string name="action_save_bill">Számla mentése</string>
   <string name="action_edit_project">Projekt szerkesztése</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Helyi</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">MoneyBuster QR-kód beolvasása</string>
+  <string name="new_project_scan">Erdibanapp QR-kód beolvasása</string>
   <string name="todo_join">Csatlakozás már létező projekthez</string>
   <string name="todo_join_label">Csatlakozás</string>
   <string name="todo_create_label">Létrehozás</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Csak akkor működik, ha a névtelen projekt létrehozás engedélyezve van a rendszeren</string>
   <string name="setting_email_long">Kapcsolat email</string>
   <string name="setting_email">Email cím (távoli)</string>
-  <string name="project_added_success">Projekt sikeresen hozzáadva a MoneyBuster-hez</string>
+  <string name="project_added_success">Projekt sikeresen hozzáadva a Erdibanapp-hez</string>
   <string name="action_search">Keresés</string>
   <string name="action_search_in_project">Keresés ebben %s</string>
   <string name="simple_error">Hiba</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Betöltés</string>
   <string name="simple_remove">Eltávolítás</string>
   <string name="sync_error_dialog_title">Projekt szinkronizációja sikertelen</string>
-  <string name="sync_error_dialog_full_content">A %1$s projekt szinkronizációja sikertelen. Hibaüzenet:\n\n%2$s\n\nA kapcsolt távoli projekt talán már nem létezik. Ha így van, eltávolíthatod ezt a projektet a MoneyBusterből.</string>
+  <string name="sync_error_dialog_full_content">A %1$s projekt szinkronizációja sikertelen. Hibaüzenet:\n\n%2$s\n\nA kapcsolt távoli projekt talán már nem létezik. Ha így van, eltávolíthatod ezt a projektet a Erdibanappből.</string>
   <string name="error_maintenance_mode">A Nextcloud szerver valószínűleg karbantartási módban van</string>
   <string name="error_400">400 Hibás kérés</string>
   <string name="error_401">401 Jogosulatlan hozzáférés</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Hozzáadás</string>
   <string name="simple_edit_bill">Számla szerkesztése</string>
   <string name="simple_new_bill">Új számla</string>
-  <string name="simple_add_project">Projekt hozzáadása MoneyBuster-ben</string>
+  <string name="simple_add_project">Projekt hozzáadása Erdibanapp-ben</string>
   <string name="simple_edit_project">Projekt szerkesztése</string>
   <string name="simple_about">Névjegy</string>
   <string name="share_impossible">Nem lehet megosztani ezt a projektet</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Számlák létrehozása</string>
   <string name="settle_bill_what">Elszámolási számla</string>
   <string name="simple_stats_share">Statisztika megosztása</string>
-  <string name="simple_share_share">MoneyBuster hivatkozás megosztása</string>
+  <string name="simple_share_share">Erdibanapp hivatkozás megosztása</string>
   <string name="action_bill_deleted">Számla törölve</string>
   <string name="action_bill_restored">Számla visszaállítva</string>
   <string name="action_undo">Visszavonás</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Távoli projekt műveletekhez internet kapcsolat szükséges</string>
   <string name="member_edit_weight_error">A tag súlya helytelen</string>
   <string name="bill_info_dialog_title">Névjegy %s</string>
-  <string name="welcome_dialog_title">Üdvözöllek a MoneyBuster v%s - ban</string>
+  <string name="welcome_dialog_title">Üdvözöllek a Erdibanapp v%s - ban</string>
   <string name="welcome_dialog_content_v12">Mi új?\n\n* QR-kód beolvasás\n* Jobb kezelőfelület\n* Projekt importálása Nextcloud fiókból\n* Továbbfejlesztett statisztikák\n* És még sok más :-)</string>
   <string name="welcome_dialog_content_v13">Újdonságok?\n\n* Szűrők a statisztikában\n* Automatikus elszámolószámla létrehozása\n* Keresés tartozó alapján\n* És sok más :-)</string>
   <string name="first_welcome_dialog_content">Először állítsd be a Nextcloud fiókodat vagy készíts/csatlakozz egy projekthez (IHateMoney vagy Nextcloud Cospend), majd adj hozzá néhány tagot és/vagy készíts pár számlát!\n\nEgyéb teendők:\n* Készíts elszámolást a projekthez visszafizetési terv generálása céljából\n* Nézd meg a projekt statisztikáit\n* Megosztás: készíts QR-kódot, melyet mások be tudnak olvasni, hogy csatlakozzanak a projekthez\n\nAndroid &gt;= 8.0 esetén az akciógombok hosszú megnyomásával súgót jeleníthetsz meg.</string>
@@ -202,7 +202,7 @@
   <string name="settings_network_category">Hálózat</string>
   <string name="settings_sync_category">Szinkronizálás</string>
   <string name="settings_other_category">Egyéb</string>
-  <string name="settings_about">A MoneyBusterről</string>
+  <string name="settings_about">A Erdibanappről</string>
   <string name="settings_server_settings">Nextcloud fiók</string>
   <string name="settings_url">Szerver címe</string>
   <string name="settings_url_warn_http">FIGYELEM: a \"http\" nem biztonságos. Kérlek használj \"https\"-t.</string>
@@ -264,20 +264,20 @@
   <string name="project_create_success_message">%1$s projektet sikeresen létrehoztuk</string>
   <string name="project_add_success_title">Projekt hozzáadva</string>
   <string name="project_create_success_title">Projekt létrehozva</string>
-  <string name="import_bad_url">Sérült MoneyBuster hivatkozás, importálása lehetetlen</string>
+  <string name="import_bad_url">Sérült Erdibanapp hivatkozás, importálása lehetetlen</string>
   <string name="import_no_data">Valami hiba történt a projekt hozzáadásakor</string>
   <string name="fab_scan_qrcode_import">MB QR-kód importálása</string>
   <string name="statistic_dialog_title">Projektstatisztika</string>
   <string name="settle_dialog_title">Projekt elszámolása</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Projekt megosztása</string>
-  <string name="share_project_dialog_message">Olvasd be ezt a QR-kódot MoneyBusterrel vagy más beolvasó alkalmazással azon az eszközön, ahol a MoneyBuster telepítve van. Mindemellett egyszerűen megoszthatod/elküldheted a fenti MoneyBuster hivatkozást is.</string>
+  <string name="share_project_dialog_message">Olvasd be ezt a QR-kódot Erdibanapprel vagy más beolvasó alkalmazással azon az eszközön, ahol a Erdibanapp telepítve van. Mindemellett egyszerűen megoszthatod/elküldheted a fenti Erdibanapp hivatkozást is.</string>
   <string name="share_project_public_url_dialog_message">Oszd meg ezt a webes hivatkozást, hogy mások böngésző segítségével hozzáférjenek a projekthez.</string>
   <string name="share_project_public_url_title">Webes hivatkozás</string>
-  <string name="share_project_public_qrcode_title">MoneyBuster hivatkozás</string>
-  <string name="qrcode_link_open_attempt_warning">Oszd meg ezt a hivatkozást egy MoneyBuster felhasználóval.</string>
-  <string name="share_share_intent_title">%1$s MoneyBuster hivatkozása</string>
-  <string name="share_share_chooser_title">%1$s MoneyBuster hivatkozásának megosztása</string>
+  <string name="share_project_public_qrcode_title">Erdibanapp hivatkozás</string>
+  <string name="qrcode_link_open_attempt_warning">Oszd meg ezt a hivatkozást egy Erdibanapp felhasználóval.</string>
+  <string name="share_share_intent_title">%1$s Erdibanapp hivatkozása</string>
+  <string name="share_share_chooser_title">%1$s Erdibanapp hivatkozásának megosztása</string>
   <string name="share_settle_intro">Így számold el a %1$s projektet:</string>
   <string name="share_settle_sentence">%1$s tartozik %3$.2f neki: %2$s</string>
   <string name="share_settle_title">%1$s projekt elszámolása</string>
@@ -303,8 +303,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">MoneyBuster - Kapcsolat biztonsága</string>
-  <string name="trust_certificate_unknown_certificate_found">MoneyBuster egy ismeretlen tanúsítvánnyal találkozott. Megbízol benne?</string>
+  <string name="certificate_notification_connection_security">Erdibanapp - Kapcsolat biztonsága</string>
+  <string name="trust_certificate_unknown_certificate_found">Erdibanapp egy ismeretlen tanúsítvánnyal találkozott. Megbízol benne?</string>
   <string name="error_project_connect_check">Lehetetlen elérni a távoli projektet:\n\n%1$s</string>
   <string name="error_sync">Projekt-szinkronizáció sikertelen: %1$s</string>
   <string name="error_invalid_login">Érvénytelen bejelentkezés: %1$s</string>
