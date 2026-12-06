@@ -1,0 +1,42 @@
+// cert4android (bitfireAT) en el commit 7814052 (mayo 2022), integrado como módulo local
+// porque JitPack ya no sirve esa versión. Licencia GPLv3 (ver LICENSE).
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'kotlin-kapt'
+
+android {
+    namespace = 'at.bitfire.cert4android'
+    compileSdkVersion 36
+
+    defaultConfig {
+        minSdkVersion 21
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+
+    buildFeatures {
+        dataBinding = true
+        aidl = true
+    }
+
+    lint {
+        abortOnError = false
+        disable 'MissingTranslation', 'ExtraTranslation'
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+}

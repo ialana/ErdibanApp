@@ -65,6 +65,7 @@
 
                             <ToggleButton
                                 android:id="@+id/whatTodoJoin"
+                                style="@style/ChoiceToggle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:checked="true"
@@ -76,6 +77,7 @@
 
                             <ToggleButton
                                 android:id="@+id/whatTodoCreate"
+                                style="@style/ChoiceToggle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/todo_create_label"
@@ -139,6 +141,7 @@
 
                         <ToggleButton
                             android:id="@+id/whereLocal"
+                                style="@style/ChoiceToggle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/where_local_short"
@@ -151,6 +154,7 @@
 
                         <ToggleButton
                             android:id="@+id/whereIhm"
+                                style="@style/ChoiceToggle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/where_ihm_short"
@@ -162,6 +166,7 @@
 
                         <ToggleButton
                             android:id="@+id/whereCospend"
+                                style="@style/ChoiceToggle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/where_cospend_short"

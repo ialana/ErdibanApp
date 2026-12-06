@@ -7,6 +7,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -170,41 +171,100 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
             options.setOnClickListener(this::onMenuClicked);
         }
 
+        /** Opciones del proyecto en una hoja inferior de Material 3 (antes, un PopupMenu). */
         private void onMenuClicked(View view) {
-            final var popup = new PopupMenu(itemView.getContext(), view);
-            popup.getMenuInflater().inflate(R.menu.menu_drawer_project_options, popup.getMenu());
-            popup.setForceShowIcon(true);
-
+            Context context = itemView.getContext();
             long projectId = projectItem.project.getId();
 
-            popup.setOnMenuItemClickListener((MenuItem menuItem) -> {
-                int itemId = menuItem.getItemId();
-                if (itemId == R.id.opt_manage_project) {
-                    callback.onManageProjectClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_manage_members) {
-                    callback.onManageMembersClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_manage_currencies) {
-                    callback.onManageCurrenciesClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_project_statistics) {
-                    callback.onProjectStatisticsClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_settle_project) {
-                    callback.onSettleProjectClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_share_project) {
-                    callback.onShareProjectClick(projectId);
-                    return true;
-                } else if (itemId == R.id.opt_export_project) {
-                    callback.onExportProjectClick(projectId);
-                    return true;
-                }
-                return false;
+            // las opciones salen del mismo recurso de menú de siempre
+            final PopupMenu menuSource = new PopupMenu(context, view);
+            menuSource.getMenuInflater().inflate(R.menu.menu_drawer_project_options, menuSource.getMenu());
+            android.view.Menu menu = menuSource.getMenu();
 
-            });
-            popup.show();
+            final com.google.android.material.bottomsheet.BottomSheetDialog sheet =
+                    new com.google.android.material.bottomsheet.BottomSheetDialog(context);
+            View content = LayoutInflater.from(context).inflate(R.layout.bottom_sheet_project_options, null);
+
+            int primary = net.eneiluj.moneybuster.util.ColorUtils.primaryColor(context);
+            int primarySoft = android.graphics.Color.argb(36,
+                    android.graphics.Color.red(primary), android.graphics.Color.green(primary), android.graphics.Color.blue(primary));
+
+            // cabecera
+            ImageView headerIcon = content.findViewById(R.id.sheet_project_icon);
+            headerIcon.setImageDrawable(projectItem.getDrawable(context));
+            headerIcon.setColorFilter(primary);
+            headerIcon.setBackground(circle(primarySoft));
+            TextView headerTitle = content.findViewById(R.id.sheet_project_title);
+            TextView headerSubtitle = content.findViewById(R.id.sheet_project_subtitle);
+            TextView rowTitle = itemView.findViewById(R.id.text_project_title);
+            TextView rowSubtitle = itemView.findViewById(R.id.text_project_url);
+            headerTitle.setText(rowTitle.getText());
+            if (rowSubtitle.getVisibility() == View.VISIBLE) {
+                headerSubtitle.setText(rowSubtitle.getText());
+            } else {
+                headerSubtitle.setVisibility(View.GONE);
+            }
+
+            // opciones, con un separador tras "monetak" y tras "kitatu"
+            LinearLayout options = content.findViewById(R.id.sheet_options);
+            LayoutInflater inflater = LayoutInflater.from(context);
+            for (int i = 0; i < menu.size(); i++) {
+                MenuItem menuItem = menu.getItem(i);
+                int itemId = menuItem.getItemId();
+                View row = inflater.inflate(R.layout.item_sheet_option, options, false);
+                ImageView icon = row.findViewById(R.id.sheet_option_icon);
+                Drawable d = menuItem.getIcon();
+                if (d != null) {
+                    d = d.mutate();
+                    d.setTint(primary);
+                }
+                icon.setImageDrawable(d);
+                icon.setBackground(circle(primarySoft));
+                ((TextView) row.findViewById(R.id.sheet_option_title)).setText(menuItem.getTitle());
+                row.setOnClickListener(v -> {
+                    sheet.dismiss();
+                    handleOption(itemId, projectId);
+                });
+                options.addView(row);
+                if (itemId == R.id.opt_manage_currencies || itemId == R.id.opt_settle_project) {
+                    View sep = new View(context);
+                    float dp = context.getResources().getDisplayMetrics().density;
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, (int) Math.max(1, dp));
+                    lp.setMargins((int) (84 * dp), (int) (6 * dp), (int) (24 * dp), (int) (6 * dp));
+                    sep.setLayoutParams(lp);
+                    sep.setBackgroundColor(ContextCompat.getColor(context, R.color.separator));
+                    options.addView(sep);
+                }
+            }
+
+            sheet.setContentView(content);
+            sheet.show();
+        }
+
+        private static android.graphics.drawable.GradientDrawable circle(int color) {
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            g.setColor(color);
+            return g;
+        }
+
+        private void handleOption(int itemId, long projectId) {
+            if (itemId == R.id.opt_manage_project) {
+                callback.onManageProjectClick(projectId);
+            } else if (itemId == R.id.opt_manage_members) {
+                callback.onManageMembersClick(projectId);
+            } else if (itemId == R.id.opt_manage_currencies) {
+                callback.onManageCurrenciesClick(projectId);
+            } else if (itemId == R.id.opt_project_statistics) {
+                callback.onProjectStatisticsClick(projectId);
+            } else if (itemId == R.id.opt_settle_project) {
+                callback.onSettleProjectClick(projectId);
+            } else if (itemId == R.id.opt_share_project) {
+                callback.onShareProjectClick(projectId);
+            } else if (itemId == R.id.opt_export_project) {
+                callback.onExportProjectClick(projectId);
+            }
         }
     }
 }

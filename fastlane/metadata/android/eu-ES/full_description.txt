@@ -1,0 +1,35 @@
+MoneyBuster aurrekontu partekatuen kudeatzaile bat da, IHateMoney eta Nextcloud Cospend-ekin sinkroniza daitekeena.
+
+Zertan da desberdina aurrekontu partekatuen beste kudeatzaileekiko?
+
+Proiektua lokalean gorde dezakezu edo IHateMoney eta Nextcloud Cospend proiektuekin sinkronizatu.
+Horrela, zure datuak nora doazen aukeratu eta zure pribatutasuna babes dezakezu.
+
+# Ezaugarriak
+
+* Kudeatu proiektuak, kideak eta gastuak (gehitu/kendu/editatu)
+* Bilatu gastuak (ordaintzailearen, izenaren, zenbatekoaren edo dataren arabera)
+* Sortu eta partekatu proiektuaren estatistikak eta kitatze-plana
+* Gai iluna eta aplikazioaren kolore nagusi pertsonalizagarria
+* Partekatu/inportatu proiektuak esteka edo QR kode bidez
+* Konektatu Nextcloud kontu batera proiektuak automatikoki gehitzeko
+* Atzeko planoko sinkronizazio-zerbitzua, gastuen gertaeren jakinarazpenekin
+* Hizkuntza anitzeko interfazea (Crowdin-en itzulia: https://crowdin.com/project/moneybuster)
+
+# Baldintzak
+
+Proiektu bat IHateMoney-n ostatatu nahi baduzu:
+
+* IHateMoney instantzia bat martxan
+
+Proiektu bat Nextcloud Cospend-en ostatatu nahi baduzu:
+
+* Nextcloud instantzia bat martxan, Cospend aplikazioa instalatuta duela
+
+MoneyBuster-etik urruneko proiektuak sortu nahi badituzu: gaitu proiektu publikoen sorrera zure IHateMoney edo Nextcloud Cospend instantzian.
+
+Aplikazioak Android 8.0 edo berriagoa behar du.
+
+# Alternatibak
+
+Tricount, Cospender, Splitwise eta abar... ez dira software librea eta zure datu pribatuak ematera behartzen zaituzte.

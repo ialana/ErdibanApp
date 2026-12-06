@@ -208,7 +208,7 @@
 
                     <Spinner
                         android:id="@+id/editPayerSpinner"
-                        style="@style/Widget.AppCompat.Spinner.Underlined"
+                        style="@style/SpinnerBox"
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:layout_weight=".60"
@@ -323,7 +323,7 @@
 
                     <Spinner
                         android:id="@+id/editCategorySpinner"
-                        style="@style/Widget.AppCompat.Spinner.Underlined"
+                        style="@style/SpinnerBox"
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:layout_weight=".60"
@@ -369,7 +369,7 @@
 
                     <Spinner
                         android:id="@+id/editPaymentModeSpinner"
-                        style="@style/Widget.AppCompat.Spinner.Underlined"
+                        style="@style/SpinnerBox"
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:layout_weight=".60"
@@ -415,7 +415,7 @@
 
                     <Spinner
                         android:id="@+id/editRepeatSpinner"
-                        style="@style/Widget.AppCompat.Spinner.Underlined"
+                        style="@style/SpinnerBox"
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:layout_weight=".60"

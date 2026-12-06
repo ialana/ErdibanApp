@@ -1,148 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Gasto como tarjeta: avatar | título, quién → quiénes, fecha | importe -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/billSwipeFrame"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/bg_attention">
+    android:paddingStart="12dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="4dp">
 
-    <TextView
-        android:id="@+id/billTextToggleLeft"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="16dp"
-        android:text="@string/swipe_left" />
-
-    <ImageView
-        android:id="@+id/billDeleteRight"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:layout_marginEnd="@dimen/button_padding"
-        android:contentDescription="@string/menu_delete"
-        android:src="@drawable/ic_delete_white_32dp" />
-    
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/billSwipeable"
+    <RelativeLayout
+        android:id="@+id/billSwipeFrame"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:background="@color/bg_normal"
-        >
+        android:layout_height="wrap_content"
+        android:background="@drawable/swipe_bg_attention">
 
-        <FrameLayout
-            android:id="@+id/avatar_container"
-            android:layout_width="72dp"
-            android:layout_height="match_parent"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true">
-
-            <ImageView
-                android:id="@+id/avatar"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center_vertical"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="1dp"
-                android:layout_marginEnd="1dp"
-                android:layout_marginBottom="1dp"
-                android:contentDescription="@string/avatar"
-                android:src="@drawable/ic_info_outline_grey600_24dp" />
-
-            <ImageView
-                android:id="@+id/repeatIcon"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="top|start"
-                android:layout_marginTop="40dp"
-                android:layout_marginStart="8dp"
-                android:padding="2dp"
-                android:background="@drawable/round_bgnd"
-                android:tint="@color/primary"
-                android:visibility="gone"
-                android:src="@drawable/ic_calendar_repeat_grey_24dp" />
-
-            <ImageView
-                android:id="@+id/syncIcon"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="40dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/round_bgnd"
-                android:tint="@color/primary"
-                android:src="@drawable/ic_sync_grey_24dp" />
-        </FrameLayout>
-
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:id="@+id/billTextLayout"
+        <TextView
+            android:id="@+id/billTextToggleLeft"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingStart="0dp"
-            android:paddingTop="0dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="0dp"
-            android:layout_gravity="center_vertical">
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:text="@string/swipe_left" />
 
-            <androidx.appcompat.widget.LinearLayoutCompat
+        <ImageView
+            android:id="@+id/billDeleteRight"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/button_padding"
+            android:contentDescription="@string/menu_delete"
+            android:src="@drawable/ic_delete_white_32dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/billSwipeable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                >
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp">
+
+                <FrameLayout
+                    android:id="@+id/avatar_container"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp">
+
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/avatar"
+                        android:src="@drawable/ic_info_outline_grey600_24dp" />
+
+                    <ImageView
+                        android:id="@+id/repeatIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="bottom|start"
+                        android:background="@drawable/round_bgnd"
+                        android:padding="2dp"
+                        android:src="@drawable/ic_calendar_repeat_grey_24dp"
+                        android:tint="@color/primary"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/syncIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/round_bgnd"
+                        android:src="@drawable/ic_sync_grey_24dp"
+                        android:tint="@color/primary" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/billTextLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/billTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:textColor="@color/fg_default"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="🛒 Amazon kotxea eta mafalda" />
+
+                    <TextView
+                        android:id="@+id/billExcerpt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/fg_default_low"
+                        android:textSize="13sp"
+                        tools:text="Imanol → Imanol, Olatz" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/billDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:singleLine="true"
+                            android:textColor="@color/fg_default_low"
+                            android:alpha="0.8"
+                            android:textSize="12sp"
+                            tools:text="Atzo" />
+
+                        <TextView
+                            android:id="@+id/billTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/billTitle"
+                    android:id="@+id/billAmount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="8dp"
                     android:singleLine="true"
-                    android:textColor="@drawable/list_item_color_selector"
-                    android:textSize="@dimen/primary_font_size"
-                    tools:text="Groceries" />
-
-                <TextView
-                    android:id="@+id/billDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:singleLine="true"
-                    android:textColor="@drawable/list_item_color_selector_low"
-                    android:textSize="@dimen/secondary_font_size"
-                    tools:text="2019-05-09" />
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                >
-
-                <TextView
-                    android:id="@+id/billExcerpt"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@drawable/list_item_color_selector_low"
-                    android:textSize="@dimen/secondary_font_size"
-                    tools:text="400.00 (John Doe ? Mike, Mik, Marci, Diana)" />
-
-                <TextView
-                    android:id="@+id/billTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:singleLine="true"
-                    android:textColor="@drawable/list_item_color_selector_low"
-                    android:textSize="@dimen/secondary_font_size"
-                    tools:text="" />
-            </androidx.appcompat.widget.LinearLayoutCompat>
-        </androidx.appcompat.widget.LinearLayoutCompat>
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-</RelativeLayout>
+                    android:textColor="@color/fg_default"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="62,36 €" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
+</FrameLayout>

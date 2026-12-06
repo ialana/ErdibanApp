@@ -1,28 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Cabecera de mes: "Abendua 2026 .......... 79,36 €" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/sectionItem"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="24dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="6dp">
 
     <TextView
         android:id="@+id/sectionTitle"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="false"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true"
-        android:layout_alignWithParentIfMissing="true"
-        android:background="@color/bg_normal"
+        android:layout_weight="1"
         android:ellipsize="end"
-        android:gravity="center_vertical"
-        android:paddingBottom="8dp"
-        android:paddingLeft="56dp"
-        android:paddingStart="56dp"
-        android:paddingRight="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="48dp"
-        android:textColor="@color/fg_default_selection"
-        android:textSize="@dimen/secondary_font_size" />
-</RelativeLayout>
+        android:singleLine="true"
+        android:textAllCaps="true"
+        android:letterSpacing="0.05"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="Abendua 2026" />
+
+    <TextView
+        android:id="@+id/sectionTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:textColor="@color/fg_default_low"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="79,36 €" />
+</LinearLayout>

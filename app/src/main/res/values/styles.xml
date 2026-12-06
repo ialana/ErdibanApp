@@ -15,6 +15,11 @@
 
         <item name="colorPrimaryContainer">@color/primary</item>
         <item name="colorOnPrimaryContainer">@android:color/white</item>
+        <!-- selección del menú lateral; Material You lo sustituye por el color del fondo de pantalla -->
+        <item name="colorSecondaryContainer">@color/nav_selected</item>
+        <!-- campos de texto con caja redondeada en toda la app -->
+        <item name="textInputStyle">@style/RoundedTextInput</item>
+        <item name="colorOnSecondaryContainer">@color/fg_default</item>
     </style>
 
     <style name="AppTheme" parent="BaseTheme" />
@@ -54,6 +59,46 @@
     <style name="NavigationItem.Subtitle">
         <item name="android:textSize">@dimen/subtitle_font_size</item>
         <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/fg_default_low</item>
+    </style>
+
+    <style name="RoundedTextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="SpinnerBox" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/bg_spinner_box</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+
+    <style name="ChoiceToggle">
+        <item name="android:background">@drawable/bg_choice_toggle</item>
+        <item name="android:textColor">@color/fg_default</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="DrawerSectionTitle">
+        <item name="android:paddingStart">28dp</item>
+        <item name="android:paddingEnd">28dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/fg_default_low</item>
     </style>
 

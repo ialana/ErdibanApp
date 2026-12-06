@@ -18,6 +18,14 @@ public class MoneyBuster extends Application {
     public void onCreate() {
         setAppTheme(getAppTheme(getApplicationContext()));
         super.onCreate();
+        // Material You: aplica los colores dinámicos del sistema a todas las pantallas
+        // solo si el usuario lo ha activado en los ajustes
+        com.google.android.material.color.DynamicColors.applyToActivitiesIfAvailable(
+                this,
+                new com.google.android.material.color.DynamicColorsOptions.Builder()
+                        .setPrecondition((activity, theme) -> ColorUtils.useMaterialYou(activity))
+                        .build()
+        );
     }
 
     public static void setAppTheme(int mode) {

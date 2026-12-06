@@ -7,11 +7,14 @@ android {
     defaultConfig {
         applicationId "net.eneiluj.moneybuster"
         minSdkVersion 26
-        targetSdkVersion 36
+        targetSdkVersion 34   // 35+ fuerza edge-to-edge y la UI antigua queda bajo las barras
         versionCode 40
         versionName "0.1.20"
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
+        // Servidor Nextcloud cuyos enlaces de Cospend (https://SERVIDOR/.../apps/cospend/p/PROYECTO)
+        // se abrirán con MoneyBuster. Cámbialo si usas otro servidor.
+        manifestPlaceholders = [cospendHost: "cloud.example.com"]
     }
     buildTypes {
         release {
@@ -24,9 +27,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_21
-    }
+    // kotlinOptions{} está obsoleto en Kotlin 2.2+; jvmToolchain(21) ya fija jvmTarget = 21
     kotlin {
         jvmToolchain(21)
     }
@@ -60,31 +61,31 @@ android {
 }
 
 dependencies {
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
-    //implementation project(':cert4android')
-    implementation 'com.github.bitfireAT:cert4android:7814052'
+    // JitPack ya no sirve com.github.bitfireAT:cert4android:7814052 -> módulo local con ese mismo código
+    implementation project(':cert4android')
 
 // AndroidX
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.core:core-ktx:1.13.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
     // needed for cert4android (conflict resolution)
     implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
-    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
-    implementation 'androidx.work:work-runtime-ktx:2.9.0'
-    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.work:work-runtime-ktx:2.11.2'
+    implementation 'com.google.android.material:material:1.14.0'
 
 // Other
     implementation 'com.github.kizitonwose.colorpreference:support:1.0.6'
     implementation 'com.larswerkman:lobsterpicker:1.0.1'
     implementation 'com.google.zxing:core:3.5.3'
     implementation 'com.github.yuriy-budiyev:code-scanner:2.3.2'
-    implementation 'commons-codec:commons-codec:1.16.0'
+    implementation 'commons-codec:commons-codec:1.22.0'
     implementation 'com.github.nextcloud:Android-SingleSignOn:1.1.0'
     implementation 'com.github.nextcloud.android-common:ui:0.33.0'
-    implementation 'com.google.code.gson:gson:2.10.1'
-    implementation 'com.opencsv:opencsv:5.1'
+    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation 'com.opencsv:opencsv:5.12.0'
     implementation 'net.objecthunter:exp4j:0.4.8'
 
     // Testing

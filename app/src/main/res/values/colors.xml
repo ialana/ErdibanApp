@@ -45,4 +45,8 @@
     <color name="fg_default_high_dark_theme">#cccccc</color>
     <color name="primary_text">#000000</color>
 
+    <color name="card_bg">#F1F3F6</color>
+    <color name="debt_amount">#D84315</color>
+    <color name="debt_arrow">#E91E63</color>
+    <color name="nav_selected">#D6E8F6</color>
 </resources>

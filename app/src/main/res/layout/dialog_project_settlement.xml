@@ -37,7 +37,7 @@
 
         <Spinner
             android:id="@+id/memberCenterSpinner"
-            style="@style/Widget.AppCompat.Spinner.Underlined"
+            style="@style/SpinnerBox"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_weight=".60"

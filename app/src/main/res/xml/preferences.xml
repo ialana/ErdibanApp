@@ -15,6 +15,13 @@
             android:summary=""
             android:title="@string/settings_night_mode_title" />
 
+        <net.eneiluj.moneybuster.theme.ThemedSwitchPreference
+            android:defaultValue="false"
+            android:icon="@drawable/ic_palette_grey_24dp"
+            android:key="@string/pref_key_material_you"
+            android:summary="@string/settings_material_you_summary"
+            android:title="@string/settings_material_you_title" />
+
         <net.eneiluj.moneybuster.theme.ThemedCheckBoxPreference
             android:defaultValue="true"
             android:icon="@drawable/ic_palette_grey_24dp"

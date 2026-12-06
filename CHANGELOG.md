@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Basque (euskara) translation: `values-eu-rES` and fastlane `eu-ES` metadata
+
+### Changed
+
+- Bump Kotlin to 2.3.20
+- Bump AndroidX: appcompat 1.7.1, core-ktx 1.17.0, recyclerview 1.4.0, swiperefreshlayout 1.2.0, work 2.11.2
+- Bump Material 1.14.0, Gson 2.14.0, commons-codec 1.22.0, opencsv 5.12.0, desugar_jdk_libs 2.1.5
+- Replace deprecated `kotlinOptions {}` block (jvmToolchain(21) already sets the JVM target)
+
 ## 0.1.20 – 2024-08-11
 
 ### Changed

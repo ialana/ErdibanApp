@@ -137,7 +137,7 @@
   <string name="simple_about">Acerca de</string>
   <string name="share_impossible">Imposible compartir este proyecto</string>
   <string name="simple_settle_share">Compartir acuerdo</string>
-  <string name="simple_create_bills">Crear facturas</string>
+  <string name="simple_create_bills">Aplicar liquidación</string>
   <string name="settle_bill_what">Factura de liquidación</string>
   <string name="simple_stats_share">Compartir estadísticas</string>
   <string name="simple_share_share">Compartir enlace de MoneyBuster</string>
@@ -390,4 +390,17 @@
     <item quantity="other">%d seleccionados</item>
   </plurals>
   <string name="fab_manage_currencies">Manage currencies</string>
+    <string name="debts_title">Deudas</string>
+    <string name="debts_none">Todo saldado</string>
+    <string name="date_today">Hoy</string>
+    <string name="date_yesterday">Ayer</string>
+    <string name="settings_material_you_title">Colores Material You</string>
+    <string name="settings_material_you_summary">Usar los colores del fondo de pantalla (Android 12 o superior)</string>
+    <string name="confirm_delete_remote_project_message">El proyecto %1$s se borrará definitivamente del servidor, con todos sus gastos, para todos los miembros.</string>
+    <string name="remote_project_deleted">Proyecto %1$s borrado del servidor</string>
+    <string name="error_delete_remote_project">Error al borrar el proyecto en el servidor: %s</string>
+    <string name="share_settle_bills_header">Gastos:</string>
+    <string name="share_settle_bills_total">Total: %s</string>
+    <string name="cospend_link_not_found">Este proyecto no está en MoneyBuster, se abre en el navegador</string>
+    <string name="drawer_members_title">Miembros</string>
 </resources>

@@ -15,7 +15,9 @@ import androidx.core.content.ContextCompat;
 import net.eneiluj.moneybuster.R;
 import net.eneiluj.moneybuster.model.Category;
 import net.eneiluj.moneybuster.model.DBBill;
+import net.eneiluj.moneybuster.model.DBProject;
 import net.eneiluj.moneybuster.model.Item;
+import net.eneiluj.moneybuster.model.SectionItem;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -83,16 +85,80 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
     @NonNull
     @WorkerThread
     private List<Item> fillListTitle(@NonNull List<DBBill> billList) {
-        List<Item> itemList = new ArrayList<>();
+        List<DBBill> filtered = new ArrayList<>();
         for (DBBill bill : billList) {
             if (category.memberName == null ||
                     category.memberId.equals(bill.getPayerId()) ||
                     bill.getBillOwersIds().indexOf(category.memberId) != -1
             ) {
-                itemList.add(colorTheBill(bill));
+                filtered.add(colorTheBill(bill));
             }
         }
+        return groupByMonth(filtered);
+    }
+
+    /**
+     * Inserta una cabecera por mes ("Abendua 2026  79,36 €") antes de los gastos de ese mes.
+     * Los gastos ya vienen ordenados por fecha descendente. El total del mes no cuenta
+     * los reembolsos ni los gastos de kitatu.
+     */
+    @NonNull
+    @WorkerThread
+    private List<Item> groupByMonth(@NonNull List<DBBill> bills) {
+        List<Item> itemList = new ArrayList<>();
+        if (bills.isEmpty()) {
+            return itemList;
+        }
+        MoneyBusterSQLiteOpenHelper db = MoneyBusterSQLiteOpenHelper.getInstance(context);
+        String currency = null;
+        DBProject project = db.getProject(projectId);
+        if (project != null) {
+            currency = project.getCurrencyName();
+        }
+        final String currencySuffix = (currency == null || currency.trim().isEmpty()) ? "" : " " + currency.trim();
+        final String settleWhat = context.getString(R.string.settle_bill_what);
+        SimpleDateFormat monthFormat = new SimpleDateFormat("LLLL yyyy", Locale.getDefault());
+
+        String currentKey = null;
+        SectionItem currentSection = null;
+        double currentTotal = 0;
+        for (DBBill bill : bills) {
+            String date = bill.getDate();
+            String key = (date != null && date.length() >= 7) ? date.substring(0, 7) : "";
+            if (!key.equals(currentKey)) {
+                if (currentSection != null) {
+                    currentSection.setTotal(formatAmount(currentTotal) + currencySuffix);
+                }
+                String title = key;
+                try {
+                    title = monthFormat.format(sdf.parse(key + "-01"));
+                    if (!title.isEmpty()) {
+                        title = title.substring(0, 1).toUpperCase(Locale.getDefault()) + title.substring(1);
+                    }
+                } catch (Exception e) {
+                    // dejamos la clave yyyy-MM como título
+                }
+                currentSection = new SectionItem(title);
+                itemList.add(currentSection);
+                currentKey = key;
+                currentTotal = 0;
+            }
+            boolean isReimbursement = bill.getCategoryRemoteId() == DBBill.CATEGORY_REIMBURSEMENT
+                    || settleWhat.equals(bill.getWhat());
+            if (!isReimbursement) {
+                currentTotal += bill.getAmount();
+            }
+            itemList.add(bill);
+        }
+        if (currentSection != null) {
+            currentSection.setTotal(formatAmount(currentTotal) + currencySuffix);
+        }
         return itemList;
+    }
+
+    private static String formatAmount(double amount) {
+        double rounded = Math.round(amount * 100.0) / 100.0;
+        return String.format(Locale.getDefault(), "%.2f", rounded);
     }
 
     @Override

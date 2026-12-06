@@ -417,4 +417,18 @@
         <item quantity="other">%d selected</item>
     </plurals>
     <string name="fab_manage_currencies">Manage currencies</string>
+    <string name="debts_title">Debts</string>
+    <string name="debts_none">All settled up</string>
+    <string name="pref_key_material_you" translatable="false">materialYou</string>
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="settings_material_you_title">Material You colors</string>
+    <string name="settings_material_you_summary">Use the colors of your wallpaper (Android 12 or newer)</string>
+    <string name="confirm_delete_remote_project_message">Project %1$s will be permanently deleted on the server, with all its bills, for every member.</string>
+    <string name="remote_project_deleted">Project %1$s deleted on the server</string>
+    <string name="error_delete_remote_project">Error deleting the project on the server: %s</string>
+    <string name="share_settle_bills_header">Bills:</string>
+    <string name="share_settle_bills_total">Total: %s</string>
+    <string name="cospend_link_not_found">This project is not in MoneyBuster, opening it in the browser</string>
+    <string name="drawer_members_title">Members</string>
 </resources>

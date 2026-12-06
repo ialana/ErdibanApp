@@ -67,6 +67,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
      */
     public void setItemList(@NonNull List<Item> itemList) {
         this.itemList = itemList;
+        currencySuffixCache.clear();
         notifyDataSetChanged();
     }
 
@@ -122,11 +123,17 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         Item item = itemList.get(position);
         if (item.isSection()) {
             SectionItem section = (SectionItem) item;
-            ((SectionViewHolder) holder).sectionTitle.setText(section.geTitle());
+            SectionViewHolder sh = (SectionViewHolder) holder;
+            sh.sectionTitle.setText(section.geTitle());
+            if (sh.sectionTotal != null) {
+                String total = section.getTotal();
+                sh.sectionTotal.setText(total == null ? "" : total);
+            }
         } else {
             final DBBill bill = (DBBill) item;
             final BillViewHolder nvHolder = ((BillViewHolder) holder);
             nvHolder.billSwipeable.setAlpha(1.0f);
+            nvHolder.billSwipeable.setTranslationX(0f);
             String whatPrefix = "";
             // payment mode char
             String oldPaymentMode = bill.getPaymentMode();
@@ -220,17 +227,25 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             Log.d(TAG, "[get member of project " + bill.getProjectId() + " with remoteid : "+bill.getPayerId()+"]");
             double rAmount = Math.round(bill.getAmount() * 100.0 ) / 100.0;
-            String subtitle = SupportUtil.normalNumberFormat.format(rAmount);
-            subtitle += " (" + db.getMember(bill.getPayerId()).getName();
-            subtitle += " → ";
-            for (long boRId : bill.getBillOwersIds()) {
-                String name = db.getMember(boRId).getName();
-                subtitle += name + ", ";
+            // importe destacado a la derecha, con la moneda del proyecto
+            if (nvHolder.billAmount != null) {
+                nvHolder.billAmount.setText(
+                        String.format(Locale.getDefault(), "%.2f", rAmount) + getCurrencySuffix(bill.getProjectId())
+                );
             }
-            subtitle = subtitle.replaceAll(", $", "");
-            subtitle += ")";
+            // "Pagador → deudores"
+            StringBuilder subtitle = new StringBuilder(db.getMember(bill.getPayerId()).getName());
+            subtitle.append("  \u2192  ");
+            boolean first = true;
+            for (long boRId : bill.getBillOwersIds()) {
+                if (!first) {
+                    subtitle.append(", ");
+                }
+                subtitle.append(db.getMember(boRId).getName());
+                first = false;
+            }
 
-            nvHolder.billSubtitle.setText(Html.fromHtml(subtitle));
+            nvHolder.billSubtitle.setText(subtitle.toString());
 
             boolean isProjectLocal = ProjectType.LOCAL.equals(projectType);
             nvHolder.syncIcon.setVisibility((isProjectLocal || bill.getState() == DBBill.STATE_OK) ? View.INVISIBLE : View.VISIBLE);
@@ -239,9 +254,14 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             nvHolder.repeatIcon.setVisibility(DBBill.NON_REPEATED.equals(repeat) ? View.GONE : View.VISIBLE);
 
             if (selected.contains(position)) {
-                nvHolder.billSwipeable.setBackgroundResource(R.color.bg_highlighted);
+                int primary = ColorUtils.primaryColor(db.getContext());
+                nvHolder.billSwipeable.setCardBackgroundColor(
+                        android.graphics.Color.argb(90, android.graphics.Color.red(primary),
+                                android.graphics.Color.green(primary), android.graphics.Color.blue(primary))
+                );
             } else {
-                nvHolder.billSwipeable.setBackgroundResource(R.color.bg_normal);
+                // contexto de la vista (sigue el tema claro/oscuro de la app, no el del sistema)
+                nvHolder.billSwipeable.setCardBackgroundColor(ContextCompat.getColor(nvHolder.itemView.getContext(), R.color.card_bg));
             }
         }
     }
@@ -250,9 +270,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         String stringDate = bill.getDate();
         try {
             Date date = sdf.parse(stringDate);
-            java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(db.getContext());
-            Log.v(TAG, "set formatted date item orig "+stringDate+" transformed to "+dateFormat.format(date));
-            billDate.setText(Html.fromHtml(dateFormat.format(date)));
+            billDate.setText(relativeDate(date));
         } catch (Exception e) {
             billDate.setText(Html.fromHtml(stringDate));
         }
@@ -263,7 +281,57 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         //}
     }
 
+    /** Fecha amigable: "Gaur", "Atzo" o fecha corta (sin año si es el año actual). */
+    private String relativeDate(Date date) {
+        java.util.Calendar today = java.util.Calendar.getInstance();
+        java.util.Calendar day = java.util.Calendar.getInstance();
+        day.setTime(date);
+        if (sameDay(today, day)) {
+            return db.getContext().getString(R.string.date_today);
+        }
+        java.util.Calendar yesterday = java.util.Calendar.getInstance();
+        yesterday.add(java.util.Calendar.DAY_OF_YEAR, -1);
+        if (sameDay(yesterday, day)) {
+            return db.getContext().getString(R.string.date_yesterday);
+        }
+        int flags = android.text.format.DateUtils.FORMAT_SHOW_DATE
+                | android.text.format.DateUtils.FORMAT_ABBREV_MONTH
+                | android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY
+                | android.text.format.DateUtils.FORMAT_ABBREV_WEEKDAY;
+        if (day.get(java.util.Calendar.YEAR) == today.get(java.util.Calendar.YEAR)) {
+            flags |= android.text.format.DateUtils.FORMAT_NO_YEAR;
+        } else {
+            flags |= android.text.format.DateUtils.FORMAT_SHOW_YEAR;
+        }
+        return android.text.format.DateUtils.formatDateTime(db.getContext(), date.getTime(), flags);
+    }
+
+    private static boolean sameDay(java.util.Calendar a, java.util.Calendar b) {
+        return a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR)
+                && a.get(java.util.Calendar.DAY_OF_YEAR) == b.get(java.util.Calendar.DAY_OF_YEAR);
+    }
+
+    private final java.util.Map<Long, String> currencySuffixCache = new java.util.HashMap<>();
+
+    private String getCurrencySuffix(long projectId) {
+        String cached = currencySuffixCache.get(projectId);
+        if (cached != null) {
+            return cached;
+        }
+        String suffix = "";
+        DBProject p = db.getProject(projectId);
+        if (p != null && p.getCurrencyName() != null && !p.getCurrencyName().trim().isEmpty()) {
+            suffix = " " + p.getCurrencyName().trim();
+        }
+        currencySuffixCache.put(projectId, suffix);
+        return suffix;
+    }
+
     public boolean select(Integer position) {
+        Item item = getItem(position);
+        if (item == null || item.isSection()) {
+            return false;
+        }
         return !selected.contains(position) && selected.add(position);
     }
 
@@ -319,7 +387,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     public class BillViewHolder extends RecyclerView.ViewHolder implements View.OnLongClickListener, View.OnClickListener {
-        public View billSwipeable;
+        public com.google.android.material.card.MaterialCardView billSwipeable;
         View billSwipeFrame;
         ImageView avatar;
         TextView billTextToggleLeft;
@@ -328,6 +396,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         TextView billDate;
         TextView billTime;
         TextView billSubtitle;
+        TextView billAmount;
         ImageView syncIcon;
         ImageView repeatIcon;
 
@@ -342,6 +411,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             this.billDate = v.findViewById(R.id.billDate);
             this.billTime = v.findViewById(R.id.billTime);
             this.billSubtitle = v.findViewById(R.id.billExcerpt);
+            this.billAmount = v.findViewById(R.id.billAmount);
             this.syncIcon = v.findViewById(R.id.syncIcon);
             this.repeatIcon = v.findViewById(R.id.repeatIcon);
             v.setOnClickListener(this);
@@ -364,16 +434,18 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public void showSwipe(boolean left) {
             billTextToggleLeft.setVisibility(left ? View.VISIBLE : View.INVISIBLE);
             billDeleteRight.setVisibility(left ? View.INVISIBLE : View.VISIBLE);
-            billSwipeFrame.setBackgroundResource(left ? R.color.bg_warning : R.color.bg_attention);
+            billSwipeFrame.setBackgroundResource(left ? R.drawable.swipe_bg_warning : R.drawable.swipe_bg_attention);
         }
     }
 
     public static class SectionViewHolder extends RecyclerView.ViewHolder {
         TextView sectionTitle;
+        TextView sectionTotal;
 
         private SectionViewHolder(View view) {
             super(view);
             sectionTitle = view.findViewById(R.id.sectionTitle);
+            sectionTotal = view.findViewById(R.id.sectionTotal);
         }
     }
 }

@@ -467,17 +467,17 @@ public class NewProjectFragment extends ThemedFragment {
         // always check project ID
         if (todoCreate) {
             if (projectId.equals("")) {
-                newProjectIdInputLayout.setBackgroundColor(warningColor);
+                newProjectIdInputLayout.setError(getString(R.string.mandatory));
                 valid = false;
             } else {
-                newProjectIdInputLayout.setBackgroundColor(defaultColor);
+                newProjectIdInputLayout.setError(null);
             }
         } else {
             if (projectId.equals("") && !isIhmInvitationLink && !isCospendScheme) {
-                newProjectIdInputLayout.setBackgroundColor(warningColor);
+                newProjectIdInputLayout.setError(getString(R.string.mandatory));
                 valid = false;
             } else {
-                newProjectIdInputLayout.setBackgroundColor(defaultColor);
+                newProjectIdInputLayout.setError(null);
             }
         }
 
@@ -486,24 +486,24 @@ public class NewProjectFragment extends ThemedFragment {
                     !isCospendScheme
                     && (projectUrl.equals("") || !isValidUrl(projectUrl))
             ) {
-                newProjectUrlInputLayout.setBackgroundColor(warningColor);
+                newProjectUrlInputLayout.setError(getString(R.string.mandatory));
                 valid = false;
             } else {
-                newProjectUrlInputLayout.setBackgroundColor(defaultColor);
+                newProjectUrlInputLayout.setError(null);
             }
             if (todoCreate) {
                 if (type.equals(ProjectType.IHATEMONEY) && projectPassword.equals("")) {
-                    newProjectPasswordInputLayout.setBackgroundColor(warningColor);
+                    newProjectPasswordInputLayout.setError(getString(R.string.mandatory));
                     valid = false;
                 } else {
-                    newProjectPasswordInputLayout.setBackgroundColor(defaultColor);
+                    newProjectPasswordInputLayout.setError(null);
                 }
             } else {
                 if (projectPassword.equals("") && !isIhmInvitationLink && !isCospendScheme) {
-                    newProjectPasswordInputLayout.setBackgroundColor(warningColor);
+                    newProjectPasswordInputLayout.setError(getString(R.string.mandatory));
                     valid = false;
                 } else {
-                    newProjectPasswordInputLayout.setBackgroundColor(defaultColor);
+                    newProjectPasswordInputLayout.setError(null);
                 }
             }
         }
@@ -512,16 +512,16 @@ public class NewProjectFragment extends ThemedFragment {
         if (todoCreate) {
             if (!type.equals(ProjectType.LOCAL)) {
                 if (projectName.equals("")) {
-                    newProjectNameInputLayout.setBackgroundColor(warningColor);
+                    newProjectNameInputLayout.setError(getString(R.string.mandatory));
                     valid = false;
                 } else {
-                    newProjectNameInputLayout.setBackgroundColor(defaultColor);
+                    newProjectNameInputLayout.setError(null);
                 }
                 if (!SupportUtil.isValidEmail(projectEmail)) {
-                    newProjectEmailInputLayout.setBackgroundColor(warningColor);
+                    newProjectEmailInputLayout.setError(getString(R.string.mandatory));
                     valid = false;
                 } else {
-                    newProjectEmailInputLayout.setBackgroundColor(defaultColor);
+                    newProjectEmailInputLayout.setError(null);
                 }
             }
         } else {
@@ -558,13 +558,13 @@ public class NewProjectFragment extends ThemedFragment {
         if (todoCreate) {
             whatTodoCreate.setTypeface(Typeface.DEFAULT_BOLD);
             whatTodoJoin.setTypeface(Typeface.DEFAULT);
-            whatTodoCreate.setTextSize(12);
-            whatTodoJoin.setTextSize(10);
+            whatTodoCreate.setTextSize(14);
+            whatTodoJoin.setTextSize(14);
         } else {
             whatTodoCreate.setTypeface(Typeface.DEFAULT);
             whatTodoJoin.setTypeface(Typeface.DEFAULT_BOLD);
-            whatTodoCreate.setTextSize(10);
-            whatTodoJoin.setTextSize(12);
+            whatTodoCreate.setTextSize(14);
+            whatTodoJoin.setTextSize(14);
         }
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -572,9 +572,9 @@ public class NewProjectFragment extends ThemedFragment {
         params.rightMargin = 65;
 
         if (type.equals(ProjectType.LOCAL)) {
-            whereLocal.setTextSize(12);
-            whereIhm.setTextSize(10);
-            whereCospend.setTextSize(10);
+            whereLocal.setTextSize(14);
+            whereIhm.setTextSize(14);
+            whereCospend.setTextSize(14);
             whereLocal.setTypeface(Typeface.DEFAULT_BOLD);
             whereIhm.setTypeface(Typeface.DEFAULT);
             whereCospend.setTypeface(Typeface.DEFAULT);
@@ -584,9 +584,9 @@ public class NewProjectFragment extends ThemedFragment {
             chooseFromNextcloudButton.setVisibility(View.GONE);
             importButton.setVisibility(View.VISIBLE);
         } else if (type.equals(ProjectType.IHATEMONEY)) {
-            whereLocal.setTextSize(10);
-            whereIhm.setTextSize(12);
-            whereCospend.setTextSize(10);
+            whereLocal.setTextSize(14);
+            whereIhm.setTextSize(14);
+            whereCospend.setTextSize(14);
             whereLocal.setTypeface(Typeface.DEFAULT);
             whereIhm.setTypeface(Typeface.DEFAULT_BOLD);
             whereCospend.setTypeface(Typeface.DEFAULT);
@@ -600,9 +600,9 @@ public class NewProjectFragment extends ThemedFragment {
             chooseFromNextcloudButton.setVisibility(View.GONE);
             importButton.setVisibility(View.GONE);
         } else if (type.equals(ProjectType.COSPEND)) {
-            whereLocal.setTextSize(10);
-            whereIhm.setTextSize(10);
-            whereCospend.setTextSize(12);
+            whereLocal.setTextSize(14);
+            whereIhm.setTextSize(14);
+            whereCospend.setTextSize(14);
             whereLocal.setTypeface(Typeface.DEFAULT);
             whereIhm.setTypeface(Typeface.DEFAULT);
             whereCospend.setTypeface(Typeface.DEFAULT_BOLD);

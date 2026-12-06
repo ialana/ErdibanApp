@@ -185,6 +185,9 @@ public class BillsListViewActivity
     View noProjectsView;
     View noMembersView;
     View noBillsView;
+    MaterialCardView debtsCard;
+    View debtsSettleButton;
+    LinearLayout debtsRows;
 
     private DrawerLayoutBinding binding;
 
@@ -257,9 +260,28 @@ public class BillsListViewActivity
         noProjectsView = findViewById(R.id.layout_no_projects);
         noMembersView = findViewById(R.id.layout_no_project_members);
         noBillsView = findViewById(R.id.layout_no_bills);
+        debtsCard = findViewById(R.id.debts_card);
+        debtsRows = findViewById(R.id.debts_rows);
+        View.OnClickListener openSettle = v -> {
+            long pid = PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).getLong("selected_project", 0);
+            if (pid != 0) {
+                onSettleProjectClick(pid);
+            }
+        };
+        debtsCard.setOnClickListener(openSettle);
+        debtsSettleButton = findViewById(R.id.debts_settle_button);
+        debtsSettleButton.setOnClickListener(openSettle);
+        // botón Kitatu con el color de la app (fondo suave + texto e icono en el color)
+        int settleColor = ColorUtils.primaryColor(this);
+        com.google.android.material.button.MaterialButton settleButton =
+                (com.google.android.material.button.MaterialButton) debtsSettleButton;
+        settleButton.setBackgroundTintList(ColorStateList.valueOf(
+                Color.argb(48, Color.red(settleColor), Color.green(settleColor), Color.blue(settleColor))));
+        settleButton.setTextColor(settleColor);
+        settleButton.setIconTint(ColorStateList.valueOf(settleColor));
 
         lastSyncLayout.setVisibility(GONE);
-        lastSyncLayout.setBackgroundColor(ColorUtils.primaryDarkColor(this));
+
 
         db = MoneyBusterSQLiteOpenHelper.getInstance(this);
 
@@ -297,6 +319,8 @@ public class BillsListViewActivity
         if (backgroundSyncEnabled) {
             SyncWorker.submitWork(this);
         }
+
+        handleCospendLink(getIntent());
 
         long projectToSelect = getIntent().getLongExtra(PARAM_PROJECT_TO_SELECT, 0);
         if (projectToSelect != 0) {
@@ -447,7 +471,8 @@ public class BillsListViewActivity
         setSupportActionBar(toolbar);
         int colors[] = {ColorUtils.primaryColor(this), ColorUtils.primaryLightColor(this)};
         GradientDrawable gradientDrawable = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT, colors);
+                GradientDrawable.Orientation.TL_BR, colors);
+        gradientDrawable.setCornerRadius(24 * getResources().getDisplayMetrics().density);
         drawerLayout.findViewById(R.id.drawer_top_layout).setBackground(gradientDrawable);
 
         // hide nextcloud related stuff if needed
@@ -461,9 +486,10 @@ public class BillsListViewActivity
         ImageView logoView = drawerLayout.findViewById(R.id.drawer_logo);
         logoView.setColorFilter(ColorUtils.primaryColor(this), PorterDuff.Mode.OVERLAY);
 
-        int colorsLastSync[] = {ColorUtils.primaryDarkColor(this), ColorUtils.primaryColor(this)};
-        GradientDrawable gradientDrawable2 = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT, colorsLastSync);
+        // pastilla semitransparente para la última sincronización
+        GradientDrawable gradientDrawable2 = new GradientDrawable();
+        gradientDrawable2.setColor(Color.argb(56, 255, 255, 255));
+        gradientDrawable2.setCornerRadius(100 * getResources().getDisplayMetrics().density);
         lastSyncLayout.setBackground(gradientDrawable2);
 
         menuButton.setOnClickListener((v) -> drawerLayout.openDrawer(GravityCompat.START));
@@ -693,10 +719,18 @@ public class BillsListViewActivity
 
     @Override
     public void onManageProjectClick(long projectId) {
-        CharSequence[] choices = new CharSequence[]{
-                getString(R.string.action_edit_project),
-                getString(R.string.fab_rm_project)
-        };
+        DBProject managedProject = db.getProject(projectId);
+        boolean canDeleteRemote = managedProject != null && !managedProject.isLocal();
+        CharSequence[] choices = canDeleteRemote
+                ? new CharSequence[]{
+                        getString(R.string.action_edit_project),
+                        getString(R.string.fab_rm_project),
+                        getString(R.string.menu_delete_project_remote)
+                }
+                : new CharSequence[]{
+                        getString(R.string.action_edit_project),
+                        getString(R.string.fab_rm_project)
+                };
 
         AlertDialog.Builder selectBuilder = new ThemedMaterialAlertDialogBuilder(this);
         selectBuilder.setTitle(getString(R.string.choose_project_management_action));
@@ -705,8 +739,10 @@ public class BillsListViewActivity
             public void onClick(DialogInterface dialog, int which) {
                 if (which == 0) {
                     onEditProjectClick(projectId);
-                } else {
+                } else if (which == 1) {
                     onRemoveProjectClick(projectId);
+                } else {
+                    onDeleteRemoteProjectClick(projectId);
                 }
                 dialog.dismiss();
             }
@@ -728,6 +764,52 @@ public class BillsListViewActivity
         } else {
             showToast(getString(R.string.edit_project_local_impossible));
         }
+    }
+
+    /** Borra el proyecto en el servidor (Cospend/IHateMoney) y, si va bien, también del móvil. */
+    private void onDeleteRemoteProjectClick(long projectId) {
+        if (projectId == 0) return;
+        DBProject proj = db.getProject(projectId);
+        if (proj == null || proj.isLocal()) return;
+        String projName = proj.getName();
+        final String projectNameString = (projName == null || "".equals(projName)) ? proj.getRemoteId() : projName;
+
+        new ThemedMaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.confirm_delete_project_dialog_title))
+                .setMessage(getString(R.string.confirm_delete_remote_project_message, projectNameString))
+                .setPositiveButton(getString(R.string.simple_yes), (dialog, which) -> {
+                    ICallback deleteCallback = new ICallback() {
+                        @Override
+                        public void onFinish() {
+                        }
+
+                        @Override
+                        public void onFinish(String result, String message) {
+                            if (message == null || message.isEmpty()) {
+                                List<DBProject> dbProjects = db.getProjects();
+                                if (dbProjects.size() > 0) {
+                                    setSelectedProject(dbProjects.get(0).getId());
+                                } else {
+                                    setSelectedProject(0);
+                                }
+                                setupDrawerProjects();
+                                refreshLists();
+                                showToast(getString(R.string.remote_project_deleted, projectNameString), Toast.LENGTH_LONG);
+                            } else {
+                                showToast(getString(R.string.error_delete_remote_project, message), Toast.LENGTH_LONG);
+                            }
+                        }
+
+                        @Override
+                        public void onScheduled() {
+                        }
+                    };
+                    if (!db.getMoneyBusterServerSyncHelper().deleteRemoteProject(projectId, deleteCallback)) {
+                        showToast(getString(R.string.remote_project_operation_no_network), Toast.LENGTH_LONG);
+                    }
+                })
+                .setNegativeButton(getString(R.string.simple_no), null)
+                .show();
     }
 
     private void onRemoveProjectClick(long projectId) {
@@ -1363,8 +1445,7 @@ public class BillsListViewActivity
         listBillItems.setAdapter(adapter);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
         listBillItems.setLayoutManager(linearLayoutManager);
-        listBillItems.addItemDecoration(new DividerItemDecoration(listBillItems.getContext(),
-                linearLayoutManager.getOrientation()));
+        // sin líneas separadoras: cada gasto es ahora una tarjeta
         ItemTouchHelper touchHelper = new ItemTouchHelper(new SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
             @Override
             public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
@@ -1534,6 +1615,7 @@ public class BillsListViewActivity
                 // this needs to be inside the BillsLoader because otherwise the noBillsView
                 // will overwrite the noMembersView (since no members => no bills).
                 int memberCount = db.getMembersOfProject(selectedProjectId, null).size();
+                updateDebtsCard(selectedProjectId, memberCount);
                 if (memberCount == 0) {
                     swipeRefreshLayout.setVisibility(View.GONE);
                     noProjectsView.setVisibility(View.GONE);
@@ -1561,6 +1643,92 @@ public class BillsListViewActivity
         };
         new LoadBillsListTask(getApplicationContext(), callback, navigationSelection, query, projId).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
         new LoadMembersTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+    }
+
+    /**
+     * Muestra encima de la lista de gastos quién debe cuánto a quién (kitatu óptimo).
+     */
+    private void updateDebtsCard(long projectId, int memberCount) {
+        if (debtsCard == null) return;
+        DBProject proj = (projectId == 0) ? null : db.getProject(projectId);
+        if (proj == null || memberCount == 0) {
+            debtsCard.setVisibility(View.GONE);
+            return;
+        }
+
+        Map<Long, Integer> membersNbBills = new HashMap<>();
+        HashMap<Long, Double> membersBalance = new HashMap<>();
+        HashMap<Long, Double> membersPaid = new HashMap<>();
+        HashMap<Long, Double> membersSpent = new HashMap<>();
+        SupportUtil.getStatsOfProject(
+                projectId, db,
+                membersNbBills, membersBalance, membersPaid, membersSpent,
+                -1000, -1000, null, null
+        );
+        List<DBMember> members = db.getMembersOfProject(projectId, MoneyBusterSQLiteOpenHelper.key_name);
+        Map<Long, String> names = new HashMap<>();
+        for (DBMember m : members) {
+            names.put(m.getId(), m.getName());
+        }
+        List<net.eneiluj.moneybuster.model.Transaction> transactions =
+                SupportUtil.settleBills(members, membersBalance, SupportUtil.SETTLE_OPTIMAL);
+
+        String currency = proj.getCurrencyName();
+        String currencySuffix = (currency == null || currency.trim().isEmpty()) ? "" : " " + currency.trim();
+        int textColor = ContextCompat.getColor(this, R.color.fg_default);
+        float density = getResources().getDisplayMetrics().density;
+
+        Map<Long, DBMember> membersById = new HashMap<>();
+        for (DBMember m : members) {
+            membersById.put(m.getId(), m);
+        }
+        float avatarRadius = getResources().getDimension(R.dimen.avatar_radius);
+
+        debtsRows.removeAllViews();
+        boolean nothingToSettle = transactions == null || transactions.isEmpty();
+        if (debtsSettleButton != null) {
+            debtsSettleButton.setVisibility(nothingToSettle ? View.GONE : View.VISIBLE);
+        }
+        if (nothingToSettle) {
+            TextView tv = new TextView(this);
+            tv.setText(getString(R.string.debts_none));
+            tv.setTextColor(textColor);
+            tv.setTextSize(16);
+            tv.setPadding(0, (int) (6 * density), 0, (int) (6 * density));
+            debtsRows.addView(tv);
+        } else {
+            LayoutInflater inflater = LayoutInflater.from(this);
+            for (net.eneiluj.moneybuster.model.Transaction t : transactions) {
+                View row = inflater.inflate(R.layout.debt_row, debtsRows, false);
+                DBMember ower = membersById.get(t.getOwerMemberId());
+                DBMember receiver = membersById.get(t.getReceiverMemberId());
+                ((TextView) row.findViewById(R.id.debt_ower_name)).setText(names.get(t.getOwerMemberId()));
+                ((TextView) row.findViewById(R.id.debt_receiver_name)).setText(names.get(t.getReceiverMemberId()));
+                double rounded = Math.round(t.getAmount() * 100.0) / 100.0;
+                ((TextView) row.findViewById(R.id.debt_amount)).setText(
+                        String.format(java.util.Locale.getDefault(), "%.2f", rounded) + currencySuffix);
+                ((ImageView) row.findViewById(R.id.debt_ower_avatar)).setImageDrawable(memberAvatar(ower, avatarRadius));
+                ((ImageView) row.findViewById(R.id.debt_receiver_avatar)).setImageDrawable(memberAvatar(receiver, avatarRadius));
+                debtsRows.addView(row);
+            }
+        }
+        debtsCard.setVisibility(View.VISIBLE);
+    }
+
+    /** Avatar del miembro: foto si la tiene, si no círculo de su color con la inicial. */
+    private android.graphics.drawable.Drawable memberAvatar(DBMember m, float radius) {
+        if (m == null) {
+            return null;
+        }
+        try {
+            if (m.getAvatar() == null || m.getAvatar().isEmpty()) {
+                return net.eneiluj.moneybuster.android.ui.TextDrawable.createNamedAvatar(
+                        m.getName(), radius, m.getR(), m.getG(), m.getB(), !m.isActivated());
+            }
+            return ColorUtils.getMemberAvatarDrawable(this, m.getAvatar(), !m.isActivated());
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     public ItemAdapter getItemAdapter() {
@@ -1616,6 +1784,49 @@ public class BillsListViewActivity
             searchView.setQuery(intent.getStringExtra(SearchManager.QUERY), true);
         }
         super.onNewIntent(intent);
+        handleCospendLink(intent);
+    }
+
+    /**
+     * Abre el proyecto de un enlace web de Cospend (https://servidor/index.php/apps/cospend/p/ID).
+     * Si el proyecto no está en MoneyBuster, abre el enlace en el navegador.
+     */
+    private void handleCospendLink(Intent intent) {
+        if (intent == null || !Intent.ACTION_VIEW.equals(intent.getAction()) || intent.getData() == null) {
+            return;
+        }
+        android.net.Uri uri = intent.getData();
+        List<String> segments = uri.getPathSegments();
+        int p = segments.indexOf("p");
+        if (p < 1 || p + 1 >= segments.size() || !"cospend".equals(segments.get(p - 1))) {
+            return;
+        }
+        String remoteId = segments.get(p + 1);
+        String host = uri.getHost();
+        // no volver a procesarlo al recrear la actividad
+        setIntent(new Intent(this, BillsListViewActivity.class));
+
+        for (DBProject proj : db.getProjects()) {
+            String serverUrl = proj.getServerUrl();
+            if (proj.isLocal() || serverUrl == null || !remoteId.equals(proj.getRemoteId())) {
+                continue;
+            }
+            String projHost = android.net.Uri.parse(serverUrl).getHost();
+            if (host != null && host.equalsIgnoreCase(projHost)) {
+                onProjectClick(proj.getId());
+                return;
+            }
+        }
+        // no lo tenemos: abrir en el navegador (forzando navegador para no volver a MoneyBuster)
+        showToast(getString(R.string.cospend_link_not_found), Toast.LENGTH_LONG);
+        try {
+            Intent browser = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER);
+            browser.setData(uri);
+            browser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(browser);
+        } catch (Exception e) {
+            Log.e(TAG, "No browser to open " + uri, e);
+        }
     }
 
     private final ActivityResultLauncher<Intent> addProjectLauncher =

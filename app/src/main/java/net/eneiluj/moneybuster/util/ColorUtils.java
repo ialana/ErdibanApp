@@ -28,7 +28,20 @@ import net.eneiluj.moneybuster.R;
 
 public class ColorUtils {
 
+    /** true si el usuario ha activado Material You y el sistema lo soporta (Android 12+). */
+    public static boolean useMaterialYou(Context context) {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) {
+            return false;
+        }
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        return prefs.getBoolean(context.getString(R.string.pref_key_material_you), false);
+    }
+
     public static int primaryColor(Context context) {
+        if (useMaterialYou(context)) {
+            // color de acento generado por Android a partir del fondo de pantalla
+            return ContextCompat.getColor(context, android.R.color.system_accent1_500);
+        }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         boolean useServerColor = prefs.getBoolean(context.getString(R.string.pref_key_use_server_color), true);
         int serverColor = prefs.getInt(context.getString(R.string.pref_key_server_color), -1);

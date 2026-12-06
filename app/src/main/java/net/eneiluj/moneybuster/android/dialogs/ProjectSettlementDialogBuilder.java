@@ -69,7 +69,8 @@ public class ProjectSettlementDialogBuilder {
 
         builder.setTitle(context.getString(R.string.settle_dialog_title));
         builder.setIcon(R.drawable.ic_compare_arrows_grey_24dp);
-        builder.setPositiveButton(R.string.simple_ok, (DialogInterface dialog, int which) -> dialog.dismiss());
+        // botón de cerrar abajo del todo (neutral = último en la pila de botones)
+        builder.setNeutralButton(R.string.simple_close, (DialogInterface dialog, int which) -> dialog.dismiss());
 
         String projectName;
         if (proj.getName() == null) {
@@ -140,7 +141,8 @@ public class ProjectSettlementDialogBuilder {
         centerMemberSpinner.setAdapter(userAdapter);
         centerMemberSpinner.getSelectedItemPosition();
 
-        builder.setNegativeButton(R.string.simple_create_bills, (DialogInterface dialog, int which) -> {
+        // acción principal arriba: registrar la kitapena creando los gastos de reembolso
+        builder.setPositiveButton(R.string.simple_create_bills, (DialogInterface dialog, int which) -> {
                     UserItem item = (UserItem) centerMemberSpinner.getSelectedItem();
                     final List<Transaction> transactions = settleBills(membersSortedByName, membersBalance, item.getId());
                     if (transactions == null || transactions.size() == 0) {
@@ -149,7 +151,7 @@ public class ProjectSettlementDialogBuilder {
                     createBillsFromTransactions(projectId, transactions);
                 }
         );
-        builder.setNeutralButton(R.string.simple_settle_share, (DialogInterface dialog, int which) -> {
+        builder.setNegativeButton(R.string.simple_settle_share, (DialogInterface dialog, int which) -> {
                     String text = context.getString(R.string.share_settle_intro, projectName) + "\n";
                     UserItem item = (UserItem) centerMemberSpinner.getSelectedItem();
                     final List<Transaction> transactions = settleBills(membersSortedByName, membersBalance, item.getId());
@@ -169,6 +171,13 @@ public class ProjectSettlementDialogBuilder {
                                 memberIdToName.get(t.getReceiverMemberId()),
                                 amount
                         );
+                    }
+                    // tabla con todos los gastos del proyecto
+                    text += buildBillsTable(memberIdToName);
+                    // enlace al proyecto en Cospend (se abre en MoneyBuster si está instalado)
+                    String serverUrl = proj.getServerUrl();
+                    if (serverUrl != null && serverUrl.contains("/apps/cospend")) {
+                        text += "\n\nCospend: " + serverUrl.replaceAll("/+$", "") + "/p/" + proj.getRemoteId();
                     }
                     // share it
                     Intent shareIntent = new Intent();
@@ -202,6 +211,58 @@ public class ProjectSettlementDialogBuilder {
         updateSettlement(membersBalance, memberIdToName, item.getId());
 
         return builder.show();
+    }
+
+    /**
+     * Lista de todos los gastos del proyecto para el texto compartido:
+     * "• 03/12/26 · 17,00 €", "   - Aterkia Maren", "   - Imanol → Imanol, Olatz".
+     */
+    private String buildBillsTable(Map<Long, String> memberIdToName) {
+        List<DBBill> bills = db.getBillsOfProject(projectId);
+        String currency = proj.getCurrencyName();
+        String currencySuffix = (currency == null || currency.trim().isEmpty()) ? "" : " " + currency.trim();
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT);
+        java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(context);
+
+        StringBuilder sb = new StringBuilder();
+        double total = 0;
+        int count = 0;
+        for (DBBill bill : bills) {
+            if (bill.getState() == DBBill.STATE_DELETED) {
+                continue;
+            }
+            if (count == 0) {
+                sb.append("\n\n").append(context.getString(R.string.share_settle_bills_header)).append("\n");
+            }
+            String date = bill.getDate();
+            try {
+                date = dateFormat.format(sdf.parse(bill.getDate()));
+            } catch (Exception e) {
+                // dejamos la fecha tal cual
+            }
+            String what = android.text.Html.fromHtml(bill.getWhat()).toString();
+            double amount = Math.round(bill.getAmount() * 100.0) / 100.0;
+            sb.append("\n• ").append(date)
+                    .append(" · ").append(String.format(java.util.Locale.getDefault(), "%.2f", amount)).append(currencySuffix)
+                    .append("\n   - ").append(what);
+            StringBuilder owers = new StringBuilder();
+            for (long owerId : bill.getBillOwersIds()) {
+                if (owers.length() > 0) owers.append(", ");
+                String n = memberIdToName.get(owerId);
+                owers.append(n == null ? "?" : n);
+            }
+            String payer = memberIdToName.get(bill.getPayerId());
+            sb.append("\n   - ").append(payer == null ? "?" : payer).append(" \u2192 ").append(owers);
+            total += bill.getAmount();
+            count++;
+        }
+        if (count > 0) {
+            double rTotal = Math.round(total * 100.0) / 100.0;
+            sb.append("\n\n").append(context.getString(
+                    R.string.share_settle_bills_total,
+                    String.format(java.util.Locale.getDefault(), "%.2f", rTotal) + currencySuffix));
+        }
+        return sb.toString();
     }
 
     private void updateSettlement(
