@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">有什么新功能？\n\n* 统计过滤器\n* 自动生成结算账单\n* 通过拥有者用户名搜索\n* 和更多 :-)</string>
   <string name="first_welcome_dialog_content">首先，配置Nextcloud帐户或创建/加入一个项目 (IHateMoney或Nextcloud Costpend)，然后添加一些成员和/或创建一些账单！\n\n其他主要行动：\n* 解决项目以生成全球还款计划\n* 显示项目统计\n* 分享：生成一个QRCode，其他人可以扫描以加入此项目\n\n在 Android &gt;= 8。 您可以长按动作按钮来显示帮助。</string>
   <string name="changelog">更新日志</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">永久同步</string>
   <string name="insufficient_access_level">您无权执行此操作</string>
   <string name="settings_appearance_category">外观</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">编辑远程项目 %s 时出错</string>
   <string name="error_token_mismatch">请在设置中重新验证您的SSO帐户</string>
   <string name="error_req_failed">请求失败</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">版本</string>
   <string name="about_version">您正使用 &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">维护人员</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">开发人员</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">翻译人员</string>
-  <string name="about_translators_crowdin">在 &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt; 上的钱多多社区</string>
   <string name="about_testers_title">测试人员</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">源代码</string>
-  <string name="about_source">此项目托管于 Gitlab 上: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">议题</string>
-  <string name="about_issues">您可在 Gitlab 议题追踪上反馈错误、提出建议与请求添加特性: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">翻译</string>
-  <string name="about_translate">加入 Crowdin 上的钱多多团队来帮助我们翻译此应用: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">应用许可</string>
   <string name="about_app_license">此应用程序以 GNU 通用公共许可证版本 3 或或更高版本发布</string>
   <string name="about_app_license_button">查看许可</string>

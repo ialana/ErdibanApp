@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">Што е ново?\n\n* Филтри во статистиките\n* Автоматско креирање на сметки за подмирување долг\n* Пребарување по должници\n* И многу повеќе :-)</string>
   <string name="first_welcome_dialog_content">Прво, креирајте Nextcloud сметка или креирајте или приклучете се кон постоечки проект (IHateMoney или Nextcloud Cospend), потоа додадете некој членови и/или креирајте некој сметки!\n\nДруги акции:\n* Подмирување на проектот за да генерира глобален план на плаќање\n* Приказ на статистиката на проектот\n* Споделување: генерирајте QR кодови за другите можат да се приклучат кон проектот\n\nНа Android &gt;= 8.0 можете да го задржите долго копчето за акција и да ви се прикаже повеќе помош.</string>
   <string name="changelog">Листа на промени</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">Трајна синхронизација</string>
   <string name="insufficient_access_level">You are not allowed to perform this action</string>
   <string name="settings_appearance_category">Изглед</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">Грешка при изменување на далечински проект : %s</string>
   <string name="error_token_mismatch">Ве молиме повторно да се најавите на вашата SSO сметка во параметрите</string>
   <string name="error_req_failed">Request failed</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">Верзија</string>
   <string name="about_version">Моментално користите &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Сервисер</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">Програмер</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">Преведувач</string>
-  <string name="about_translators_crowdin">MoneyBuster заедницата &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Тестери</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">Изворен код</string>
-  <string name="about_source">Овој проект е хостиран на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Проблеми</string>
-  <string name="about_issues">Можете да пријавите грешки, предлози за подобрување и барања за одлики на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Преведувач</string>
-  <string name="about_translate">Приклучи се на MoneyBuster тимот на Crowdin и помогни за да се преведе оваа апликација: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Лиценца на апликацијата</string>
   <string name="about_app_license">Оваа апликација е лиценцирана под GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Погледни лиценца</string>

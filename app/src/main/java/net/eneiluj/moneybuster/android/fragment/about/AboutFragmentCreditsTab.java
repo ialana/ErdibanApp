@@ -27,7 +27,7 @@ public class AboutFragmentCreditsTab extends ThemedFragment {
         String versionName = SupportUtil.getAppVersionName(requireContext());
         SupportUtil.setHtml(aboutVersion, R.string.about_version, "v" + versionName);
         SupportUtil.setHtml(aboutMaintainer, R.string.about_maintainer);
-        SupportUtil.setHtml(aboutTranslators, R.string.about_translators_crowdin, getString(R.string.url_translations));
+        SupportUtil.setHtml(aboutTranslators, R.string.about_translators, getString(R.string.url_translations));
         return v;
     }
 

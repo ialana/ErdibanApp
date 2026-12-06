@@ -196,7 +196,7 @@
     <string name="welcome_dialog_content_v13">What\'s new?\n\n* Filters in statistics\n* Automatic settlement bills creation\n* Search by ower name\n* And much more :-)</string>
     <string name="first_welcome_dialog_content">First, configure Nextcloud account or create/join a project (IHateMoney or Nextcloud Cospend), then add some members and/or create some bills!\n\nOther main actions:\n* Settle the project to generate a global repayment plan\n* Show project statistics\n* Share: generate a QRCode that others can scan to join the project\n\nOn Android >= 8.0 you can long press the action buttons to display help.</string>
     <string name="changelog">Changelog</string>
-    <string name="changelog_url" translatable="false">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
+    <string name="changelog_url" translatable="false">https://github.com/ialana/ErdibanApp/blob/main/FORK_CHANGES.md</string>
     <string name="permanent_notification_title">Permanent sync</string>
     <string name="insufficient_access_level">You are not allowed to perform this action</string>
 
@@ -344,28 +344,27 @@
     <!-- Snackbar Actions -->
 
     <!-- URLs -->
-    <string name="url_source" translatable="false">https://gitlab.com/eneiluj/moneybuster</string>
-    <string name="url_issues" translatable="false">https://gitlab.com/eneiluj/moneybuster/issues</string>
-    <string name="url_license" translatable="false">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
+    <string name="url_source" translatable="false">https://github.com/ialana/ErdibanApp</string>
+    <string name="url_issues" translatable="false">https://github.com/ialana/ErdibanApp/issues</string>
+    <string name="url_license" translatable="false">https://github.com/ialana/ErdibanApp/blob/main/LICENSE</string>
     <string name="url_translations" translatable="false">https://crowdin.com/project/moneybuster/</string>
 
     <!-- About -->
     <string name="about_version_title">Version</string>
     <string name="about_version">You are currently using &lt;strong>%1$s&lt;/strong></string>
     <string name="about_maintainer_title">Maintainer</string>
-    <string name="about_maintainer" translatable="false">Julien Veyssier</string>
+    <string name="about_maintainer" translatable="false">ialana</string>
     <string name="about_developers_title">Developers</string>
-    <string name="about_developers" translatable="false">Julien Veyssier, Andy Scherzinger</string>
+    <string name="about_developers" translatable="false">ialana (Erdibanapp)\nJulien Veyssier, Andy Scherzinger (MoneyBuster)</string>
     <string name="about_translators_title">Translators</string>
-    <string name="about_translators_crowdin">MoneyBuster community on &lt;a href="%1$s">Crowdin&lt;/a></string>
     <string name="about_testers_title">Testers</string>
-    <string name="about_testers" translatable="false">Julien Veyssier, Andy Scherzinger</string>
+    <string name="about_testers" translatable="false">ialana (Erdibanapp)\nJulien Veyssier, Andy Scherzinger (MoneyBuster)</string>
     <string name="about_source_title">Source code</string>
-    <string name="about_source">This project is hosted on Gitlab: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_source">This project is hosted on GitHub: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_issues_title">Issues</string>
-    <string name="about_issues">You can report bugs, enhancement proposals and feature requests at the Gitlab issue tracker: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_issues">You can report bugs, enhancement proposals and feature requests at the GitHub issue tracker: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate_title">Translate</string>
-    <string name="about_translate">Join the MoneyBuster team on Crowdin and help us to translate this app: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_translate">Translations are welcome: open an issue or a pull request on GitHub with the texts for your language: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_app_license_title">App license</string>
     <string name="about_app_license">This application is licensed under the GNU GENERAL PUBLIC LICENSE v3+.</string>
     <string name="about_app_license_button">View license</string>
@@ -432,4 +431,6 @@
     <string name="cospend_link_not_found">This project is not in Erdibanapp, opening it in the browser</string>
     <string name="drawer_members_title">Members</string>
     <string name="about_based_on">Erdibanapp is a fork of MoneyBuster by Julien Veyssier (gitlab.com/eneiluj/moneybuster), under the GPLv3 license.</string>
+    <string name="about_translators">Basque: ialana&lt;br>Other languages: MoneyBuster community on &lt;a href="%1$s">Crowdin&lt;/a></string>
+    <string name="about_copyright" translatable="false">© Julien Veyssier and the MoneyBuster contributors\n© 2026 ialana (Erdibanapp changes)</string>
 </resources>

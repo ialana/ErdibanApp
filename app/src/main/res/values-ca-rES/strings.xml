@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">Novetats?\n\n* Filtres a les estadístiques\n* Creació automàtica de factures de reemborsament\n* Cerca pel nom del deutor\n* I molt més :-)</string>
   <string name="first_welcome_dialog_content">Primer, configureu el compte Nextcloud o creeu/uniu-vos a un projecte (IHateMoney o Nextcloud Cospend), després afegiu membres i/o creeu factures!\n\nAltres accions principals:\n* Genereu un pla de reemborsament global\n* Mostrar les estadístiques del projecte\n* Compartir: genera un codi QR perquè altres puguin escanejar-lo i unir-se al projecte\n\nA Android &gt;=8.0 podeu prémer i mantenir els botons per mostrar ajuda.</string>
   <string name="changelog">Registre de canvis</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">Sincronització permanent</string>
   <string name="insufficient_access_level">No teniu permís per realitzar aquesta acció</string>
   <string name="settings_appearance_category">Aparença</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">Hi ha hagut un error a l\'edició del projecte remot: %s</string>
   <string name="error_token_mismatch">Si us plau, torneu a autentificar el vostre compte SSO a configuració</string>
   <string name="error_req_failed">La petició ha fallat</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">Versió</string>
   <string name="about_version">Actualment està fent servir &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Mantenidor</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">Desenvolupadors</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">Traductors</string>
-  <string name="about_translators_crowdin">Comunitat MoneyBuster a &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Provadors</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">Codi font</string>
-  <string name="about_source">Aquest projecte està allotjat a GitLab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Problemes</string>
-  <string name="about_issues">Pot informar d\'errors, propostes de millora i sol·licituds de funcions al seguiment de problemes de GitLab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Traduir</string>
-  <string name="about_translate">Uniu-vos a l\'equip de MoneyBuster de Crowdin i ajudeu-nos a traduir aquesta aplicació: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Llicència de l\'aplicació</string>
   <string name="about_app_license">Aquesta aplicació està llicenciada sota la GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Mostrar la llicència</string>

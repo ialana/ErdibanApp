@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">更新内容\n\n* 集計フィルタ\n* 自動決算請求書発行\n* 債務者名で検索\n* などなど :-)</string>
   <string name="first_welcome_dialog_content">まず、Nextcloudアカウントを設定するか、または（IHateMoneyまたはNextcloudのCospendで）プロジェクトを作成、あるいはプロジェクトに加入し、メンバーを追加したり、請求書を作成したりします。\n\nその他の主なアクション:\n* プロジェクトを決算して全体の精算を行います\n* プロジェクトの集計を表示します\n* 共有: プロジェクトに加入するためのQRコードを表示します\n\nAndroid では &gt;= 8. アクションボタンを長押ししてヘルプを表示できます。</string>
   <string name="changelog">変更履歴</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">恒久的な同期</string>
   <string name="insufficient_access_level">この操作を実行する権限がありません。</string>
   <string name="settings_appearance_category">表示設定</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">リモートプロジェクトの編集でエラーが発生しました: %s</string>
   <string name="error_token_mismatch">設定でSSOアカウントを再認証してください</string>
   <string name="error_req_failed">要求に失敗しました</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">バージョン</string>
   <string name="about_version">あなたがいま使っているのは &lt;strong&gt;%1$s&lt;/strong&gt; です</string>
   <string name="about_maintainer_title">管理者</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">開発者</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">翻訳者</string>
-  <string name="about_translators_crowdin">MoneyBuster コミュニティは &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt; にあります</string>
   <string name="about_testers_title">テストスタッフ</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">ソースコード</string>
-  <string name="about_source">このプロジェクトはGitlabでホストされています: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">問題</string>
-  <string name="about_issues">Gitlab イシュートラッカーでバグ、機能強化の提案、機能要求を報告できます: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">翻訳</string>
-  <string name="about_translate">CrowdinのMoneyBusterチームに参加して、このアプリの翻訳を手伝ってください： &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">アプリケーションライセンス</string>
   <string name="about_app_license">このアプリケーションは GNU General PUBLICライセンス v3+ の下でライセンスされています。</string>
   <string name="about_app_license_button">ライセンスを表示</string>

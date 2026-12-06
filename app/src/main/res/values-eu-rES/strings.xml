@@ -331,14 +331,10 @@
     <string name="about_maintainer_title">Mantentzailea</string>
     <string name="about_developers_title">Garatzaileak</string>
     <string name="about_translators_title">Itzultzaileak</string>
-    <string name="about_translators_crowdin">MoneyBuster komunitatea &lt;a href="%1$s">Crowdin&lt;/a>-en</string>
     <string name="about_testers_title">Probatzaileak</string>
     <string name="about_source_title">Iturburu-kodea</string>
-    <string name="about_source">Proiektu hau Gitlab-en dago ostatatuta: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_issues_title">Arazoak</string>
-    <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili Gitlab-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate_title">Itzuli</string>
-    <string name="about_translate">Batu MoneyBuster taldera Crowdin-en eta lagun iezaguzu aplikazio hau itzultzen: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_app_license_title">Aplikazioaren lizentzia</string>
     <string name="about_app_license">Aplikazio honek GNU GENERAL PUBLIC LICENSE v3+ lizentzia du.</string>
     <string name="about_app_license_button">Ikusi lizentzia</string>
@@ -375,4 +371,8 @@
     <string name="cospend_link_not_found">Proiektu hau ez dago Erdibanapp-en, nabigatzailean irekitzen</string>
     <string name="drawer_members_title">Kideak</string>
     <string name="about_based_on">Erdibanapp MoneyBuster-en fork bat da, Julien Veyssier-ena (gitlab.com/eneiluj/moneybuster), GPLv3 lizentziapean.</string>
+    <string name="about_translators">Euskara: ialana&lt;br>Beste hizkuntzak: MoneyBuster komunitatea &lt;a href="%1$s">Crowdin&lt;/a>-en</string>
+    <string name="about_source">Proiektu hau GitHub-en dago ostatatuta: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili GitHub-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_translate">Itzulpenak ongi etorriak dira: ireki issue edo pull request bat GitHub-en zure hizkuntzako testuekin: &lt;a href="%1$s">%1$s&lt;/a></string>
 </resources>

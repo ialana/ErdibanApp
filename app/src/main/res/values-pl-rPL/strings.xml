@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">Co nowego?\n\n* Filtry w statystykach\n* Automatyczne tworzenie rachunków rozliczeniowych\n* Szukaj według nazwy\n* I wiele więcej :-)</string>
   <string name="first_welcome_dialog_content">Najpierw skonfiguruj konto Nextcloud lub stwórz/dołącz do projektu (IHateMoney lub Nextcloud Cospend), a następnie dodaj niektórych członków i/lub stwórz rachunki!\n\nInne główne działania:\n* Uzupełnij projekt do wygenerowania globalnego planu spłaty\n* Pokaż statystyki projektu\n* Udostępnij: wygeneruj QRCode, który inni mogą zeskanować, aby dołączyć do projektu\n\nNa Androidzie &gt;= 8. możesz przytrzymać przycisk akcji, aby wyświetlić pomoc.</string>
   <string name="changelog">Lista zmian</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">Stała synchronizacja</string>
   <string name="insufficient_access_level">You are not allowed to perform this action</string>
   <string name="settings_appearance_category">Wygląd</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">Błąd podczas zdalnej edycji projektu: %s</string>
   <string name="error_token_mismatch">Proszę ponownie uwierzytelnić swoje konto SSO w ustawieniach</string>
   <string name="error_req_failed">Request failed</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">Wersja</string>
   <string name="about_version">Aktualnie używasz &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Opiekun</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">Twórcy</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">Tłumacze</string>
-  <string name="about_translators_crowdin">Społeczność MoneyBuster na &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Testerzy</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">Kod źródłowy</string>
-  <string name="about_source">Ten projekt jest hostowany na Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Problemy</string>
-  <string name="about_issues">Możesz zgłaszać błędy, propozycje ulepszeń i prośby o funkcje w liście problemów na Gitlabie: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Tłumaczyć</string>
-  <string name="about_translate">Dołącz do zespołu MoneyBuster na Crowdin i pomóż nam przetłumaczyć tę aplikację: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Licencja aplikacji</string>
   <string name="about_app_license">Ta aplikacja jest na licencji GNU GENERAL PUBLIC LICENSE v3 +.</string>
   <string name="about_app_license_button">Pokaż licencję</string>

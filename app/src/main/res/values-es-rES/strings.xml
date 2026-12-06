@@ -195,7 +195,6 @@
   <string name="welcome_dialog_content_v13">¿Qué hay de nuevo?\n\n* Filtros en las estadísticas\n* Creación automática de facturas de liquidación\n* Buscar por nombre del dueño\n* Y mucho más :-)</string>
   <string name="first_welcome_dialog_content">Primero, configura la cuenta de Nextcloud o crea/únete a un proyecto (IHateMoney o Nextcloud Cospend), a continuación añade miembros y/o crea algunas facturas.\n\nOtras acciones principales:\n* Liquidar el proyecto para generar un plan global de pago\n* Mostrar estadísticas del proyecto\n* Compartir: generar un código QR que otros puedan escanear para unirse al proyecto\n\nEn Android &gt;= 8.0 puedes mantener pulsados los botones de acción para mostrar ayuda.</string>
   <string name="changelog">Registro de cambios</string>
-  <string name="changelog_url">https://gitlab.com/eneiluj/moneybuster/blob/master/CHANGELOG.md#change-log</string>
   <string name="permanent_notification_title">Sincronización permanente</string>
   <string name="insufficient_access_level">No estás autorizado para realizar esta acción</string>
   <string name="settings_appearance_category">Apariencia</string>
@@ -327,10 +326,6 @@
   <string name="error_edit_remote_project_helper">Error en la edición remota del proyecto : %s</string>
   <string name="error_token_mismatch">Por favor, vuelva a autenticar su cuenta SSO en ajustes</string>
   <string name="error_req_failed">Petición fallida</string>
-  <string name="url_source">https://gitlab.com/eneiluj/moneybuster</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/moneybuster/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/moneybuster/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/moneybuster/</string>
   <string name="about_version_title">Versión</string>
   <string name="about_version">Actualmente estás usando &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Responsable de mantenimiento</string>
@@ -338,15 +333,11 @@
   <string name="about_developers_title">Programadores</string>
   <string name="about_developers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_translators_title">Traductores</string>
-  <string name="about_translators_crowdin">Comunidad MoneyBuster en &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Probadores</string>
   <string name="about_testers">Julien Veyssier, Andy Scherzinger</string>
   <string name="about_source_title">Código fuente</string>
-  <string name="about_source">Este proyecto está alojado en Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Problemas</string>
-  <string name="about_issues">Puedes notificar errores, propuestas de mejora y solicitudes de características en el seguimiento de problemas de Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Traducir</string>
-  <string name="about_translate">Únete al equipo de MoneyBuster en Crowdin y ayúdanos a traducir esta aplicación: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Licencia de la aplicación</string>
   <string name="about_app_license">Esta aplicación esta licenciada bajo la GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Ver licencia</string>
@@ -404,4 +395,8 @@
     <string name="cospend_link_not_found">Este proyecto no está en Erdibanapp, se abre en el navegador</string>
     <string name="drawer_members_title">Miembros</string>
     <string name="about_based_on">Erdibanapp es un fork de MoneyBuster, de Julien Veyssier (gitlab.com/eneiluj/moneybuster), con licencia GPLv3.</string>
+    <string name="about_translators">Euskera: ialana&lt;br&gt;Otros idiomas: comunidad de MoneyBuster en &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
+    <string name="about_source">Este proyecto está alojado en GitHub: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
+    <string name="about_issues">Puedes notificar errores, propuestas de mejora y solicitudes de funcionalidades en el gestor de incidencias de GitHub: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
+    <string name="about_translate">Las traducciones son bienvenidas: abre una incidencia o un pull request en GitHub con los textos de tu idioma: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
 </resources>
