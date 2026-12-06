@@ -104,7 +104,7 @@ public class NavigationAdapter extends RecyclerView.Adapter<NavigationAdapter.Vi
                 String balanceStr = SupportUtil.normalNumberFormat.format(absCount);
 
                 count.setText(sign + balanceStr);
-                // etiqueta redondeada con fondo suave del mismo color que el saldo
+                // rounded label with a soft background in the same color as the balance
                 int c = count.getCurrentTextColor();
                 android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
                 pill.setColor(Color.argb(40, Color.red(c), Color.green(c), Color.blue(c)));

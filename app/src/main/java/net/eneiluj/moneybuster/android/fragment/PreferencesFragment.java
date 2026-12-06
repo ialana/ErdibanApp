@@ -81,7 +81,7 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
             appColorPref.setVisible(false);
         }
 
-        // Material You: colores del fondo de pantalla (Android 12+)
+        // Material You: wallpaper colors (Android 12+)
         final Preference materialYouPref = findPreference(getString(R.string.pref_key_material_you));
         if (materialYouPref != null) {
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) {
@@ -98,7 +98,7 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
                     boolean serverColor = sp.getBoolean(getString(R.string.pref_key_use_server_color), false);
                     appColorPref.setVisible(!enabled && !serverColor);
                     if (getActivity() != null) {
-                        // guardar ya el valor para que la actividad recreada lo vea
+                        // save the value now so the recreated activity sees it
                         sp.edit().putBoolean(getString(R.string.pref_key_material_you), enabled).commit();
                         getActivity().recreate();
                     }

@@ -15,9 +15,9 @@
 
         <item name="colorPrimaryContainer">@color/primary</item>
         <item name="colorOnPrimaryContainer">@android:color/white</item>
-        <!-- selección del menú lateral; Material You lo sustituye por el color del fondo de pantalla -->
+        <!-- drawer selection; Material You replaces it with the wallpaper color -->
         <item name="colorSecondaryContainer">@color/nav_selected</item>
-        <!-- campos de texto con caja redondeada en toda la app -->
+        <!-- rounded outlined text fields across the app -->
         <item name="textInputStyle">@style/RoundedTextInput</item>
         <item name="colorOnSecondaryContainer">@color/fg_default</item>
     </style>

@@ -69,7 +69,7 @@ public class ProjectSettlementDialogBuilder {
 
         builder.setTitle(context.getString(R.string.settle_dialog_title));
         builder.setIcon(R.drawable.ic_compare_arrows_grey_24dp);
-        // botón de cerrar abajo del todo (neutral = último en la pila de botones)
+        // close button at the very bottom (neutral = last in the stacked buttons)
         builder.setNeutralButton(R.string.simple_close, (DialogInterface dialog, int which) -> dialog.dismiss());
 
         String projectName;
@@ -141,7 +141,7 @@ public class ProjectSettlementDialogBuilder {
         centerMemberSpinner.setAdapter(userAdapter);
         centerMemberSpinner.getSelectedItemPosition();
 
-        // acción principal arriba: registrar la kitapena creando los gastos de reembolso
+        // main action on top: apply the settlement by creating the reimbursement bills
         builder.setPositiveButton(R.string.simple_create_bills, (DialogInterface dialog, int which) -> {
                     UserItem item = (UserItem) centerMemberSpinner.getSelectedItem();
                     final List<Transaction> transactions = settleBills(membersSortedByName, membersBalance, item.getId());
@@ -172,9 +172,9 @@ public class ProjectSettlementDialogBuilder {
                                 amount
                         );
                     }
-                    // tabla con todos los gastos del proyecto
+                    // list of all the project bills
                     text += buildBillsTable(memberIdToName);
-                    // enlace al proyecto en Cospend (se abre en MoneyBuster si está instalado)
+                    // link to the project in Cospend (opens in the app if installed)
                     String serverUrl = proj.getServerUrl();
                     if (serverUrl != null && serverUrl.contains("/apps/cospend")) {
                         text += "\n\nCospend: " + serverUrl.replaceAll("/+$", "") + "/p/" + proj.getRemoteId();
@@ -214,7 +214,7 @@ public class ProjectSettlementDialogBuilder {
     }
 
     /**
-     * Lista de todos los gastos del proyecto para el texto compartido:
+     * List of all the project bills for the shared text:
      * "• 03/12/26 · 17,00 €", "   - Aterkia Maren", "   - Imanol → Imanol, Olatz".
      */
     private String buildBillsTable(Map<Long, String> memberIdToName) {
@@ -238,7 +238,7 @@ public class ProjectSettlementDialogBuilder {
             try {
                 date = dateFormat.format(sdf.parse(bill.getDate()));
             } catch (Exception e) {
-                // dejamos la fecha tal cual
+                // keep the date as is
             }
             String what = android.text.Html.fromHtml(bill.getWhat()).toString();
             double amount = Math.round(bill.getAmount() * 100.0) / 100.0;

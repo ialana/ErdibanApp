@@ -30,7 +30,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <!-- Cabecera: tarjeta redondeada con degradado del color de la app (fondo puesto en código) -->
+            <!-- Header: rounded card with a gradient in the app color (background set in code) -->
             <LinearLayout
                 android:id="@+id/drawer_top_layout"
                 android:layout_width="match_parent"
@@ -102,7 +102,7 @@
                         android:textSize="15sp" />
                 </LinearLayout>
 
-                <!-- Last sync: pastilla semitransparente (fondo puesto en código) -->
+                <!-- Last sync: semi-transparent pill (background set in code) -->
                 <LinearLayout
                     android:id="@+id/drawer_last_sync_layout"
                     android:layout_width="wrap_content"

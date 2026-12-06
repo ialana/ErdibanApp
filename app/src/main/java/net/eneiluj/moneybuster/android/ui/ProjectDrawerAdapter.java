@@ -171,12 +171,12 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
             options.setOnClickListener(this::onMenuClicked);
         }
 
-        /** Opciones del proyecto en una hoja inferior de Material 3 (antes, un PopupMenu). */
+        /** Project options in a Material 3 bottom sheet (previously a PopupMenu). */
         private void onMenuClicked(View view) {
             Context context = itemView.getContext();
             long projectId = projectItem.project.getId();
 
-            // las opciones salen del mismo recurso de menú de siempre
+            // the options come from the same menu resource as before
             final PopupMenu menuSource = new PopupMenu(context, view);
             menuSource.getMenuInflater().inflate(R.menu.menu_drawer_project_options, menuSource.getMenu());
             android.view.Menu menu = menuSource.getMenu();
@@ -189,7 +189,7 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
             int primarySoft = android.graphics.Color.argb(36,
                     android.graphics.Color.red(primary), android.graphics.Color.green(primary), android.graphics.Color.blue(primary));
 
-            // cabecera
+            // header
             ImageView headerIcon = content.findViewById(R.id.sheet_project_icon);
             headerIcon.setImageDrawable(projectItem.getDrawable(context));
             headerIcon.setColorFilter(primary);
@@ -205,7 +205,7 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
                 headerSubtitle.setVisibility(View.GONE);
             }
 
-            // opciones, con un separador tras "monetak" y tras "kitatu"
+            // options, with a separator after "currencies" and after "settle"
             LinearLayout options = content.findViewById(R.id.sheet_options);
             LayoutInflater inflater = LayoutInflater.from(context);
             for (int i = 0; i < menu.size(); i++) {

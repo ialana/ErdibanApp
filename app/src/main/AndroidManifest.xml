@@ -35,7 +35,7 @@
             android:launchMode="singleTask"
             android:exported="true">
 
-            <!-- Enlaces web de proyectos Cospend: se abren en MoneyBuster -->
+            <!-- Cospend project web links: opened in the app -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
