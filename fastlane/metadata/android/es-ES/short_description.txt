@@ -1,1 +1,1 @@
-Gestor de presupuesto compartido multi-proyecto capaz de sincronizarse con servicios auto hospedados de software libre
+Gastos compartidos sincronizados con Nextcloud Cospend e IHateMoney

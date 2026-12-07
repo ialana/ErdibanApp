@@ -1,37 +1,28 @@
-ErdibanApp aurrekontu partekatuen kudeatzaile bat da, IHateMoney eta Nextcloud Cospend-ekin sinkroniza daitekeena.
+ErdibanApp gastu partekatuen kudeatzailea da: lagunekin, familiarekin edo pisukideekin kontuak eraman, eta begirada batean ikusi nork zenbat zor dion nori.
 
-Zertan da desberdina aurrekontu partekatuen beste kudeatzaileekiko?
+Proiektuak mugikorrean gera daitezke edo Nextcloud Cospend edo IHateMoney-rekin sinkroniza daitezke; zuk erabakitzen duzu non dauden zure datuak.
 
-Proiektua lokalean gorde dezakezu edo IHateMoney eta Nextcloud Cospend proiektuekin sinkronizatu.
-Horrela, zure datuak nora doazen aukeratu eta zure pribatutasuna babes dezakezu.
+<b>Ezaugarriak</b>
 
-# Ezaugarriak
+<ul>
+<li>Proiektuak, kideak eta gastuak: gehitu, editatu, ezabatu eta bilatu</li>
+<li>Zorren txartela pantaila nagusian, kontuak kitatzeko modurik onenarekin eta kitapena aplikatzeko botoiarekin</li>
+<li>Gastuak hilabeteka taldekatuta, hileko guztirarekin</li>
+<li>Kitapena partekatu gastuen zerrendarekin, guztirarekin eta Cospend proiekturako estekarekin</li>
+<li>Cospend proiektuen estekak aplikazioan ireki (esteka ErdibanApp-ekin partekatuta)</li>
+<li>Proiektua zerbitzarian ezabatu aplikaziotik</li>
+<li>Estatistikak, proiektuak estekekin edo QR kodeekin partekatu eta inportatu</li>
+<li>Nextcloud kontu bat konektatu, haren Cospend proiektuak automatikoki gehitzeko</li>
+<li>Atzeko planoko sinkronizazioa, jakinarazpenekin</li>
+<li>Material You koloreak eta gai iluna</li>
+<li>Euskaraz, gaztelaniaz, ingelesez eta beste hizkuntza askotan</li>
+</ul>
 
-* Kudeatu proiektuak, kideak eta gastuak (gehitu/kendu/editatu)
-* Bilatu gastuak (ordaintzailearen, izenaren, zenbatekoaren edo dataren arabera)
-* Sortu eta partekatu proiektuaren estatistikak eta kitatze-plana
-* Gai iluna eta aplikazioaren kolore nagusi pertsonalizagarria
-* Partekatu/inportatu proiektuak esteka edo QR kode bidez
-* Konektatu Nextcloud kontu batera proiektuak automatikoki gehitzeko
-* Atzeko planoko sinkronizazio-zerbitzua, gastuen gertaeren jakinarazpenekin
-* Hizkuntza anitzeko interfazea (Crowdin-en itzulia: https://crowdin.com/project/moneybuster)
+<b>Eskakizunak</b>
 
-# Baldintzak
+<ul>
+<li>Android 8.0 edo berriagoa</li>
+<li>Sinkronizatzeko: Cospend aplikazioa duen Nextcloud zerbitzari bat, edo IHateMoney zerbitzari bat. Aplikaziotik urruneko proiektuak sortzeko, zerbitzariak proiektuen sorrera publikoa baimendu behar du.</li>
+</ul>
 
-Proiektu bat IHateMoney-n ostatatu nahi baduzu:
-
-* IHateMoney instantzia bat martxan
-
-Proiektu bat Nextcloud Cospend-en ostatatu nahi baduzu:
-
-* Nextcloud instantzia bat martxan, Cospend aplikazioa instalatuta duela
-
-ErdibanApp-etik urruneko proiektuak sortu nahi badituzu: gaitu proiektu publikoen sorrera zure IHateMoney edo Nextcloud Cospend instantzian.
-
-Aplikazioak Android 8.0 edo berriagoa behar du.
-
-# Alternatibak
-
-Tricount, Cospender, Splitwise eta abar... ez dira software librea eta zure datu pribatuak ematera behartzen zaituzte.
-
-ErdibanApp MoneyBuster-en fork bat da, Julien Veyssier-ena: https://gitlab.com/eneiluj/moneybuster
+ErdibanApp Julien Veyssier-en MoneyBuster-en fork bat da (https://gitlab.com/eneiluj/moneybuster), liburutegi eguneratuekin, euskarazko itzulpenarekin eta interfaze berriarekin. GPLv3 lizentzia.

@@ -1,1 +1,0 @@
-Gestor de orçamentos compartilhados multi projeto capaz de sincronizar com serviços Software Livre auto hospedados

@@ -1,1 +1,1 @@
-Gastu partekatuak kudeatu eta Cospend/IHateMoney-rekin sinkronizatu
+Gastu partekatuak, Nextcloud Cospend eta IHateMoney-rekin sinkronizatuta

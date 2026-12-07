@@ -1,1 +1,0 @@
-Gestione di budget multi-progetto condiviso in grado di sincronizzarsi con i servizi FOSS ospitati autonomamente
