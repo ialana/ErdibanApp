@@ -248,7 +248,6 @@
   <string name="settle_who">Wer zahlt?</string>
   <string name="settle_to_whom">An wen?</string>
   <string name="settle_how_much">Wie viel?</string>
-  <string name="settle_member_center_explanation">Abrechnungsmodus: optimal oder zentriert auf ein Mitglied.\nOptimal hat die geringste Anzahl an Transaktionen. Das Zentrieren auf ein Mitglied lässt alle Transaktionen via dieses Mitglied gehen. Dies ist nützlich, wenn ein Kassenwart zentral das Geld verwaltet.</string>
   <string name="total_payed">Gesamt von allen Mitgliedern bezahlt: %s</string>
   <string name="stats_table_title">Statistiktabelle</string>
   <string name="stats_date_min">Anfangsdatum</string>

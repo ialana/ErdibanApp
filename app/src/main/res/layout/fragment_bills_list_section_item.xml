@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Month header: "December 2026 .......... 79.36 €" -->
+<!-- Month header: "December 2026 .......... 79.36 € v" (tap to collapse/expand) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/sectionItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
     android:paddingStart="24dp"
     android:paddingTop="16dp"
-    android:paddingEnd="28dp"
+    android:paddingEnd="20dp"
     android:paddingBottom="6dp">
 
     <TextView
@@ -35,4 +39,13 @@
         android:textSize="13sp"
         android:textStyle="bold"
         tools:text="79,36 €" />
+
+    <ImageView
+        android:id="@+id/sectionChevron"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_expand_more_24dp"
+        app:tint="@color/fg_default_low" />
 </LinearLayout>

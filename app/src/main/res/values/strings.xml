@@ -254,7 +254,6 @@
     <string name="settle_who">Who pays?</string>
     <string name="settle_to_whom">To whom?</string>
     <string name="settle_how_much">How much?</string>
-    <string name="settle_member_center_explanation">Settlement mode: optimal or centered on a member.\nOptimal has the least number of transactions. Centering on a member makes all transactions go through this member. This is useful if you have a treasurer centrally handling money.</string>
     <string name="total_payed">Total payed by all the members: %s</string>
     <string name="stats_table_title">Statistics table</string>
     <string name="stats_date_min">Minimum date</string>
@@ -434,4 +433,6 @@
     <string name="about_translators">Basque: ialana&lt;br>Other languages: MoneyBuster community on &lt;a href="%1$s">Crowdin&lt;/a></string>
     <string name="about_copyright" translatable="false">© Julien Veyssier and the MoneyBuster contributors\n© 2026 ialana (ErdibanApp changes)</string>
     <string name="cospend_link_none">The shared text does not contain a Cospend project link</string>
+    <string name="settle_modes_title">Settlement modes</string>
+    <string name="settle_modes_explanation">Optimal: the fewest possible transactions.\n\nCentered on a member: all payments go through the chosen member. Useful when that person manages the money for the group.</string>
 </resources>

@@ -248,7 +248,6 @@
   <string name="settle_who">Кой плаща?</string>
   <string name="settle_to_whom">До кого?</string>
   <string name="settle_how_much">Колко?</string>
-  <string name="settle_member_center_explanation">Settlement mode: optimal or centered on a member.\nOptimal has the least number of transactions. Centering on a member makes all transactions go through this member. This is useful if you have a treasurer centrally handling money.</string>
   <string name="total_payed">Общо платено от всички участници: %s</string>
   <string name="stats_table_title">Таблица статистика</string>
   <string name="stats_date_min">Минимална дата</string>

@@ -139,6 +139,8 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
                     // keep the yyyy-MM key as the title
                 }
                 currentSection = new SectionItem(title);
+                currentSection.setKey(projectId + ":" + key);
+                currentSection.setAlwaysExpanded(searchQuery != null && searchQuery.length() > 0);
                 itemList.add(currentSection);
                 currentKey = key;
                 currentTotal = 0;

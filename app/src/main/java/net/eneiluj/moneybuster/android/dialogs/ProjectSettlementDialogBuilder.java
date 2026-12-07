@@ -141,6 +141,13 @@ public class ProjectSettlementDialogBuilder {
         centerMemberSpinner.setAdapter(userAdapter);
         centerMemberSpinner.getSelectedItemPosition();
 
+        view.findViewById(R.id.settleModeInfo).setOnClickListener(v ->
+                new ThemedMaterialAlertDialogBuilder(context)
+                        .setTitle(R.string.settle_modes_title)
+                        .setMessage(R.string.settle_modes_explanation)
+                        .setPositiveButton(R.string.simple_close, null)
+                        .show());
+
         // main action on top: apply the settlement by creating the reimbursement bills
         builder.setPositiveButton(R.string.simple_create_bills, (DialogInterface dialog, int which) -> {
                     UserItem item = (UserItem) centerMemberSpinner.getSelectedItem();

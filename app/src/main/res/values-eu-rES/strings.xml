@@ -248,7 +248,6 @@
     <string name="settle_who">Nork?</string>
     <string name="settle_to_whom">Nori?</string>
     <string name="settle_how_much">Zenbat?</string>
-    <string name="settle_member_center_explanation">Kitatze modua: optimoa edo kide batean zentratua.\nModu optimoak transakzio kopuru txikiena du. Kide batean zentratzean, transakzio guztiak kide horren bidez egiten dira. Erabilgarria da dirua zentralki kudeatzen duen diruzain bat baduzue.</string>
     <string name="total_payed">Kide guztiek ordaindutakoa guztira: %s</string>
     <string name="stats_table_title">Estatistika-taula</string>
     <string name="stats_date_min">Gutxieneko data</string>
@@ -376,4 +375,6 @@
     <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili GitHub-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate">Itzulpenak ongi etorriak dira: ireki issue edo pull request bat GitHub-en zure hizkuntzako testuekin: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="cospend_link_none">Partekatutako testuak ez du Cospend proiektu baten estekarik</string>
+    <string name="settle_modes_title">Kitatze moduak</string>
+    <string name="settle_modes_explanation">Optimoa: ahalik eta transakzio gutxien.\n\nKide batean zentratua: ordainketa guztiak aukeratutako kidearen bidez egiten dira. Erabilgarria da pertsona horrek taldearen dirua kudeatzen duenean.</string>
 </resources>

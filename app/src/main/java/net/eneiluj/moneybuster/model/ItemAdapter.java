@@ -40,7 +40,13 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
 
     private final BillClickListener billClickListener;
+    // Visible items: sections plus the bills of expanded sections
     private List<Item> itemList;
+    // All items, including the bills of collapsed sections
+    private List<Item> allItems = new ArrayList<>();
+    // Month sections the user expanded or collapsed (section key -> expanded), kept while the
+    // app runs. Sections without an entry use the default: only the most recent month expanded.
+    private static final java.util.Map<String, Boolean> sectionExpanded = new java.util.HashMap<>();
     private List<Integer> selected;
     private MoneyBusterSQLiteOpenHelper db;
     private float avatarRadius;
@@ -66,8 +72,60 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
      * @param itemList List of items to be set
      */
     public void setItemList(@NonNull List<Item> itemList) {
-        this.itemList = itemList;
+        this.allItems = itemList;
+        this.itemList = buildVisibleList();
         currencySuffixCache.clear();
+        notifyDataSetChanged();
+    }
+
+    private boolean isExpanded(@NonNull SectionItem section, int sectionIndex) {
+        if (section.isAlwaysExpanded()) {
+            return true;
+        }
+        Boolean expanded = sectionExpanded.get(section.getKey());
+        return expanded != null ? expanded : sectionIndex == 0;
+    }
+
+    @NonNull
+    private List<Item> buildVisibleList() {
+        List<Item> visible = new ArrayList<>();
+        boolean expanded = true;
+        int sectionIndex = 0;
+        for (Item item : allItems) {
+            if (item.isSection()) {
+                expanded = isExpanded((SectionItem) item, sectionIndex++);
+                visible.add(item);
+            } else if (expanded) {
+                visible.add(item);
+            }
+        }
+        return visible;
+    }
+
+    /**
+     * Collapses or expands the month section at the given position.
+     * Ignored while bills are selected, because selections are stored by position.
+     */
+    public void toggleSection(int position) {
+        Item item = getItem(position);
+        if (item == null || !item.isSection() || !selected.isEmpty()) {
+            return;
+        }
+        SectionItem section = (SectionItem) item;
+        if (section.isAlwaysExpanded()) {
+            return;
+        }
+        int sectionIndex = 0;
+        for (Item i : allItems) {
+            if (i == section) {
+                break;
+            }
+            if (i.isSection()) {
+                sectionIndex++;
+            }
+        }
+        sectionExpanded.put(section.getKey(), !isExpanded(section, sectionIndex));
+        itemList = buildVisibleList();
         notifyDataSetChanged();
     }
 
@@ -89,6 +147,10 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
      * @param position position in the list of the node
      */
     public void replace(@NonNull DBBill bill, int position) {
+        int allIndex = allItems.indexOf(itemList.get(position));
+        if (allIndex >= 0) {
+            allItems.set(allIndex, bill);
+        }
         itemList.set(position, bill);
         notifyItemChanged(position);
     }
@@ -98,6 +160,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
      */
     public void removeAll() {
         itemList.clear();
+        allItems.clear();
         notifyDataSetChanged();
     }
 
@@ -129,6 +192,19 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 String total = section.getTotal();
                 sh.sectionTotal.setText(total == null ? "" : total);
             }
+            boolean collapsible = !section.isAlwaysExpanded();
+            boolean expanded = position + 1 < itemList.size() && !itemList.get(position + 1).isSection();
+            if (sh.sectionChevron != null) {
+                sh.sectionChevron.setVisibility(collapsible ? View.VISIBLE : View.GONE);
+                sh.sectionChevron.setRotation(expanded ? 180f : 0f);
+            }
+            sh.itemView.setOnClickListener(collapsible ? v -> {
+                int pos = sh.getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) {
+                    toggleSection(pos);
+                }
+            } : null);
+            sh.itemView.setClickable(collapsible);
         } else {
             final DBBill bill = (DBBill) item;
             final BillViewHolder nvHolder = ((BillViewHolder) holder);
@@ -367,6 +443,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public void remove(@NonNull Item item) {
         itemList.remove(item);
+        allItems.remove(item);
         notifyDataSetChanged();
     }
 
@@ -441,11 +518,13 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static class SectionViewHolder extends RecyclerView.ViewHolder {
         TextView sectionTitle;
         TextView sectionTotal;
+        android.widget.ImageView sectionChevron;
 
         private SectionViewHolder(View view) {
             super(view);
             sectionTitle = view.findViewById(R.id.sectionTitle);
             sectionTotal = view.findViewById(R.id.sectionTotal);
+            sectionChevron = view.findViewById(R.id.sectionChevron);
         }
     }
 }
