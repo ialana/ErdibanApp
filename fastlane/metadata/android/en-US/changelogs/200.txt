@@ -1,1 +1,1 @@
-First Erdibanapp release: updated libraries, Basque translation, redesigned interface (cards, months, debts card, Material You), delete project on server, richer settlement sharing, Cospend links.
+First ErdibanApp release: updated libraries, Basque translation, redesigned interface (cards, months, debts card, Material You), delete project on server, richer settlement sharing, Cospend links.

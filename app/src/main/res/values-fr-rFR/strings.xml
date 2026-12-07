@@ -5,7 +5,7 @@
   <string name="action_create_bill">Nouvelle facture</string>
   <string name="action_settings">Paramètres de l\'application</string>
   <string name="action_projects">Projets</string>
-  <string name="action_scan_qrcode">Scanner le QRCode provenant de Cospend/Erdibanapp</string>
+  <string name="action_scan_qrcode">Scanner le QRCode provenant de Cospend/ErdibanApp</string>
   <string name="action_add_project">Ajouter un projet</string>
   <string name="action_save_bill">Enregistrer la facture</string>
   <string name="action_edit_project">Éditer le projet</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Local</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Scanner un QRCode Erdibanapp</string>
+  <string name="new_project_scan">Scanner un QRCode ErdibanApp</string>
   <string name="todo_join">Rejoindre un projet existant</string>
   <string name="todo_join_label">Rejoindre</string>
   <string name="todo_create_label">Créer</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Fonctionne seulement si la création anonyme de projet est autorisée sur l\'instance</string>
   <string name="setting_email_long">E-mail de contact</string>
   <string name="setting_email">E-mail (distant)</string>
-  <string name="project_added_success">Projet ajouté avec succès dans Erdibanapp</string>
+  <string name="project_added_success">Projet ajouté avec succès dans ErdibanApp</string>
   <string name="action_search">Chercher</string>
   <string name="action_search_in_project">Chercher dans %s</string>
   <string name="simple_error">Erreur</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Chargement</string>
   <string name="simple_remove">Enlever</string>
   <string name="sync_error_dialog_title">Échec de la synchro du projet</string>
-  <string name="sync_error_dialog_full_content">La synchronisation avec le projet %1$s a échoué. Message d\'erreur :\n\n%2$s\n\nLe projet distant associé pourrait ne plus exister. Si c\'est le cas, vous pouvez retirer ce projet de Erdibanapp.</string>
+  <string name="sync_error_dialog_full_content">La synchronisation avec le projet %1$s a échoué. Message d\'erreur :\n\n%2$s\n\nLe projet distant associé pourrait ne plus exister. Si c\'est le cas, vous pouvez retirer ce projet de ErdibanApp.</string>
   <string name="error_maintenance_mode">L\'instance Nextcloud est probablement en mode maintenance</string>
   <string name="error_400">400 Mauvaise requête</string>
   <string name="error_401">401 Non autorisé</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Ajouter</string>
   <string name="simple_edit_bill">Éditer une facture</string>
   <string name="simple_new_bill">Nouvelle facture</string>
-  <string name="simple_add_project">Ajouter un projet dans Erdibanapp</string>
+  <string name="simple_add_project">Ajouter un projet dans ErdibanApp</string>
   <string name="simple_edit_project">Éditer le projet</string>
   <string name="simple_about">À propos</string>
   <string name="share_impossible">Impossible de partager ce projet</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Créer les factures</string>
   <string name="settle_bill_what">Facture de remboursement</string>
   <string name="simple_stats_share">Partager les statistiques</string>
-  <string name="simple_share_share">Partager le lien Erdibanapp</string>
+  <string name="simple_share_share">Partager le lien ErdibanApp</string>
   <string name="action_bill_deleted">Facture supprimée</string>
   <string name="action_bill_restored">Facture restaurée</string>
   <string name="action_undo">Annuler</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Les opérations sur un projet distant nécessitent une connexion réseau</string>
   <string name="member_edit_weight_error">Le poids du membre est incorrect</string>
   <string name="bill_info_dialog_title">À propos de %s</string>
-  <string name="welcome_dialog_title">Bienvenue dans Erdibanapp v%s</string>
+  <string name="welcome_dialog_title">Bienvenue dans ErdibanApp v%s</string>
   <string name="welcome_dialog_content_v12">Quoi de neuf ?\n\n* Scan de QRCode\n* Meilleure interface\n* Import de projets d\'un compte Nextcloud\n* Statistiques améliorées\n* Et bien plus :-)</string>
   <string name="welcome_dialog_content_v13">Quoi de neuf ?\n\n* Filtres de statistiques\n* Création automatique des factures de remboursement\n* Recherche par nom de débiteur\n* Et bien plus :-)</string>
   <string name="first_welcome_dialog_content">Tout d\'abord, configurez un compte Nextcloud ou créez/rejoignez un projet (IHateMoney ou Nextcloud Cospend), puis ajoutez des membres et/ou créez des factures!\n\n Autres actions principales:\n* Générer un plan de remboursement global\n* Afficher les statistiques d\'un projet\n* Partager: génère un QRCode pour que d\'autres puissent le scanner et rejoindre le projet\n\n Sur Android &gt;= 8.0 vous pouvez effectuer un appui long sur les boutons pour afficher de l\'aide.</string>
@@ -201,7 +201,7 @@
   <string name="settings_network_category">Réseau</string>
   <string name="settings_sync_category">Synchronisation</string>
   <string name="settings_other_category">Autres</string>
-  <string name="settings_about">À propos de Erdibanapp</string>
+  <string name="settings_about">À propos de ErdibanApp</string>
   <string name="settings_server_settings">Compte Nextcloud</string>
   <string name="settings_url">Adresse du serveur</string>
   <string name="settings_url_warn_http">AVERTISSEMENT: \"http\" n\'est pas sur. Veuillez utiliser \"https\" s\'il vous plait.</string>
@@ -263,20 +263,20 @@
   <string name="project_create_success_message">Le projet %1$s a bien été créé</string>
   <string name="project_add_success_title">Projet ajouté</string>
   <string name="project_create_success_title">Projet créé</string>
-  <string name="import_bad_url">Lien Erdibanapp mal formé, impossible d\'importer</string>
+  <string name="import_bad_url">Lien ErdibanApp mal formé, impossible d\'importer</string>
   <string name="import_no_data">Une erreur s\'est produite lors de l\'ajout d\'un nouveau projet</string>
   <string name="fab_scan_qrcode_import">Importer un QRCode MB</string>
   <string name="statistic_dialog_title">Statistiques du projet</string>
   <string name="settle_dialog_title">Remboursements du projet</string>
   <string name="settle_dialog_balanced">Les dépenses de ce projet sont déjà équilibrées. Il n\'y a rien à régler !</string>
   <string name="share_dialog_title">Partager le projet</string>
-  <string name="share_project_dialog_message">Scannez ce QRCode avec Erdibanapp ou avec une appli de scan sur un appareil Android où Erdibanapp est installé. Vous pouvez aussi simplement envoyer/partager le lien Erdibanapp ci-dessus.</string>
+  <string name="share_project_dialog_message">Scannez ce QRCode avec ErdibanApp ou avec une appli de scan sur un appareil Android où ErdibanApp est installé. Vous pouvez aussi simplement envoyer/partager le lien ErdibanApp ci-dessus.</string>
   <string name="share_project_public_url_dialog_message">Partagez ce lien web pour permettre aux autres d\'accéder au projet avec un navigateur web.</string>
   <string name="share_project_public_url_title">Lien web</string>
-  <string name="share_project_public_qrcode_title">Lien Erdibanapp</string>
-  <string name="qrcode_link_open_attempt_warning">Partagez ce lien avec un utilisateur de Erdibanapp.</string>
-  <string name="share_share_intent_title">Lien Erdibanapp de %1$s</string>
-  <string name="share_share_chooser_title">Partager le lien Erdibanapp de %1$s</string>
+  <string name="share_project_public_qrcode_title">Lien ErdibanApp</string>
+  <string name="qrcode_link_open_attempt_warning">Partagez ce lien avec un utilisateur de ErdibanApp.</string>
+  <string name="share_share_intent_title">Lien ErdibanApp de %1$s</string>
+  <string name="share_share_chooser_title">Partager le lien ErdibanApp de %1$s</string>
   <string name="share_settle_intro">Voila comment régler les remboursement du projet %1$s :</string>
   <string name="share_settle_sentence">%1$s doit %3$.2f à %2$s</string>
   <string name="share_settle_title">Régler les remboursements du projet %1$s</string>
@@ -302,8 +302,8 @@
   <string name="no_members_text">Ce projet n\'a aucun membre. Afin de créer des factures, vous devez ajouter au moins un membre (encore mieux : deux ou plus).</string>
   <string name="no_bills_title">Aucune facture</string>
   <string name="no_bills_text">Ce projet n\'a pas de factures. Cliquez sur le bouton ci-dessous pour ajouter votre première facture.</string>
-  <string name="certificate_notification_connection_security">Erdibanapp - Sécurité de la connexion</string>
-  <string name="trust_certificate_unknown_certificate_found">Erdibanapp a rencontré un certificat inconnu. Voulez-vous lui faire confiance ?</string>
+  <string name="certificate_notification_connection_security">ErdibanApp - Sécurité de la connexion</string>
+  <string name="trust_certificate_unknown_certificate_found">ErdibanApp a rencontré un certificat inconnu. Voulez-vous lui faire confiance ?</string>
   <string name="error_project_connect_check">Impossible d\'accéder au projet distant :\n\n%1$s</string>
   <string name="error_sync">Échec de la synchro du projet : %1$s</string>
   <string name="error_invalid_login">Identifiants invalides : %1$s</string>

@@ -28,7 +28,7 @@ Se quiser criar um projecto no Cospend do Nextcloud:
 
 * instância Nextcloud em execução com a aplicação Cospend instalada
 
-Se quiser ter a possibilidade de criar projectos remotos do Erdibanapp: active a criação de projectos públicos na sua instância IHateMoney ou Nextcloud Cospend.
+Se quiser ter a possibilidade de criar projectos remotos do ErdibanApp: active a criação de projectos públicos na sua instância IHateMoney ou Nextcloud Cospend.
 
 The app runs on Android>=5
 

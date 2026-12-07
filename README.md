@@ -1,6 +1,6 @@
-# Erdibanapp
+# ErdibanApp
 
-Erdibanapp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by Julien Veyssier, with updated libraries, a Basque translation and a redesigned interface.
+ErdibanApp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by Julien Veyssier, with updated libraries, a Basque translation and a redesigned interface.
 All credit for the original app goes to its author and contributors.
 
 ## Original README (MoneyBuster for Android)

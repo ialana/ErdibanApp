@@ -13,7 +13,7 @@ android {
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
         // Nextcloud server whose Cospend links (https://SERVER/.../apps/cospend/p/PROJECT)
-        // are opened by Erdibanapp. Change it if you use another server.
+        // are opened by ErdibanApp. Change it if you use another server.
         manifestPlaceholders = [cospendHost: "cloud.example.com"]
     }
     buildTypes {
@@ -35,14 +35,14 @@ android {
     productFlavors {
         normal {
             dimension "default"
-            resValue "string", "app_name", "Erdibanapp"
+            resValue "string", "app_name", "ErdibanApp"
         }
         dev {
             dimension "default"
             applicationId 'eus.alana.erdibanapp.dev'
             resValue "string", "applicationId", applicationId
             // applicationIdSuffix '.dev'
-            resValue "string", "app_name", "Erdibanapp Dev"
+            resValue "string", "app_name", "ErdibanApp Dev"
         }
     }
     // solves cert4android crash

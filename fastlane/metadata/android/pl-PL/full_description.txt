@@ -28,7 +28,7 @@ Jeśli chcesz hostować projekt w Nextcloud Cospend :
 
 * Instancja Nextcloud uruchomiona z zainstalowaną aplikacją Cospend
 
-Jeśli chcesz mieć możliwość tworzenia zdalnych projektów z Erdibanapp: włącz tworzenie publicznego projektu na twojej instancji IHateMoney lub Nextcloud Cospend.
+Jeśli chcesz mieć możliwość tworzenia zdalnych projektów z ErdibanApp: włącz tworzenie publicznego projektu na twojej instancji IHateMoney lub Nextcloud Cospend.
 
 Aplikacja działa na Android 5 lub nowszym
 

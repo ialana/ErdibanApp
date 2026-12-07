@@ -5,7 +5,7 @@
   <string name="action_create_bill">Нова сметка</string>
   <string name="action_settings">Настройки на приложението</string>
   <string name="action_projects">Проекти</string>
-  <string name="action_scan_qrcode">Сканирайте QR кода от Cospend/Erdibanapp</string>
+  <string name="action_scan_qrcode">Сканирайте QR кода от Cospend/ErdibanApp</string>
   <string name="action_add_project">Добавяне на проект</string>
   <string name="action_save_bill">Записване на сметката</string>
   <string name="action_edit_project">Редактиране на проект</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Локално</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Сканиране на QR кода за Erdibanapp</string>
+  <string name="new_project_scan">Сканиране на QR кода за ErdibanApp</string>
   <string name="todo_join">Присъединете се към съществуващ проект</string>
   <string name="todo_join_label">Присъединяване</string>
   <string name="todo_create_label">Създаване</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Работи единствено ако в приложението е разрешено анонимно създаване на проекта</string>
   <string name="setting_email_long">Имейл за контакт</string>
   <string name="setting_email">Имейл (дистанционен)</string>
-  <string name="project_added_success">Успешно добавен проект в Erdibanapp</string>
+  <string name="project_added_success">Успешно добавен проект в ErdibanApp</string>
   <string name="action_search">Търсене</string>
   <string name="action_search_in_project">Търсене в %s</string>
   <string name="simple_error">Грешка</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Зареждане</string>
   <string name="simple_remove">Премахване</string>
   <string name="sync_error_dialog_title">Неуспешно синхронизиране на проекта</string>
-  <string name="sync_error_dialog_full_content">Неуспешно синхронизиране с проекта %1$s. Съобщение за грешка \n\n%2$s\n\n. Съответният дистанционен проект вече може и да не съществува. Ако това е така, можете да премахнете проекта от Erdibanapp.</string>
+  <string name="sync_error_dialog_full_content">Неуспешно синхронизиране с проекта %1$s. Съобщение за грешка \n\n%2$s\n\n. Съответният дистанционен проект вече може и да не съществува. Ако това е така, можете да премахнете проекта от ErdibanApp.</string>
   <string name="error_maintenance_mode">Приложението Nextcloud вероятно е в режим на поддръжка</string>
   <string name="error_400">400 Bad request</string>
   <string name="error_401">401: Неупълномощен достъп</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Add</string>
   <string name="simple_edit_bill">Редактиране на сметка</string>
   <string name="simple_new_bill">Нова сметка</string>
-  <string name="simple_add_project">Добавяне на проект в Erdibanapp</string>
+  <string name="simple_add_project">Добавяне на проект в ErdibanApp</string>
   <string name="simple_edit_project">Редактиране на проект</string>
   <string name="simple_about">Относно</string>
   <string name="share_impossible">Невъзможно е да споделяте този проект</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Създаване на сметки</string>
   <string name="settle_bill_what">Сметка за уреждане на сметките</string>
   <string name="simple_stats_share">Споделяне на статистиката</string>
-  <string name="simple_share_share">Споделяне на връзка към Erdibanapp</string>
+  <string name="simple_share_share">Споделяне на връзка към ErdibanApp</string>
   <string name="action_bill_deleted">Изтрита сметка</string>
   <string name="action_bill_restored">Възстановена сметка</string>
   <string name="action_undo">Отмяна</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Действията, свързани с дистанционния проект, изискват свързване в мрежа</string>
   <string name="member_edit_weight_error">Теглото на участник е неправилно</string>
   <string name="bill_info_dialog_title">Относно %s</string>
-  <string name="welcome_dialog_title">Добре дошли в Erdibanapp в%s</string>
+  <string name="welcome_dialog_title">Добре дошли в ErdibanApp в%s</string>
   <string name="welcome_dialog_content_v12">Какво ново?\n\n* Сканиране на QR код\n* Подобрен интерфейс\n* Внасяне на проект от акаунт в Nextcloud\n* Подобрена статистика\n* И много други неща :-)</string>
   <string name="welcome_dialog_content_v13">Какво е новото?\n\n* Филтри в статистиката\n* Автоматично създаване на сметки за уреждане на изплащанията\n* Търсене по име на отговорника\n* И много други :-)</string>
   <string name="first_welcome_dialog_content">Първо, конфигурирайте акаунта в Nextcloud или създайте/присъединете се към проект (в IHateMoney или Nextcloud Cospend), след това добавете членове и/или създайте няколко сметки!\n\nДруги основни действия:\n*Настрой проекта, за да се създаде глобален план за плащанията\n* Покажи статистиката за проекта\n* Сподели: създай QR код, който другите могат да сканират, за да се присъединят към проекта\n\nВ Android &gt;= 8.0 можете продължително да натискате бутоните за действие, за да се покаже помощта.</string>
@@ -201,7 +201,7 @@
   <string name="settings_network_category">Мрежа</string>
   <string name="settings_sync_category">Синхронизиране</string>
   <string name="settings_other_category">Друго</string>
-  <string name="settings_about">За Erdibanapp</string>
+  <string name="settings_about">За ErdibanApp</string>
   <string name="settings_server_settings">Акаунт в Nextcloud</string>
   <string name="settings_url">Адрес на сървъра</string>
   <string name="settings_url_warn_http">ВНИМАНИЕ: Протоколът \"http\" не е безопасен. Употребявайте \"https\".</string>
@@ -263,20 +263,20 @@
   <string name="project_create_success_message">Проектът %1$s бе успешно създаден</string>
   <string name="project_add_success_title">Проектът е добавен</string>
   <string name="project_create_success_title">Създаден проект</string>
-  <string name="import_bad_url">Неправилно създадена хипервръзка към Erdibanapp, не може да се внесе</string>
+  <string name="import_bad_url">Неправилно създадена хипервръзка към ErdibanApp, не може да се внесе</string>
   <string name="import_no_data">Нещо се обърка при добавяне на нов проект</string>
   <string name="fab_scan_qrcode_import">Внеси MB QR код</string>
   <string name="statistic_dialog_title">Статистика на проекта</string>
   <string name="settle_dialog_title">Изплати проекта</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Споделяне на проекта</string>
-  <string name="share_project_dialog_message">Сканирай този QR код с Erdibanapp или с приложение за скенер на устройство с Android, на което е инсталирано приложението Erdibanapp. Също така можете просто да изпратите/споделите горната хипервръзка към Erdibanapp.</string>
+  <string name="share_project_dialog_message">Сканирай този QR код с ErdibanApp или с приложение за скенер на устройство с Android, на което е инсталирано приложението ErdibanApp. Също така можете просто да изпратите/споделите горната хипервръзка към ErdibanApp.</string>
   <string name="share_project_public_url_dialog_message">Споделете тази хипервръзка, за да позволите на останалите да влизат в проекта от уеббраузър.</string>
   <string name="share_project_public_url_title">Уебвръзка</string>
-  <string name="share_project_public_qrcode_title">Връзка към Erdibanapp</string>
-  <string name="qrcode_link_open_attempt_warning">Споделете тази връзка с потребител на Erdibanapp.</string>
-  <string name="share_share_intent_title">Хипервръзка %1$s към Erdibanapp</string>
-  <string name="share_share_chooser_title">Сподели хипервръзката на %1$s към Erdibanapp</string>
+  <string name="share_project_public_qrcode_title">Връзка към ErdibanApp</string>
+  <string name="qrcode_link_open_attempt_warning">Споделете тази връзка с потребител на ErdibanApp.</string>
+  <string name="share_share_intent_title">Хипервръзка %1$s към ErdibanApp</string>
+  <string name="share_share_chooser_title">Сподели хипервръзката на %1$s към ErdibanApp</string>
   <string name="share_settle_intro">Ето как да уредите сметките по проекта %1$s:</string>
   <string name="share_settle_sentence">%1$s дължи %3$.2f на %2$s</string>
   <string name="share_settle_title">Изплати проекта %1$s</string>
@@ -302,8 +302,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">Сигурност на връзката с Erdibanapp</string>
-  <string name="trust_certificate_unknown_certificate_found">Erdibanapp попадна на неизвестен сертификат. Искате ли да му се доверите?</string>
+  <string name="certificate_notification_connection_security">Сигурност на връзката с ErdibanApp</string>
+  <string name="trust_certificate_unknown_certificate_found">ErdibanApp попадна на неизвестен сертификат. Искате ли да му се доверите?</string>
   <string name="error_project_connect_check">Impossible to reach the remote project:\n\n%1$s</string>
   <string name="error_sync">Неуспешно синхронизиране на проекта: %1$s</string>
   <string name="error_invalid_login">Невалидно вписване: %1$s</string>

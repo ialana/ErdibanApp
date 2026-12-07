@@ -1,12 +1,12 @@
-# Erdibanapp: changes from MoneyBuster
+# ErdibanApp: changes from MoneyBuster
 
-Erdibanapp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by Julien Veyssier,
+ErdibanApp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by Julien Veyssier,
 based on its `master` branch as of commit `fc5baeb` (2026-03-15). It is distributed under the same
 GPLv3+ license. This file lists what the fork changes.
 
 ## Build and dependencies
 
-| Item | MoneyBuster | Erdibanapp |
+| Item | MoneyBuster | ErdibanApp |
 | --- | --- | --- |
 | Kotlin | 2.2.0 | 2.3.20 |
 | androidx.appcompat | 1.6.1 | 1.7.1 |
@@ -30,7 +30,7 @@ GPLv3+ license. This file lists what the fork changes.
 
 ## Identity
 
-- `applicationId` `eus.alana.erdibanapp` (dev flavor: `eus.alana.erdibanapp.dev`), app name "Erdibanapp".
+- `applicationId` `eus.alana.erdibanapp` (dev flavor: `eus.alana.erdibanapp.dev`), app name "ErdibanApp".
 - Version 0.2.0 (`versionCode` 200).
 - Internal sync broadcasts are restricted to the app's own package, so they do not reach MoneyBuster
   when both apps are installed.

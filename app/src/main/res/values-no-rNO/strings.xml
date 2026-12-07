@@ -5,7 +5,7 @@
   <string name="action_create_bill">Ny regning</string>
   <string name="action_settings">Innstillinger for app</string>
   <string name="action_projects">Prosjekter</string>
-  <string name="action_scan_qrcode">Skann QRCode fra Cospend/Erdibanapp</string>
+  <string name="action_scan_qrcode">Skann QRCode fra Cospend/ErdibanApp</string>
   <string name="action_add_project">Legg til prosjekt</string>
   <string name="action_save_bill">Lagre regningen</string>
   <string name="action_edit_project">Rediger prosjekt</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Lokalt</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Skann en Erdibanapp QRCode</string>
+  <string name="new_project_scan">Skann en ErdibanApp QRCode</string>
   <string name="todo_join">Delta i et eksisterende prosjekt</string>
   <string name="todo_join_label">Bli med</string>
   <string name="todo_create_label">Opprett</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Fungerer bare hvis det er tillatt å opprette et prosjekt på forekomsten</string>
   <string name="setting_email_long">E-postadresse for kontakt</string>
   <string name="setting_email">E-post (eksternt)</string>
-  <string name="project_added_success">Prosjektet ble lagt til i Erdibanapp</string>
+  <string name="project_added_success">Prosjektet ble lagt til i ErdibanApp</string>
   <string name="action_search">Søk</string>
   <string name="action_search_in_project">Søk i %s</string>
   <string name="simple_error">Feil</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Laster</string>
   <string name="simple_remove">Fjern</string>
   <string name="sync_error_dialog_title">Synkronisering av prosjektet mislyktes</string>
-  <string name="sync_error_dialog_full_content">Synkronisering med prosjektet %1$s feilet. Feilmelding:\n\n%2$s\n\nDet tilknyttede eksterne prosjektet kan kanskje ikke eksistere lenger. Du kan i så fall fjerne dette prosjektet fra Erdibanapp.</string>
+  <string name="sync_error_dialog_full_content">Synkronisering med prosjektet %1$s feilet. Feilmelding:\n\n%2$s\n\nDet tilknyttede eksterne prosjektet kan kanskje ikke eksistere lenger. Du kan i så fall fjerne dette prosjektet fra ErdibanApp.</string>
   <string name="error_maintenance_mode">Nextcloud forekomsten er sannsynligvis i vedlikeholdsmodus</string>
   <string name="error_400">400 ugyldig forespørsel</string>
   <string name="error_401">Ikke autorisert</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Legg til</string>
   <string name="simple_edit_bill">Rediger regning</string>
   <string name="simple_new_bill">Ny regning</string>
-  <string name="simple_add_project">Legg til prosjekt i Erdibanapp</string>
+  <string name="simple_add_project">Legg til prosjekt i ErdibanApp</string>
   <string name="simple_edit_project">Rediger prosjekt</string>
   <string name="simple_about">Om</string>
   <string name="share_impossible">Umulig å dele dette prosjektet</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Opprett regninger</string>
   <string name="settle_bill_what">Oppgjørsregning</string>
   <string name="simple_stats_share">Del statistikk</string>
-  <string name="simple_share_share">Del kobling i Erdibanapp</string>
+  <string name="simple_share_share">Del kobling i ErdibanApp</string>
   <string name="action_bill_deleted">Regning slettet</string>
   <string name="action_bill_restored">Regning gjenopprettet</string>
   <string name="action_undo">Angre</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Fjernarbeid med prosjekter krever nettverkstilkobling</string>
   <string name="member_edit_weight_error">Medlemmets vekttall er feil</string>
   <string name="bill_info_dialog_title">Om %s</string>
-  <string name="welcome_dialog_title">Velkommen til Erdibanapp v%s</string>
+  <string name="welcome_dialog_title">Velkommen til ErdibanApp v%s</string>
   <string name="welcome_dialog_content_v12">Hva er nytt?\n\n* QRCode-skanning\n* Bedre grensesnitt\n* Nextcloud kontoprosjekt importerer\n* Forbedret statistikk\n* Og mye mer :-)</string>
   <string name="welcome_dialog_content_v13">Hva er nytt?\n\n* Filtre i statistikk\n* Automatisk opprettelse av oppgjørsregninger\n* Søk etter skyldigavn\n* Og mye mer :-)</string>
   <string name="first_welcome_dialog_content">Først konfigurer Nextcloud konto eller opprette/bli med i et prosjekt (IHateMoney eller Nextcloud Cospend), deretter legg til noen medlemmer og/eller opprett noen regninger!\n\nAndre hovedhandlinger:\n* Gjør opp prosjektet for å generere en global viderebetalingsplan\n* Vis prosjektstatistikk\n* Del: generere en QRCode som andre kan skanne om å bli med i prosjektet\n\nPå Android &gt;= 8. du kan holde inne handlingsknappene for å vise hjelp.</string>
@@ -201,7 +201,7 @@
   <string name="settings_network_category">Nettverk</string>
   <string name="settings_sync_category">Synkronisering</string>
   <string name="settings_other_category">Annet</string>
-  <string name="settings_about">Om Erdibanapp</string>
+  <string name="settings_about">Om ErdibanApp</string>
   <string name="settings_server_settings">Nextcloud konto</string>
   <string name="settings_url">Tjeneradresse</string>
   <string name="settings_url_warn_http">ADVARSEL: «http» er usikker. Bruk «https».</string>
@@ -263,20 +263,20 @@
   <string name="project_create_success_message">Prosjekt %1$s ble opprettet</string>
   <string name="project_add_success_title">Prosjekt lagt til</string>
   <string name="project_create_success_title">Prosjekt opprettet</string>
-  <string name="import_bad_url">Misformet kobling av Erdibanapp er umulig å importere</string>
+  <string name="import_bad_url">Misformet kobling av ErdibanApp er umulig å importere</string>
   <string name="import_no_data">Noe gikk galt når du la til et nytt prosjekt</string>
   <string name="fab_scan_qrcode_import">Importer MB QRCode</string>
   <string name="statistic_dialog_title">Prosjektstatistikk</string>
   <string name="settle_dialog_title">Gjør opp prosjektet</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Del prosjektet</string>
-  <string name="share_project_dialog_message">Skann denne QRCode med Erdibanapp eller en skanner-app på en Android-enhet hvor Erdibanapp er installert. Du kan også bare sende/dele koblingen Erdibanapp ovenfor.</string>
+  <string name="share_project_dialog_message">Skann denne QRCode med ErdibanApp eller en skanner-app på en Android-enhet hvor ErdibanApp er installert. Du kan også bare sende/dele koblingen ErdibanApp ovenfor.</string>
   <string name="share_project_public_url_dialog_message">Del denne nettlenken for å la andre få tilgang til prosjektet med en nettleser.</string>
   <string name="share_project_public_url_title">Nettlenke</string>
-  <string name="share_project_public_qrcode_title">Lenke til Erdibanapp</string>
-  <string name="qrcode_link_open_attempt_warning">Del denne linken med en Erdibanapp bruker.</string>
-  <string name="share_share_intent_title">Erdibanapp link til %1$s</string>
-  <string name="share_share_chooser_title">Del Erdibanapp link til %1$s</string>
+  <string name="share_project_public_qrcode_title">Lenke til ErdibanApp</string>
+  <string name="qrcode_link_open_attempt_warning">Del denne linken med en ErdibanApp bruker.</string>
+  <string name="share_share_intent_title">ErdibanApp link til %1$s</string>
+  <string name="share_share_chooser_title">Del ErdibanApp link til %1$s</string>
   <string name="share_settle_intro">Slik gjør du prosjektet %1$s opp:</string>
   <string name="share_settle_sentence">%1$s skylder %3$.2f til %2$s</string>
   <string name="share_settle_title">Gjør opp prosjektet %1$s</string>
@@ -302,8 +302,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">Erdibanapp - Tilkoblingssikkerhet</string>
-  <string name="trust_certificate_unknown_certificate_found">Erdibanapp har funnet et ukjent sertifikat. Vil du stole på det?</string>
+  <string name="certificate_notification_connection_security">ErdibanApp - Tilkoblingssikkerhet</string>
+  <string name="trust_certificate_unknown_certificate_found">ErdibanApp har funnet et ukjent sertifikat. Vil du stole på det?</string>
   <string name="error_project_connect_check">Umulig å nå det eksterne prosjektet:\n\n%1$s</string>
   <string name="error_sync">Prosjekt-synkronisering feilet: %1$s</string>
   <string name="error_invalid_login">Ugyldig innlogging: %1$s</string>

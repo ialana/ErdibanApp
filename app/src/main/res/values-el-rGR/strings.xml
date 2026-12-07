@@ -5,7 +5,7 @@
   <string name="action_create_bill">Νέος λογαριασμός</string>
   <string name="action_settings">Ρυθμίσεις εφαρμογής</string>
   <string name="action_projects">Έργα</string>
-  <string name="action_scan_qrcode">Σαρώστε το QRCode του Cospend/Erdibanapp</string>
+  <string name="action_scan_qrcode">Σαρώστε το QRCode του Cospend/ErdibanApp</string>
   <string name="action_add_project">Προσθήκη έργου</string>
   <string name="action_save_bill">Αποθήκευση λογαριασμού</string>
   <string name="action_edit_project">Επεξεργασία έργου</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Τοπικό</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Cospend</string>
-  <string name="new_project_scan">Σαρώστε ένα QRCode του Erdibanapp</string>
+  <string name="new_project_scan">Σαρώστε ένα QRCode του ErdibanApp</string>
   <string name="todo_join">Συμμετοχή σε υπάρχον έργο</string>
   <string name="todo_join_label">Εγγραφείτε</string>
   <string name="todo_create_label">Δημιουργία</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Λειτουργεί μόνο αν επιτρέπεται η δημιουργία ανώνυμου έργου</string>
   <string name="setting_email_long">E-mail επικοινωνίας</string>
   <string name="setting_email">E-mail (απομακρυσμένο)</string>
-  <string name="project_added_success">Το έργο προστέθηκε με επιτυχία στο Erdibanapp</string>
+  <string name="project_added_success">Το έργο προστέθηκε με επιτυχία στο ErdibanApp</string>
   <string name="action_search">Αναζήτηση</string>
   <string name="action_search_in_project">Αναζήτηση σε %s</string>
   <string name="simple_error">Σφάλμα</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Φόρτωση</string>
   <string name="simple_remove">Αφαίρεση</string>
   <string name="sync_error_dialog_title">Ο συγχρονισμός του έργου απέτυχε</string>
-  <string name="sync_error_dialog_full_content">Ο συγχρονισμός για το έργο %1$s απέτυχε. Μήνυμα σφάλματος:\n\n%2$s\n\nΤο σχετικό απομακρυσμένο έργο μπορεί να μην υπάρχει πια. Αν είναι έτσι, μπορείτε να αφαιρέσετε αυτό το έργο από το Erdibanapp.</string>
+  <string name="sync_error_dialog_full_content">Ο συγχρονισμός για το έργο %1$s απέτυχε. Μήνυμα σφάλματος:\n\n%2$s\n\nΤο σχετικό απομακρυσμένο έργο μπορεί να μην υπάρχει πια. Αν είναι έτσι, μπορείτε να αφαιρέσετε αυτό το έργο από το ErdibanApp.</string>
   <string name="error_maintenance_mode">Η εγκατάσταση Nextcloud είναι μάλλον σε λειτουργία συντήρησης</string>
   <string name="error_400">400 Εσφαλμένο Αίτημα</string>
   <string name="error_401">401 Μη Εξουσιοδοτημένο</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Προσθήκη</string>
   <string name="simple_edit_bill">Επεξεργασία λογαριασμού</string>
   <string name="simple_new_bill">Νέος λογαριασμός</string>
-  <string name="simple_add_project">Προσθήκη έργου στο Erdibanapp</string>
+  <string name="simple_add_project">Προσθήκη έργου στο ErdibanApp</string>
   <string name="simple_edit_project">Επεξεργασία έργου</string>
   <string name="simple_about">Σχετικά</string>
   <string name="share_impossible">Αδύνατη η κοινή χρήση αυτού του έργου</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Δημιουργία λογαριασμών</string>
   <string name="settle_bill_what">Λογαριασμός διακανονισμού</string>
   <string name="simple_stats_share">Κοινοποίηση στατιστικών</string>
-  <string name="simple_share_share">Κοινοποίηση συνδέσμου Erdibanapp</string>
+  <string name="simple_share_share">Κοινοποίηση συνδέσμου ErdibanApp</string>
   <string name="action_bill_deleted">Ο λογαριασμός διαγράφηκε</string>
   <string name="action_bill_restored">Ο λογαριασμός επανήλθε</string>
   <string name="action_undo">Αναίρεση</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Οι απομακρυσμένες λειτουργίες του έργου απαιτούν σύνδεση δικτύου</string>
   <string name="member_edit_weight_error">Το βάρος μέλους είναι λανθασμένο</string>
   <string name="bill_info_dialog_title">Σχετικά με %s</string>
-  <string name="welcome_dialog_title">Καλωσήρθατε στο Erdibanapp v%s</string>
+  <string name="welcome_dialog_title">Καλωσήρθατε στο ErdibanApp v%s</string>
   <string name="welcome_dialog_content_v12">Τι νέο υπάρχει;\n\n* Σάρωση QRCode\n* Καλύτερη διεπαφή\n* Εισαγωγή έργου Nextcloud λογαριασμού\n* Βελτιωμένα στατιστικά στοιχεία\n* Και πολλά άλλα :-)</string>
   <string name="welcome_dialog_content_v13">Τι νέο υπάρχει;\n\n* Φίλτρα στα στατιστικά στοιχεία\n* Δημιουργία λογαριασμών αυτοματοποιημένων διακανονισμών\n* Αναζήτηση βάσει ονόματος οφειλέτη\n* Και πολλά άλλα :-)</string>
   <string name="first_welcome_dialog_content">Πρώτα προσαρμόστε έναν λογαριασμό Nextcloud ή δημιουργήσετε/συνδεθείτε σε ένα έργο (IHateMoney ή Nextcloud Cospend), προσθέστε μερικά μέλη και/ή δημιουργήστε μερικούς λογαριασμούς!\n\nΆλλες κύριες δράσεις:\n* Εξόφληση ενός έργου για τη δημιουργία ενός συνολικού σχεδίου αποπληρωμής\n* Εμφάνιση στατιστικών έργων\n* Κοινοποίηση: δημιουργία ένα QRCode που μπορούν να σαρώσουν άλλοι για να συμμετάσχουν στο έργο\n\nΣτο Android &gt;= 8.0 μπορείτε να πατήσετε πατημένα τα κουμπιά δράσης για να εμφανιστεί η βοήθεια.</string>
@@ -201,7 +201,7 @@
   <string name="settings_network_category">Δίκτυο</string>
   <string name="settings_sync_category">Συγχρονισμός</string>
   <string name="settings_other_category">Άλλα</string>
-  <string name="settings_about">Σχετικά με το Erdibanapp</string>
+  <string name="settings_about">Σχετικά με το ErdibanApp</string>
   <string name="settings_server_settings">Λογαριασμός Nextcloud</string>
   <string name="settings_url">Διεύθυνση διακομιστή</string>
   <string name="settings_url_warn_http">ΠΡΟΣΟΧΗ: Το \"http\" δεν είναι ασφαλές. Παρακαλώ χρησιμοποιήστε το \"https\".</string>
@@ -263,20 +263,20 @@
   <string name="project_create_success_message">Το έργο %1$s δημιουργήθηκε με επιτυχία</string>
   <string name="project_add_success_title">Το έργο προστέθηκε</string>
   <string name="project_create_success_title">Το έργο δημιουργήθηκε</string>
-  <string name="import_bad_url">Παραποιημένος σύνδεσμος Erdibanapp, αδύνατο να εισαχθεί</string>
+  <string name="import_bad_url">Παραποιημένος σύνδεσμος ErdibanApp, αδύνατο να εισαχθεί</string>
   <string name="import_no_data">Κάτι πήγε στραβά κατά την προσθήκη ενός νέου έργου</string>
   <string name="fab_scan_qrcode_import">Εισαγωγή MB QRCode</string>
   <string name="statistic_dialog_title">Στατιστικά έργου</string>
   <string name="settle_dialog_title">Εξόφληση έργου</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Κοινοποίηση έργου</string>
-  <string name="share_project_dialog_message">Σαρώστε αυτό το QRCode με το Erdibanapp ή μια εφαρμογή σάρωσης σε μια συσκευή Android όπου έχει εγκατασταθεί το Erdibanapp. Μπορείτε επίσης να στείλετε / μοιραστείτε τον σύνδεσμο Erdibanapp.</string>
+  <string name="share_project_dialog_message">Σαρώστε αυτό το QRCode με το ErdibanApp ή μια εφαρμογή σάρωσης σε μια συσκευή Android όπου έχει εγκατασταθεί το ErdibanApp. Μπορείτε επίσης να στείλετε / μοιραστείτε τον σύνδεσμο ErdibanApp.</string>
   <string name="share_project_public_url_dialog_message">Μοιραστείτε αυτόν τον σύνδεσμο για να επιτρέψετε σε άλλους να έχουν πρόσβαση στο έργο με ένα πρόγραμμα περιήγησης ιστού.</string>
   <string name="share_project_public_url_title">Σύνδεσμος web</string>
-  <string name="share_project_public_qrcode_title">Σύνδεσμος Erdibanapp</string>
-  <string name="qrcode_link_open_attempt_warning">Μοιραστείτε αυτό σύνδεσμο με ένα χρήστη του Erdibanapp.</string>
-  <string name="share_share_intent_title">Erdibanapp σύνδεσμος του %1$s</string>
-  <string name="share_share_chooser_title">Κοινοποίηση συνδέσμου Erdibanapp του %1$s</string>
+  <string name="share_project_public_qrcode_title">Σύνδεσμος ErdibanApp</string>
+  <string name="qrcode_link_open_attempt_warning">Μοιραστείτε αυτό σύνδεσμο με ένα χρήστη του ErdibanApp.</string>
+  <string name="share_share_intent_title">ErdibanApp σύνδεσμος του %1$s</string>
+  <string name="share_share_chooser_title">Κοινοποίηση συνδέσμου ErdibanApp του %1$s</string>
   <string name="share_settle_intro">Δείτε πώς θα εξοφλήσετε το έργο %1$s :</string>
   <string name="share_settle_sentence">Ο χρήστης %1$s χρωστάει %3$.2f στο χρήστη %2$s</string>
   <string name="share_settle_title">Εξόφληση έργου %1$s</string>
@@ -302,8 +302,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">Erdibanapp - Ασφάλεια σύνδεσης</string>
-  <string name="trust_certificate_unknown_certificate_found">Το Erdibanapp αντιμετώπισε ένα άγνωστο πιστοποιητικό. Θέλετε να το εμπιστευθείτε;</string>
+  <string name="certificate_notification_connection_security">ErdibanApp - Ασφάλεια σύνδεσης</string>
+  <string name="trust_certificate_unknown_certificate_found">Το ErdibanApp αντιμετώπισε ένα άγνωστο πιστοποιητικό. Θέλετε να το εμπιστευθείτε;</string>
   <string name="error_project_connect_check">Αδύνατη η πρόσβαση στο απομακρυσμένο έργο:\n\n%1$s</string>
   <string name="error_sync">Ο συγχρονισμός έργου απέτυχε: %1$s</string>
   <string name="error_invalid_login">Μη έγκυρη σύνδεση: %1$s</string>

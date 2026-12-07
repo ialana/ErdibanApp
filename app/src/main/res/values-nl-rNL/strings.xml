@@ -5,7 +5,7 @@
   <string name="action_create_bill">Nieuwe rekening</string>
   <string name="action_settings">App instellingen</string>
   <string name="action_projects">Projecten</string>
-  <string name="action_scan_qrcode">Scan QRCode van Cospend/Erdibanapp</string>
+  <string name="action_scan_qrcode">Scan QRCode van Cospend/ErdibanApp</string>
   <string name="action_add_project">Project toevoegen</string>
   <string name="action_save_bill">Rekening opslaan</string>
   <string name="action_edit_project">Project bewerken</string>
@@ -83,7 +83,7 @@
   <string name="where_local_short">Lokaal</string>
   <string name="where_ihm_short">IHateMoney</string>
   <string name="where_cospend_short">Samen betalen</string>
-  <string name="new_project_scan">Scan een Erdibanapp QRCode</string>
+  <string name="new_project_scan">Scan een ErdibanApp QRCode</string>
   <string name="todo_join">Deelnemen aan een bestaand project</string>
   <string name="todo_join_label">Deelnemen</string>
   <string name="todo_create_label">Aanmaken</string>
@@ -108,7 +108,7 @@
   <string name="setting_create_project_summary">Dit werkt alleen als er anonieme projecten mogen worden gecreëerd op de instantie</string>
   <string name="setting_email_long">Contactadres</string>
   <string name="setting_email">E-mail (op afstand)</string>
-  <string name="project_added_success">Project toegevoegd aan Erdibanapp</string>
+  <string name="project_added_success">Project toegevoegd aan ErdibanApp</string>
   <string name="action_search">Zoeken</string>
   <string name="action_search_in_project">Search in %s</string>
   <string name="simple_error">Fout</string>
@@ -116,7 +116,7 @@
   <string name="simple_loading">Bezig met laden</string>
   <string name="simple_remove">Verwijderen</string>
   <string name="sync_error_dialog_title">Projectsynchronisatie mislukt</string>
-  <string name="sync_error_dialog_full_content">Synchronization with project %1$s failed. Error message:\n\n%2$s\n\nThe associated remote project might not exist anymore. If so, you could remove this project from Erdibanapp.</string>
+  <string name="sync_error_dialog_full_content">Synchronization with project %1$s failed. Error message:\n\n%2$s\n\nThe associated remote project might not exist anymore. If so, you could remove this project from ErdibanApp.</string>
   <string name="error_maintenance_mode">The Nextcloud instance is probably in maintenance mode</string>
   <string name="error_400">400 Bad request</string>
   <string name="error_401">401 Unauthorized</string>
@@ -132,7 +132,7 @@
   <string name="simple_add">Add</string>
   <string name="simple_edit_bill">Rekening bewerken</string>
   <string name="simple_new_bill">Nieuwe rekening</string>
-  <string name="simple_add_project">Project toevoegen op Erdibanapp</string>
+  <string name="simple_add_project">Project toevoegen op ErdibanApp</string>
   <string name="simple_edit_project">Project bewerken</string>
   <string name="simple_about">Over</string>
   <string name="share_impossible">Onmogelijk om dit project te delen</string>
@@ -140,7 +140,7 @@
   <string name="simple_create_bills">Rekeningen aanmaken</string>
   <string name="settle_bill_what">Verrekening</string>
   <string name="simple_stats_share">Statistieken delen</string>
-  <string name="simple_share_share">Deel Erdibanapp link</string>
+  <string name="simple_share_share">Deel ErdibanApp link</string>
   <string name="action_bill_deleted">Rekening is verwijderd</string>
   <string name="action_bill_restored">Rekening is hersteld</string>
   <string name="action_undo">Ongedaan maken</string>
@@ -190,7 +190,7 @@
   <string name="remote_project_operation_no_network">Voor externe projecthandelingen is een netwerkverbinding vereist</string>
   <string name="member_edit_weight_error">Deelnamegewicht is onjuist</string>
   <string name="bill_info_dialog_title">Over %s</string>
-  <string name="welcome_dialog_title">Welkom bij Erdibanapp v%s</string>
+  <string name="welcome_dialog_title">Welkom bij ErdibanApp v%s</string>
   <string name="welcome_dialog_content_v12">Wat is er nieuw?\n\n* QRCode scannen\n* Betere interface\n* Nextcloud account project import\n* Verbeterde statistieken\n* En nog veel meer :-)</string>
   <string name="welcome_dialog_content_v13">Wat is er nieuw?\n\n* Filters in statistieken\n* Automatisch afrekening aanmaken\n* Zoek op naam\n* En nog veel meer :-)</string>
   <string name="first_welcome_dialog_content">First, configure Nextcloud account or create/join a project (IHateMoney or Nextcloud Cospend), then add some members and/or create some bills!\n\nOther main actions:\n* Settle the project to generate a global repayment plan\n* Show project statistics\n* Share: generate a QRCode that others can scan to join the project\n\nOn Android &gt;= 8.0 you can long press the action buttons to display help.</string>
@@ -201,7 +201,7 @@
   <string name="settings_network_category">Netwerk</string>
   <string name="settings_sync_category">Synchronisatie</string>
   <string name="settings_other_category">Overige</string>
-  <string name="settings_about">Over Erdibanapp</string>
+  <string name="settings_about">Over ErdibanApp</string>
   <string name="settings_server_settings">Nextcloud account</string>
   <string name="settings_url">Serveradres</string>
   <string name="settings_url_warn_http">WAARSCHUWING: \'http\' is onveilig. Gebruik \'https\'.</string>
@@ -263,20 +263,20 @@
   <string name="project_create_success_message">Project %1$s was successfully created</string>
   <string name="project_add_success_title">Project toegevoegd</string>
   <string name="project_create_success_title">Project created</string>
-  <string name="import_bad_url">Ongeldige Erdibanapp link, importeren is onmogelijk</string>
+  <string name="import_bad_url">Ongeldige ErdibanApp link, importeren is onmogelijk</string>
   <string name="import_no_data">Er is iets fout gegaan bij het toevoegen van het nieuwe project</string>
   <string name="fab_scan_qrcode_import">Importeer MB QRCode</string>
   <string name="statistic_dialog_title">Projectstatistieken</string>
   <string name="settle_dialog_title">Project schikken</string>
   <string name="settle_dialog_balanced">The expenses in this project are already balanced. There is nothing to settle!</string>
   <string name="share_dialog_title">Project delen</string>
-  <string name="share_project_dialog_message">Scan deze QRCode met Erdibanapp of met een scanner app op een Android toestel waar Erdibanapp op staat geïnstalleerd. Je kan ook simpelweg de Erdibanapp link hierboven versturen/delen.</string>
+  <string name="share_project_dialog_message">Scan deze QRCode met ErdibanApp of met een scanner app op een Android toestel waar ErdibanApp op staat geïnstalleerd. Je kan ook simpelweg de ErdibanApp link hierboven versturen/delen.</string>
   <string name="share_project_public_url_dialog_message">Deel deze weblink om anderen toegang te geven tot het project met een webbrowser.</string>
   <string name="share_project_public_url_title">Weblink</string>
-  <string name="share_project_public_qrcode_title">Deel Erdibanapp link</string>
-  <string name="qrcode_link_open_attempt_warning">Deel deze link met een Erdibanapp gebruiker.</string>
-  <string name="share_share_intent_title">Erdibanapp link van %1$s</string>
-  <string name="share_share_chooser_title">Deel Erdibanapp link van %1$s</string>
+  <string name="share_project_public_qrcode_title">Deel ErdibanApp link</string>
+  <string name="qrcode_link_open_attempt_warning">Deel deze link met een ErdibanApp gebruiker.</string>
+  <string name="share_share_intent_title">ErdibanApp link van %1$s</string>
+  <string name="share_share_chooser_title">Deel ErdibanApp link van %1$s</string>
   <string name="share_settle_intro">Dit is hoe we het project \'%1$s\' schikken:</string>
   <string name="share_settle_sentence">%1$s is %3$.2f verschuldigd aan %2$s</string>
   <string name="share_settle_title">Project \'%1$s\' schikken</string>
@@ -302,8 +302,8 @@
   <string name="no_members_text">This project doesn\'t have any members. In order to create bills, you need to add at least one member (better two or more).</string>
   <string name="no_bills_title">No Bills</string>
   <string name="no_bills_text">This project doesn\'t have any bills. Click the button below to add your first bill.</string>
-  <string name="certificate_notification_connection_security">Erdibanapp - Verbindingsbeveiliging</string>
-  <string name="trust_certificate_unknown_certificate_found">Erdibanapp heeft een onbekend certificaat aangetroffen. Wil je dit vertrouwen?</string>
+  <string name="certificate_notification_connection_security">ErdibanApp - Verbindingsbeveiliging</string>
+  <string name="trust_certificate_unknown_certificate_found">ErdibanApp heeft een onbekend certificaat aangetroffen. Wil je dit vertrouwen?</string>
   <string name="error_project_connect_check">Impossible to reach the remote project:\n\n%1$s</string>
   <string name="error_sync">Projectsynchronisatie mislukt: %1$s</string>
   <string name="error_invalid_login">Ongeldige inloggegevens: %1$s</string>
