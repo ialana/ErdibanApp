@@ -1,1 +1,1 @@
-Primera versión de ErdibanApp: librerías actualizadas, traducción al euskera, interfaz renovada (tarjetas, meses, deudas, Material You), borrar proyecto en el servidor, compartir liquidación con gastos, enlaces de Cospend.
+Primera versión de ErdibanApp: librerías actualizadas, traducción al euskera, interfaz renovada (tarjetas, meses plegables, deudas, Material You), recordatorios de deudas por notificación, borrar proyecto en el servidor, compartir liquidación con gastos, enlaces de Cospend.

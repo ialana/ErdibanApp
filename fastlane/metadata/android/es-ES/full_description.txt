@@ -7,7 +7,8 @@ Los proyectos pueden quedarse en el móvil o sincronizarse con Nextcloud Cospend
 <ul>
 <li>Proyectos, miembros y gastos: añadir, editar, borrar y buscar</li>
 <li>Tarjeta de deudas en la pantalla principal con la forma óptima de saldar cuentas y un botón para aplicar la liquidación</li>
-<li>Gastos agrupados por mes, con el total mensual</li>
+<li>Gastos agrupados por mes, con el total mensual; toca un mes para plegarlo</li>
+<li>Recordatorios de deudas: una notificación un día concreto, cada semana o cada mes con lo que debes y lo que te deben</li>
 <li>Compartir la liquidación con la lista de gastos, el total y un enlace al proyecto de Cospend</li>
 <li>Abrir enlaces de proyectos de Cospend en la app (compartiendo el enlace con ErdibanApp)</li>
 <li>Borrar un proyecto en el servidor desde la app</li>

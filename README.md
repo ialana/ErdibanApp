@@ -10,7 +10,8 @@ ErdibanApp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by
 - Projects, members and bills: add, edit, delete and search.
 - Keep projects on the phone, or sync them with Nextcloud Cospend or IHateMoney.
 - Debts card on the main screen with the optimal settlement and a button to apply it.
-- Bills grouped by month, with the monthly total.
+- Bills grouped by month, with the monthly total; tap a month to collapse it.
+- Debt reminders: a notification on a chosen day, every week or every month with what you owe and are owed.
 - Share the settlement with the list of bills, the total and a link to the Cospend project.
 - Open Cospend project links in the app (share a link to ErdibanApp).
 - Delete a project on the server from the app.

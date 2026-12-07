@@ -7,7 +7,8 @@ Projects can stay on your phone or be synchronized with Nextcloud Cospend or IHa
 <ul>
 <li>Projects, members and bills: add, edit, delete and search</li>
 <li>Debts card on the main screen with the optimal way to settle up, and a button to apply the settlement</li>
-<li>Bills grouped by month, with the monthly total</li>
+<li>Bills grouped by month, with the monthly total; tap a month to collapse it</li>
+<li>Debt reminders: a notification on a chosen day, every week or every month with what you owe and what you are owed</li>
 <li>Share the settlement with the list of bills, the total and a link to the Cospend project</li>
 <li>Open Cospend project links in the app (share the link to ErdibanApp)</li>
 <li>Delete a project on the server from the app</li>
