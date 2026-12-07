@@ -35,7 +35,8 @@
             android:launchMode="singleTask"
             android:exported="true">
 
-            <!-- Enlaces web de proyectos Cospend: se abren en MoneyBuster -->
+            <!-- Cospend project web links. Host "*" (any server) unless cospendHost is
+                 set in local.properties; see app/build.gradle -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -44,6 +45,13 @@
                 <data android:host="${cospendHost}" />
                 <data android:pathPattern="/index.php/apps/cospend/p/.*" />
                 <data android:pathPattern="/apps/cospend/p/.*" />
+            </intent-filter>
+
+            <!-- Text shared to the app (e.g. a Cospend link shared from the browser) -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
 
             <intent-filter>

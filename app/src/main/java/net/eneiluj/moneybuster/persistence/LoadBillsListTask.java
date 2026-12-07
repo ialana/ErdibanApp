@@ -98,9 +98,9 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
     }
 
     /**
-     * Inserta una cabecera por mes ("Abendua 2026  79,36 €") antes de los gastos de ese mes.
-     * Los gastos ya vienen ordenados por fecha descendente. El total del mes no cuenta
-     * los reembolsos ni los gastos de kitatu.
+     * Inserts a header per month ("December 2026  79.36 €") before the bills of that month.
+     * Bills already come sorted by descending date. The month total does not include
+     * reimbursements nor settlement bills.
      */
     @NonNull
     @WorkerThread
@@ -136,7 +136,7 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
                         title = title.substring(0, 1).toUpperCase(Locale.getDefault()) + title.substring(1);
                     }
                 } catch (Exception e) {
-                    // dejamos la clave yyyy-MM como título
+                    // keep the yyyy-MM key as the title
                 }
                 currentSection = new SectionItem(title);
                 itemList.add(currentSection);

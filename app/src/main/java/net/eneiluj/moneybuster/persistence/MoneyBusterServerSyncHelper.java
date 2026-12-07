@@ -122,8 +122,10 @@ public class MoneyBusterServerSyncHelper {
                     DBProject proj = dbHelper.getProject(lastId);
                     if (proj != null) {
                         Intent intent = new Intent(BROADCAST_SYNC_PROJECT);
+                        intent.setPackage(appContext.getPackageName());
                         appContext.sendBroadcast(intent);
                         Intent intent2 = new Intent(BROADCAST_NETWORK_AVAILABLE);
+                        intent2.setPackage(appContext.getPackageName());
                         appContext.sendBroadcast(intent2);
                         //scheduleSync(false, lastId);
                     }
@@ -1024,14 +1026,17 @@ public class MoneyBusterServerSyncHelper {
                 Intent intent = new Intent(BROADCAST_PROJECT_SYNC_FAILED);
                 intent.putExtra(BillsListViewActivity.BROADCAST_ERROR_MESSAGE, errorString);
                 intent.putExtra(BillsListViewActivity.BROADCAST_PROJECT_ID, project.getId());
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
                     Intent intent2 = new Intent(BillsListViewActivity.BROADCAST_SSO_TOKEN_MISMATCH);
+                    intent2.setPackage(appContext.getPackageName());
                     appContext.sendBroadcast(intent2);
                 }
             } else {
                 Intent intent = new Intent(BROADCAST_PROJECT_SYNCED);
                 intent.putExtra(BillsListViewActivity.BROADCAST_EXTRA_PARAM, project.getName());
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
                 // NOTIFICATION
                 boolean notifyNew = preferences.getBoolean(appContext.getString(R.string.pref_key_notify_new), true);
@@ -1289,6 +1294,7 @@ public class MoneyBusterServerSyncHelper {
                 }
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
                     Intent intent2 = new Intent(BillsListViewActivity.BROADCAST_SSO_TOKEN_MISMATCH);
+                    intent2.setPackage(appContext.getPackageName());
                     appContext.sendBroadcast(intent2);
                 }
             } else {
@@ -1399,6 +1405,7 @@ public class MoneyBusterServerSyncHelper {
                 }
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
                     Intent intent2 = new Intent(BillsListViewActivity.BROADCAST_SSO_TOKEN_MISMATCH);
+                    intent2.setPackage(appContext.getPackageName());
                     appContext.sendBroadcast(intent2);
                 }
             } else {
@@ -1759,13 +1766,16 @@ public class MoneyBusterServerSyncHelper {
                 // if the bill list is not visible, no toast
                 Intent intent = new Intent(BillsListViewActivity.BROADCAST_ACCOUNT_PROJECTS_SYNC_FAILED);
                 intent.putExtra(BillsListViewActivity.BROADCAST_ERROR_MESSAGE, errorString);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
                     Intent intent2 = new Intent(BillsListViewActivity.BROADCAST_SSO_TOKEN_MISMATCH);
+                    intent2.setPackage(appContext.getPackageName());
                     appContext.sendBroadcast(intent2);
                 }
             } else {
                 Intent intent = new Intent(BillsListViewActivity.BROADCAST_ACCOUNT_PROJECTS_SYNCED);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
             }
             syncAccountProjectsActive = false;
@@ -1955,6 +1965,7 @@ public class MoneyBusterServerSyncHelper {
             super.onPostExecute(status);
             if (status == LoginStatus.OK) {
                 Intent intent = new Intent(BROADCAST_AVATAR_UPDATED);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
             }
         }
@@ -2048,6 +2059,7 @@ public class MoneyBusterServerSyncHelper {
             if (status == LoginStatus.OK) {
                 Intent intent = new Intent(BROADCAST_AVATAR_UPDATED);
                 intent.putExtra(BROADCAST_AVATAR_UPDATED_MEMBER, memberId);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
             }
         }

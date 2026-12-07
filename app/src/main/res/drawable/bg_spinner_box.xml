@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Desplegable con caja redondeada (como los campos de texto) y flecha a la derecha -->
+<!-- Spinner with a rounded box (like the text fields) and an arrow on the right -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">

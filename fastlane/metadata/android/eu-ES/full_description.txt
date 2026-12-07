@@ -1,4 +1,4 @@
-MoneyBuster aurrekontu partekatuen kudeatzaile bat da, IHateMoney eta Nextcloud Cospend-ekin sinkroniza daitekeena.
+ErdibanApp aurrekontu partekatuen kudeatzaile bat da, IHateMoney eta Nextcloud Cospend-ekin sinkroniza daitekeena.
 
 Zertan da desberdina aurrekontu partekatuen beste kudeatzaileekiko?
 
@@ -26,10 +26,12 @@ Proiektu bat Nextcloud Cospend-en ostatatu nahi baduzu:
 
 * Nextcloud instantzia bat martxan, Cospend aplikazioa instalatuta duela
 
-MoneyBuster-etik urruneko proiektuak sortu nahi badituzu: gaitu proiektu publikoen sorrera zure IHateMoney edo Nextcloud Cospend instantzian.
+ErdibanApp-etik urruneko proiektuak sortu nahi badituzu: gaitu proiektu publikoen sorrera zure IHateMoney edo Nextcloud Cospend instantzian.
 
 Aplikazioak Android 8.0 edo berriagoa behar du.
 
 # Alternatibak
 
 Tricount, Cospender, Splitwise eta abar... ez dira software librea eta zure datu pribatuak ematera behartzen zaituzte.
+
+ErdibanApp MoneyBuster-en fork bat da, Julien Veyssier-ena: https://gitlab.com/eneiluj/moneybuster

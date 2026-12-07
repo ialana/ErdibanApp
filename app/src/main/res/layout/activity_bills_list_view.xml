@@ -91,7 +91,7 @@
             </com.google.android.material.card.MaterialCardView>
         </com.google.android.material.appbar.AppBarLayout>
 
-        <!-- Resumen de deudas (kitatu) del proyecto seleccionado, encima de la lista de gastos -->
+        <!-- Debts summary (settlement) of the selected project, above the bill list -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/debts_card"
             android:layout_width="match_parent"
@@ -136,7 +136,7 @@
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
-                    <!-- Botón Kitatu integrado en la tarjeta -->
+                    <!-- Kitatu (settle) button inside the card -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/debts_settle_button"
                         style="@style/Widget.Material3.Button.TonalButton"

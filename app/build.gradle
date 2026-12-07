@@ -1,20 +1,30 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 
+// Optional: Nextcloud server whose Cospend links open directly in the app.
+// Set "cospendHost=your.server" in local.properties (not committed). Without it
+// the app accepts links from any server, but Android 12+ only opens them in the
+// app when shared to it, because a wildcard host cannot be approved in
+// "Open by default".
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def cospendHost = localProps.getProperty('cospendHost', '*').trim()
+
 android {
     compileSdkVersion 36
     // buildToolsVersion '31.0.0'
     defaultConfig {
-        applicationId "net.eneiluj.moneybuster"
+        applicationId "eus.alana.erdibanapp"
         minSdkVersion 26
-        targetSdkVersion 34   // 35+ fuerza edge-to-edge y la UI antigua queda bajo las barras
-        versionCode 40
-        versionName "0.1.20"
+        targetSdkVersion 34   // 35+ forces edge-to-edge and the old UI ends up under the system bars
+        versionCode 200
+        versionName "0.2.0"
+        manifestPlaceholders = [cospendHost: cospendHost]
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
-        // Servidor Nextcloud cuyos enlaces de Cospend (https://SERVIDOR/.../apps/cospend/p/PROYECTO)
-        // se abrirán con MoneyBuster. Cámbialo si usas otro servidor.
-        manifestPlaceholders = [cospendHost: "cloud.example.com"]
     }
     buildTypes {
         release {
@@ -27,7 +37,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
-    // kotlinOptions{} está obsoleto en Kotlin 2.2+; jvmToolchain(21) ya fija jvmTarget = 21
+    // kotlinOptions{} is deprecated in Kotlin 2.2+; jvmToolchain(21) already sets jvmTarget = 21
     kotlin {
         jvmToolchain(21)
     }
@@ -35,14 +45,14 @@ android {
     productFlavors {
         normal {
             dimension "default"
-            resValue "string", "app_name", "MoneyBuster"
+            resValue "string", "app_name", "ErdibanApp"
         }
         dev {
             dimension "default"
-            applicationId 'net.eneiluj.moneybuster.dev'
+            applicationId 'eus.alana.erdibanapp.dev'
             resValue "string", "applicationId", applicationId
             // applicationIdSuffix '.dev'
-            resValue "string", "app_name", "MoneyDevBuster"
+            resValue "string", "app_name", "ErdibanApp Dev"
         }
     }
     // solves cert4android crash
@@ -63,7 +73,7 @@ android {
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
-    // JitPack ya no sirve com.github.bitfireAT:cert4android:7814052 -> módulo local con ese mismo código
+    // JitPack no longer serves com.github.bitfireAT:cert4android:7814052 -> local module with the same code
     implementation project(':cert4android')
 
 // AndroidX

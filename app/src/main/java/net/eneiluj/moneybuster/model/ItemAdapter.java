@@ -227,13 +227,13 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             Log.d(TAG, "[get member of project " + bill.getProjectId() + " with remoteid : "+bill.getPayerId()+"]");
             double rAmount = Math.round(bill.getAmount() * 100.0 ) / 100.0;
-            // importe destacado a la derecha, con la moneda del proyecto
+            // amount highlighted on the right, with the project currency
             if (nvHolder.billAmount != null) {
                 nvHolder.billAmount.setText(
                         String.format(Locale.getDefault(), "%.2f", rAmount) + getCurrencySuffix(bill.getProjectId())
                 );
             }
-            // "Pagador → deudores"
+            // "Payer → owers"
             StringBuilder subtitle = new StringBuilder(db.getMember(bill.getPayerId()).getName());
             subtitle.append("  \u2192  ");
             boolean first = true;
@@ -260,7 +260,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                                 android.graphics.Color.green(primary), android.graphics.Color.blue(primary))
                 );
             } else {
-                // contexto de la vista (sigue el tema claro/oscuro de la app, no el del sistema)
+                // view context (follows the app light/dark theme, not the system one)
                 nvHolder.billSwipeable.setCardBackgroundColor(ContextCompat.getColor(nvHolder.itemView.getContext(), R.color.card_bg));
             }
         }
@@ -281,7 +281,7 @@ public class ItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         //}
     }
 
-    /** Fecha amigable: "Gaur", "Atzo" o fecha corta (sin año si es el año actual). */
+    /** Friendly date: "Today", "Yesterday" or a short date (no year if it is the current year). */
     private String relativeDate(Date date) {
         java.util.Calendar today = java.util.Calendar.getInstance();
         java.util.Calendar day = java.util.Calendar.getInstance();

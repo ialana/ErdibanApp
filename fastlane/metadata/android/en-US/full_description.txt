@@ -26,10 +26,12 @@ If you want to host a project in Nextcloud Cospend :
 
 * Nextcloud instance running with Cospend app installed
 
-If you want to be able to create remote projects from MoneyBuster : enable public project creation on your IHateMoney or Nextcloud Cospend instance.
+If you want to be able to create remote projects from ErdibanApp : enable public project creation on your IHateMoney or Nextcloud Cospend instance.
 
 The app runs on Android>=5.0
 
 # Alternatives
 
 Tricount, Cospender, Splitwise etc... which are not FOSS and force you to give away your private data.
+
+ErdibanApp is a fork of MoneyBuster by Julien Veyssier: https://gitlab.com/eneiluj/moneybuster

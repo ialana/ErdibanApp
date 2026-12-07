@@ -26,7 +26,7 @@ public class AboutFragmentContributingTab extends ThemedFragment {
 
         SupportUtil.setHtml(aboutSource, R.string.about_source, getString(R.string.url_source));
         SupportUtil.setHtml(aboutIssues, R.string.about_issues, getString(R.string.url_issues));
-        SupportUtil.setHtml(aboutTranslate, R.string.about_translate, getString(R.string.url_translations));
+        SupportUtil.setHtml(aboutTranslate, R.string.about_translate, getString(R.string.url_source));
         return v;
     }
 

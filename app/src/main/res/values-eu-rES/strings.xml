@@ -5,7 +5,7 @@
     <string name="action_create_bill">Gastu berria</string>
     <string name="action_settings">Aplikazioaren ezarpenak</string>
     <string name="action_projects">Proiektuak</string>
-    <string name="action_scan_qrcode">Eskaneatu Cospend/MoneyBuster QR kodea</string>
+    <string name="action_scan_qrcode">Eskaneatu Cospend/ErdibanApp QR kodea</string>
     <string name="action_add_project">Gehitu proiektua</string>
     <string name="action_save_bill">Gorde gastua</string>
     <string name="action_edit_project">Editatu proiektua</string>
@@ -83,7 +83,7 @@
     <string name="where_local_short">Lokala</string>
     <string name="where_ihm_short">IHateMoney</string>
     <string name="where_cospend_short">Cospend</string>
-    <string name="new_project_scan">Eskaneatu MoneyBuster QR kodea</string>
+    <string name="new_project_scan">Eskaneatu ErdibanApp QR kodea</string>
     <string name="todo_join">Batu lehendik dagoen proiektu batera</string>
     <string name="todo_join_label">Batu</string>
     <string name="todo_create_label">Sortu</string>
@@ -108,7 +108,7 @@
     <string name="setting_create_project_summary">Instantzian proiektu anonimoak sortzea baimenduta badago bakarrik funtzionatzen du</string>
     <string name="setting_email_long">Harremanetarako helbide elektronikoa</string>
     <string name="setting_email">Helbide elektronikoa (urrunekoa)</string>
-    <string name="project_added_success">Proiektua ondo gehitu da MoneyBuster-en</string>
+    <string name="project_added_success">Proiektua ondo gehitu da ErdibanApp-en</string>
     <string name="action_search">Bilatu</string>
     <string name="action_search_in_project">Bilatu hemen: %s</string>
     <string name="simple_error">Errorea</string>
@@ -116,7 +116,7 @@
     <string name="simple_loading">Kargatzen</string>
     <string name="simple_remove">Kendu</string>
     <string name="sync_error_dialog_title">Proiektuaren sinkronizazioak huts egin du</string>
-    <string name="sync_error_dialog_full_content">%1$s proiektuarekin sinkronizatzeak huts egin du. Errore-mezua:\n\n%2$s\n\nBaliteke lotutako urruneko proiektua jada ez egotea. Hala bada, proiektu hau MoneyBuster-etik kendu dezakezu.</string>
+    <string name="sync_error_dialog_full_content">%1$s proiektuarekin sinkronizatzeak huts egin du. Errore-mezua:\n\n%2$s\n\nBaliteke lotutako urruneko proiektua jada ez egotea. Hala bada, proiektu hau ErdibanApp-etik kendu dezakezu.</string>
     <string name="error_maintenance_mode">Nextcloud instantzia mantentze-moduan egongo da seguruenik</string>
     <string name="error_400">400 Eskaera okerra</string>
     <string name="error_401">401 Baimendu gabea</string>
@@ -132,7 +132,7 @@
     <string name="simple_add">Gehitu</string>
     <string name="simple_edit_bill">Editatu gastua</string>
     <string name="simple_new_bill">Gastu berria</string>
-    <string name="simple_add_project">Gehitu proiektua MoneyBuster-en</string>
+    <string name="simple_add_project">Gehitu proiektua ErdibanApp-en</string>
     <string name="simple_edit_project">Editatu proiektua</string>
     <string name="simple_about">Honi buruz</string>
     <string name="share_impossible">Ezin da proiektu hau partekatu</string>
@@ -140,7 +140,7 @@
     <string name="simple_create_bills">Kitapena aplikatu</string>
     <string name="settle_bill_what">Kitatze-gastua</string>
     <string name="simple_stats_share">Partekatu estatistikak</string>
-    <string name="simple_share_share">Partekatu MoneyBuster esteka</string>
+    <string name="simple_share_share">Partekatu ErdibanApp esteka</string>
     <string name="action_bill_deleted">Gastua ezabatu da</string>
     <string name="action_bill_restored">Gastua leheneratu da</string>
     <string name="action_undo">Desegin</string>
@@ -190,7 +190,7 @@
     <string name="remote_project_operation_no_network">Urruneko proiektuetako eragiketek sare-konexioa behar dute</string>
     <string name="member_edit_weight_error">Kidearen pisua ez da zuzena</string>
     <string name="bill_info_dialog_title">%s gastuari buruz</string>
-    <string name="welcome_dialog_title">Ongi etorri MoneyBuster v%s bertsiora</string>
+    <string name="welcome_dialog_title">Ongi etorri ErdibanApp v%s bertsiora</string>
     <string name="welcome_dialog_content_v12">Zer dago berri?\n\n* QR kodeak eskaneatzea\n* Interfaze hobea\n* Nextcloud kontuko proiektuak inportatzea\n* Estatistika hobetuak\n* Eta askoz gehiago :-)</string>
     <string name="welcome_dialog_content_v13">Zer dago berri?\n\n* Iragazkiak estatistiketan\n* Kitatze-gastuak automatikoki sortzea\n* Zordunaren izenaren arabera bilatzea\n* Eta askoz gehiago :-)</string>
     <string name="first_welcome_dialog_content">Lehenik, konfiguratu Nextcloud kontua edo sortu/batu proiektu batera (IHateMoney edo Nextcloud Cospend); ondoren, gehitu kide batzuk eta/edo sortu gastu batzuk!\n\nBeste ekintza nagusiak:\n* Kitatu proiektua itzulketa-plan orokorra sortzeko\n* Erakutsi proiektuaren estatistikak\n* Partekatu: sortu besteek proiektura batzeko eskanea dezaketen QR kodea\n\nAndroid 8.0 edo berriagoan, sakatu luze ekintza-botoiak laguntza bistaratzeko.</string>
@@ -201,7 +201,7 @@
     <string name="settings_network_category">Sarea</string>
     <string name="settings_sync_category">Sinkronizazioa</string>
     <string name="settings_other_category">Bestelakoak</string>
-    <string name="settings_about">MoneyBuster-i buruz</string>
+    <string name="settings_about">ErdibanApp-i buruz</string>
     <string name="settings_server_settings">Nextcloud kontua</string>
     <string name="settings_url">Zerbitzariaren helbidea</string>
     <string name="settings_url_warn_http">ABISUA: "http" ez da segurua. Erabili "https".</string>
@@ -263,20 +263,20 @@
     <string name="project_create_success_message">%1$s proiektua ondo sortu da</string>
     <string name="project_add_success_title">Proiektua gehitu da</string>
     <string name="project_create_success_title">Proiektua sortu da</string>
-    <string name="import_bad_url">MoneyBuster esteka okerra, ezin da inportatu</string>
+    <string name="import_bad_url">ErdibanApp esteka okerra, ezin da inportatu</string>
     <string name="import_no_data">Zerbaitek huts egin du proiektu berria gehitzean</string>
     <string name="fab_scan_qrcode_import">Inportatu MB QR kodea</string>
     <string name="statistic_dialog_title">Proiektuaren estatistikak</string>
     <string name="settle_dialog_title">Kitatu proiektua</string>
     <string name="settle_dialog_balanced">Proiektu honetako gastuak orekatuta daude jada. Ez dago ezer kitatzeko!</string>
     <string name="share_dialog_title">Partekatu proiektua</string>
-    <string name="share_project_dialog_message">Eskaneatu QR kode hau MoneyBuster-ekin edo MoneyBuster instalatuta duen Android gailu bateko eskaner-aplikazio batekin. Goiko MoneyBuster esteka bidali/partekatu ere egin dezakezu.</string>
+    <string name="share_project_dialog_message">Eskaneatu QR kode hau ErdibanApp-ekin edo ErdibanApp instalatuta duen Android gailu bateko eskaner-aplikazio batekin. Goiko ErdibanApp esteka bidali/partekatu ere egin dezakezu.</string>
     <string name="share_project_public_url_dialog_message">Partekatu web-esteka hau besteek web-nabigatzaile batekin proiektura sartu ahal izan dezaten.</string>
     <string name="share_project_public_url_title">Web-esteka</string>
-    <string name="share_project_public_qrcode_title">MoneyBuster esteka</string>
-    <string name="qrcode_link_open_attempt_warning">Partekatu esteka hau MoneyBuster erabiltzaile batekin.</string>
-    <string name="share_share_intent_title">%1$s proiektuaren MoneyBuster esteka</string>
-    <string name="share_share_chooser_title">Partekatu %1$s proiektuaren MoneyBuster esteka</string>
+    <string name="share_project_public_qrcode_title">ErdibanApp esteka</string>
+    <string name="qrcode_link_open_attempt_warning">Partekatu esteka hau ErdibanApp erabiltzaile batekin.</string>
+    <string name="share_share_intent_title">%1$s proiektuaren ErdibanApp esteka</string>
+    <string name="share_share_chooser_title">Partekatu %1$s proiektuaren ErdibanApp esteka</string>
     <string name="share_settle_intro">Honela kitatzen da %1$s proiektua:</string>
     <string name="share_settle_sentence">%1$s-(e)k %3$.2f zor dizkio %2$s-(r)i</string>
     <string name="share_settle_title">Kitatu %1$s proiektua</string>
@@ -302,8 +302,8 @@
     <string name="no_members_text">Proiektu honek ez du kiderik. Gastuak sortzeko, gutxienez kide bat gehitu behar duzu (hobe bi edo gehiago).</string>
     <string name="no_bills_title">Gasturik ez</string>
     <string name="no_bills_text">Proiektu honek ez du gasturik. Sakatu beheko botoia zure lehen gastua gehitzeko.</string>
-    <string name="certificate_notification_connection_security">MoneyBuster - Konexioaren segurtasuna</string>
-    <string name="trust_certificate_unknown_certificate_found">MoneyBuster-ek ziurtagiri ezezagun bat aurkitu du. Fidatu nahi duzu?</string>
+    <string name="certificate_notification_connection_security">ErdibanApp - Konexioaren segurtasuna</string>
+    <string name="trust_certificate_unknown_certificate_found">ErdibanApp-ek ziurtagiri ezezagun bat aurkitu du. Fidatu nahi duzu?</string>
     <string name="error_project_connect_check">Ezin da urruneko proiektura iritsi:\n\n%1$s</string>
     <string name="error_sync">Proiektuaren sinkronizazioak huts egin du: %1$s</string>
     <string name="error_invalid_login">Saio-hasiera baliogabea: %1$s</string>
@@ -331,14 +331,10 @@
     <string name="about_maintainer_title">Mantentzailea</string>
     <string name="about_developers_title">Garatzaileak</string>
     <string name="about_translators_title">Itzultzaileak</string>
-    <string name="about_translators_crowdin">MoneyBuster komunitatea &lt;a href="%1$s">Crowdin&lt;/a>-en</string>
     <string name="about_testers_title">Probatzaileak</string>
     <string name="about_source_title">Iturburu-kodea</string>
-    <string name="about_source">Proiektu hau Gitlab-en dago ostatatuta: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_issues_title">Arazoak</string>
-    <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili Gitlab-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate_title">Itzuli</string>
-    <string name="about_translate">Batu MoneyBuster taldera Crowdin-en eta lagun iezaguzu aplikazio hau itzultzen: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_app_license_title">Aplikazioaren lizentzia</string>
     <string name="about_app_license">Aplikazio honek GNU GENERAL PUBLIC LICENSE v3+ lizentzia du.</string>
     <string name="about_app_license_button">Ikusi lizentzia</string>
@@ -372,6 +368,12 @@
     <string name="error_delete_remote_project">Errorea proiektua zerbitzarian ezabatzean: %s</string>
     <string name="share_settle_bills_header">Gastuak:</string>
     <string name="share_settle_bills_total">Guztira: %s</string>
-    <string name="cospend_link_not_found">Proiektu hau ez dago MoneyBuster-en, nabigatzailean irekitzen</string>
+    <string name="cospend_link_not_found">Proiektu hau ez dago ErdibanApp-en, nabigatzailean irekitzen</string>
     <string name="drawer_members_title">Kideak</string>
+    <string name="about_based_on">ErdibanApp MoneyBuster-en fork bat da, Julien Veyssier-ena (gitlab.com/eneiluj/moneybuster), GPLv3 lizentziapean.</string>
+    <string name="about_translators">Euskara: ialana&lt;br>Beste hizkuntzak: MoneyBuster komunitatea &lt;a href="%1$s">Crowdin&lt;/a>-en</string>
+    <string name="about_source">Proiektu hau GitHub-en dago ostatatuta: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili GitHub-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_translate">Itzulpenak ongi etorriak dira: ireki issue edo pull request bat GitHub-en zure hizkuntzako testuekin: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="cospend_link_none">Partekatutako testuak ez du Cospend proiektu baten estekarik</string>
 </resources>

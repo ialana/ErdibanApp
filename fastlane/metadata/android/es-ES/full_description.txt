@@ -28,10 +28,12 @@ Si quieres organizar un proyecto en Nextcloud Cospend :
 
 * una instancia de Nextcloud en funcionamiento con la aplicación Cospend instalada
 
-Si quieres poder crear proyectos remotos desde MoneyBuster : habilita la creación pública de proyectos en tu instancia IHateMoney o Nextcloud Cospend.
+Si quieres poder crear proyectos remotos desde ErdibanApp : habilita la creación pública de proyectos en tu instancia IHateMoney o Nextcloud Cospend.
 
 The app runs on Android>=5
 
 # Alternativas
 
 Tricount, Cospender, Splitwise etc... que no son FOSS y te obligan a dar tus datos privados.
+
+ErdibanApp es un fork de MoneyBuster, de Julien Veyssier: https://gitlab.com/eneiluj/moneybuster

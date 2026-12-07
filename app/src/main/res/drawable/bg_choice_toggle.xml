@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Botón de opción tipo "chip": contorno suave; seleccionado = relleno del color de selección -->
+<!-- Chip-like choice button: soft outline; checked = filled with the selection color -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
         <shape android:shape="rectangle">

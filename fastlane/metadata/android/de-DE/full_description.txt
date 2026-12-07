@@ -1,4 +1,4 @@
-MoneyBuster ist ein Budget-Manager für geteilte Ausgaben und synchronisiert mit IHateMoney und Nextcloud Cospend.
+ErdibanApp ist ein Budget-Manager für geteilte Ausgaben und synchronisiert mit IHateMoney und Nextcloud Cospend.
 
 Was unterscheidet sich von anderen geteilten Budget-Managern?
 
@@ -28,7 +28,7 @@ Wenn du ein Projekt bei Nextcloud Cospend speichern möchtest :
 
 * Laufende Nexcloud Instanz und Cospend App installiert
 
-Wenn du Projekte bei MoneyBuster erstellen möchtest: Aktiviere Öffentliche Projekterstellung in deiner IHateMoney oder Nextcloud Cospend Instanz.
+Wenn du Projekte bei ErdibanApp erstellen möchtest: Aktiviere Öffentliche Projekterstellung in deiner IHateMoney oder Nextcloud Cospend Instanz.
 
 Die App läuft auf Android>=5
 

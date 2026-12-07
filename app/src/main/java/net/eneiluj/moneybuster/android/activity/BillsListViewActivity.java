@@ -271,7 +271,7 @@ public class BillsListViewActivity
         debtsCard.setOnClickListener(openSettle);
         debtsSettleButton = findViewById(R.id.debts_settle_button);
         debtsSettleButton.setOnClickListener(openSettle);
-        // botón Kitatu con el color de la app (fondo suave + texto e icono en el color)
+        // Kitatu (settle) button in the app color (soft background, text and icon in the color)
         int settleColor = ColorUtils.primaryColor(this);
         com.google.android.material.button.MaterialButton settleButton =
                 (com.google.android.material.button.MaterialButton) debtsSettleButton;
@@ -486,7 +486,7 @@ public class BillsListViewActivity
         ImageView logoView = drawerLayout.findViewById(R.id.drawer_logo);
         logoView.setColorFilter(ColorUtils.primaryColor(this), PorterDuff.Mode.OVERLAY);
 
-        // pastilla semitransparente para la última sincronización
+        // semi-transparent pill for the last sync time
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         gradientDrawable2.setColor(Color.argb(56, 255, 255, 255));
         gradientDrawable2.setCornerRadius(100 * getResources().getDisplayMetrics().density);
@@ -766,7 +766,7 @@ public class BillsListViewActivity
         }
     }
 
-    /** Borra el proyecto en el servidor (Cospend/IHateMoney) y, si va bien, también del móvil. */
+    /** Deletes the project on the server (Cospend/IHateMoney) and, on success, also locally. */
     private void onDeleteRemoteProjectClick(long projectId) {
         if (projectId == 0) return;
         DBProject proj = db.getProject(projectId);
@@ -1445,7 +1445,7 @@ public class BillsListViewActivity
         listBillItems.setAdapter(adapter);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
         listBillItems.setLayoutManager(linearLayoutManager);
-        // sin líneas separadoras: cada gasto es ahora una tarjeta
+        // no divider lines: each bill is now a card
         ItemTouchHelper touchHelper = new ItemTouchHelper(new SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
             @Override
             public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
@@ -1646,7 +1646,7 @@ public class BillsListViewActivity
     }
 
     /**
-     * Muestra encima de la lista de gastos quién debe cuánto a quién (kitatu óptimo).
+     * Shows above the bill list who owes how much to whom (optimal settlement).
      */
     private void updateDebtsCard(long projectId, int memberCount) {
         if (debtsCard == null) return;
@@ -1715,7 +1715,7 @@ public class BillsListViewActivity
         debtsCard.setVisibility(View.VISIBLE);
     }
 
-    /** Avatar del miembro: foto si la tiene, si no círculo de su color con la inicial. */
+    /** Member avatar: their picture if any, otherwise a circle in their color with the initial. */
     private android.graphics.drawable.Drawable memberAvatar(DBMember m, float radius) {
         if (m == null) {
             return null;
@@ -1787,15 +1787,35 @@ public class BillsListViewActivity
         handleCospendLink(intent);
     }
 
+    private static final java.util.regex.Pattern COSPEND_LINK =
+            java.util.regex.Pattern.compile("https://[^\\s/]+(/[^\\s]*)?/apps/cospend/p/[^\\s/?#]+");
+
     /**
-     * Abre el proyecto de un enlace web de Cospend (https://servidor/index.php/apps/cospend/p/ID).
-     * Si el proyecto no está en MoneyBuster, abre el enlace en el navegador.
+     * Opens the project of a Cospend web link (https://server/index.php/apps/cospend/p/ID),
+     * received as a link (ACTION_VIEW) or inside shared text (ACTION_SEND).
+     * If the project is not in the app, the link is opened in the browser.
      */
     private void handleCospendLink(Intent intent) {
-        if (intent == null || !Intent.ACTION_VIEW.equals(intent.getAction()) || intent.getData() == null) {
+        if (intent == null) {
             return;
         }
-        android.net.Uri uri = intent.getData();
+        android.net.Uri uri = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) {
+            uri = intent.getData();
+        } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
+            String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            java.util.regex.Matcher m = COSPEND_LINK.matcher(text == null ? "" : text);
+            if (m.find()) {
+                uri = android.net.Uri.parse(m.group());
+            } else {
+                setIntent(new Intent(this, BillsListViewActivity.class));
+                showToast(getString(R.string.cospend_link_none), Toast.LENGTH_LONG);
+                return;
+            }
+        }
+        if (uri == null) {
+            return;
+        }
         List<String> segments = uri.getPathSegments();
         int p = segments.indexOf("p");
         if (p < 1 || p + 1 >= segments.size() || !"cospend".equals(segments.get(p - 1))) {
@@ -1803,7 +1823,7 @@ public class BillsListViewActivity
         }
         String remoteId = segments.get(p + 1);
         String host = uri.getHost();
-        // no volver a procesarlo al recrear la actividad
+        // do not process it again when the activity is recreated
         setIntent(new Intent(this, BillsListViewActivity.class));
 
         for (DBProject proj : db.getProjects()) {
@@ -1817,7 +1837,7 @@ public class BillsListViewActivity
                 return;
             }
         }
-        // no lo tenemos: abrir en el navegador (forzando navegador para no volver a MoneyBuster)
+        // not found: open in the browser (forcing a browser so it does not come back to this app)
         showToast(getString(R.string.cospend_link_not_found), Toast.LENGTH_LONG);
         try {
             Intent browser = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER);

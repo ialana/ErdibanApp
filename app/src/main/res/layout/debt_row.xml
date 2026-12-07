@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fila de deuda: [avatar] Olatz / 115,99 €   →   Imanol [avatar] -->
+<!-- Debt row: [avatar] Name / 115.99 €   →   Name [avatar] -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

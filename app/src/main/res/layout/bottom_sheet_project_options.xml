@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Hoja inferior con las opciones de un proyecto (sustituye al menú contextual) -->
+<!-- Bottom sheet with the project options (replaces the popup menu) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <!-- Cabecera: icono + nombre + servidor -->
+    <!-- Header: icon + name + server -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
                 android:singleLine="true"
                 android:textColor="@color/fg_default_low"
                 android:textSize="13sp"
-                tools:text="hileroko-gastuak@cloud.example.com" />
+                tools:text="project@cloud.example.com" />
         </LinearLayout>
     </LinearLayout>
 

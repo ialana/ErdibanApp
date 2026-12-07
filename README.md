@@ -1,4 +1,9 @@
-# MoneyBuster for Android
+# ErdibanApp
+
+ErdibanApp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster) by Julien Veyssier, with updated libraries, a Basque translation and a redesigned interface.
+All credit for the original app goes to its author and contributors.
+
+## Original README (MoneyBuster for Android)
 
 Shared budget manager able to sync with [IHateMoney](https://github.com/spiral-project/ihatemoney/) and [Nextcloud Cospend](https://github.com/julien-nc/cospend-nc).
 As an iOS client you can use [PayForMe](https://github.com/mayflower/PayForMe).
