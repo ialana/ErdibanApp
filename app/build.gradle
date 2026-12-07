@@ -20,8 +20,8 @@ android {
         applicationId "eus.alana.erdibanapp"
         minSdkVersion 26
         targetSdkVersion 34   // 35+ forces edge-to-edge and the old UI ends up under the system bars
-        versionCode 200
-        versionName "0.2.0"
+        versionCode 100   // major*10000 + minor*100 + patch
+        versionName "0.1.0"
         manifestPlaceholders = [cospendHost: cospendHost]
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
