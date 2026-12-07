@@ -1,1 +1,0 @@
-Budget-Manager, die mehrere Projekte verwalten und mit FOSS-Diensten synchronisieren können, die du selbst hostest

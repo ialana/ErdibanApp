@@ -1,37 +1,28 @@
-Moneybuster is a shared budget manager able to synchronize with IHateMoney and Nextcloud Cospend.
+ErdibanApp ("erdiban" means "half and half" in Basque) is a shared budget manager: keep track of shared expenses with friends, family or flatmates and see at a glance who owes what to whom.
 
-What's different from other shared budget managers?
+Projects can stay on your phone or be synchronized with Nextcloud Cospend or IHateMoney, so you decide where your data lives.
 
-You can keep your project local or make it synchronize with IHateMoney and Nextcloud Cospend projects.
-This means you can choose where your data is going and preserve your privacy.
+<b>Features</b>
 
-# Features
+<ul>
+<li>Projects, members and bills: add, edit, delete and search</li>
+<li>Debts card on the main screen with the optimal way to settle up, and a button to apply the settlement</li>
+<li>Bills grouped by month, with the monthly total</li>
+<li>Share the settlement with the list of bills, the total and a link to the Cospend project</li>
+<li>Open Cospend project links in the app (share the link to ErdibanApp)</li>
+<li>Delete a project on the server from the app</li>
+<li>Statistics, project sharing and import with links or QR codes</li>
+<li>Connect a Nextcloud account to add its Cospend projects automatically</li>
+<li>Background synchronization with notifications</li>
+<li>Material You colors and dark theme</li>
+<li>Available in Basque, Spanish, English and many other languages</li>
+</ul>
 
-* Manage projects, members and bills (add/remove/edit)
-* Search bills (by payer, name, amount, date)
-* Generate and share project statistics and settlement plan
-* Dark theme and customizable main app color
-* Share/import projects with link/QRCode
-* Connect to a Nextcloud account to automatically add projects
-* Background sync service with notifications on bills events
-* Multi-lingual user-interface (translated on Crowdin: https://crowdin.com/project/moneybuster)
+<b>Requirements</b>
 
-# Requirements
+<ul>
+<li>Android 8.0 or newer</li>
+<li>To synchronize: a Nextcloud instance with the Cospend app, or an IHateMoney instance. To create remote projects from the app, public project creation must be enabled on the server.</li>
+</ul>
 
-If you want to host a project in IHateMoney :
-
-* IHateMoney instance running
-
-If you want to host a project in Nextcloud Cospend :
-
-* Nextcloud instance running with Cospend app installed
-
-If you want to be able to create remote projects from ErdibanApp : enable public project creation on your IHateMoney or Nextcloud Cospend instance.
-
-The app runs on Android>=5.0
-
-# Alternatives
-
-Tricount, Cospender, Splitwise etc... which are not FOSS and force you to give away your private data.
-
-ErdibanApp is a fork of MoneyBuster by Julien Veyssier: https://gitlab.com/eneiluj/moneybuster
+ErdibanApp is a fork of MoneyBuster by Julien Veyssier (https://gitlab.com/eneiluj/moneybuster), with updated libraries, a Basque translation and a redesigned interface. Licensed under the GPLv3.

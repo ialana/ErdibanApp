@@ -1,39 +1,28 @@
-Moneybuster es un gestor de presupuestos compartido capaz de sincronizar con IHateMoney y Nextcloud Cospend.
+ErdibanApp («erdiban» significa «a medias» en euskera) es un gestor de gastos compartidos: lleva las cuentas con amigos, familia o compañeros de piso y ve de un vistazo quién debe cuánto a quién.
 
-¿Cual es la diferencia con otros gestores de presupuestos compartidos?
+Los proyectos pueden quedarse en el móvil o sincronizarse con Nextcloud Cospend o IHateMoney, así que tú decides dónde están tus datos.
 
-Puedes mantener tu proyecto en local o sincronizarlo con proyectos como IHateMoney y Nextcloud Cospend.
-Esto significa que puedes elegir a dónde van sus datos y mantener tu privacidad.
+<b>Funciones</b>
 
-# Características
+<ul>
+<li>Proyectos, miembros y gastos: añadir, editar, borrar y buscar</li>
+<li>Tarjeta de deudas en la pantalla principal con la forma óptima de saldar cuentas y un botón para aplicar la liquidación</li>
+<li>Gastos agrupados por mes, con el total mensual</li>
+<li>Compartir la liquidación con la lista de gastos, el total y un enlace al proyecto de Cospend</li>
+<li>Abrir enlaces de proyectos de Cospend en la app (compartiendo el enlace con ErdibanApp)</li>
+<li>Borrar un proyecto en el servidor desde la app</li>
+<li>Estadísticas, compartir e importar proyectos con enlaces o códigos QR</li>
+<li>Conectar una cuenta de Nextcloud para añadir sus proyectos de Cospend automáticamente</li>
+<li>Sincronización en segundo plano con notificaciones</li>
+<li>Colores Material You y tema oscuro</li>
+<li>Disponible en euskera, castellano, inglés y muchos otros idiomas</li>
+</ul>
 
-* administrar proyectos (añadir/quitar/crear/eliminar/editar)
-* administrar miembros (añadir/quitar/editar)
-* gestionar facturas (añadir/quitar/editar)
-* buscar facturas (por pagador, nombre, cantidad, fecha)
-* estadísticas de proyecto
-* plan de liquidación del proyecto
-* compartir estadísticas y plan de liquidación
-* tema oscuro y color de aplicación principal personalizable
-* compartir/importar proyectos con enlaces/códigos QR
-* interfaz de usuario multilingüe (traducida en https://crowdin.com/project/moneybuster)
+<b>Requisitos</b>
 
-# Requisitos
+<ul>
+<li>Android 8.0 o superior</li>
+<li>Para sincronizar: un servidor Nextcloud con la app Cospend, o un servidor IHateMoney. Para crear proyectos remotos desde la app, el servidor debe permitir la creación pública de proyectos.</li>
+</ul>
 
-Si quieres organizar un proyecto en IHateMoney :
-
-* una instancia de IHateMoney en funcionamiento
-
-Si quieres organizar un proyecto en Nextcloud Cospend :
-
-* una instancia de Nextcloud en funcionamiento con la aplicación Cospend instalada
-
-Si quieres poder crear proyectos remotos desde ErdibanApp : habilita la creación pública de proyectos en tu instancia IHateMoney o Nextcloud Cospend.
-
-The app runs on Android>=5
-
-# Alternativas
-
-Tricount, Cospender, Splitwise etc... que no son FOSS y te obligan a dar tus datos privados.
-
-ErdibanApp es un fork de MoneyBuster, de Julien Veyssier: https://gitlab.com/eneiluj/moneybuster
+ErdibanApp es un fork de MoneyBuster, de Julien Veyssier (https://gitlab.com/eneiluj/moneybuster), con librerías actualizadas, traducción al euskera e interfaz renovada. Licencia GPLv3.

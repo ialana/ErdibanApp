@@ -1,1 +1,0 @@
-Menedżer budżetu współdzielonego z wieloma projektami, który może synchronizować się z własnymi usługami FOSS
