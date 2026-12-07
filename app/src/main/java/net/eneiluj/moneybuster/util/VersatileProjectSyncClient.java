@@ -1190,7 +1190,7 @@ public class VersatileProjectSyncClient {
             con.setRequestProperty("Authorization", "Basic " + Base64.encodeToString((username + ":" + password).getBytes(), Base64.NO_WRAP));
         }
         con.setRequestProperty("Connection", "Close");
-        con.setRequestProperty("User-Agent", "MoneyBuster/" + SupportUtil.getAppVersionName(context));
+        con.setRequestProperty("User-Agent", "ErdibanApp/" + SupportUtil.getAppVersionName(context));
         if (lastETag != null && METHOD_GET.equals(method)) {
             con.setRequestProperty("If-None-Match", lastETag);
         }
