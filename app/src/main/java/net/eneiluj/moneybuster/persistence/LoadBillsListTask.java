@@ -44,7 +44,7 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
         this.searchQuery = searchQuery;
         this.projectId = projectId;
 
-        dateFormat = android.text.format.DateFormat.getDateFormat(context);
+        dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(context);
     }
 
     @Override

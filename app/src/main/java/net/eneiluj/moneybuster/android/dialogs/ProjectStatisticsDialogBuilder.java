@@ -320,7 +320,7 @@ public class ProjectStatisticsDialogBuilder {
                 String isoDate = sdf.format(calendarMin.getTime());
                 try {
                     Date date = sdf.parse(isoDate);
-                    java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(context);
+                    java.text.DateFormat dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(context);
                     editDateMin.setText(dateFormat.format(date));
                 } catch (Exception e) {
                     editDateMin.setText(isoDate);
@@ -383,7 +383,7 @@ public class ProjectStatisticsDialogBuilder {
                 String isoDate = sdf.format(calendarMax.getTime());
                 try {
                     Date date = sdf.parse(isoDate);
-                    java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(context);
+                    java.text.DateFormat dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(context);
                     editDateMax.setText(dateFormat.format(date));
                 } catch (Exception e) {
                     editDateMax.setText(isoDate);

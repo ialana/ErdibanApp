@@ -210,7 +210,7 @@ public class EditBillActivity extends AppCompatActivity implements EditBillFragm
     private String getFormattedDate(String stringDate) {
         try {
             Date date = sdf.parse(stringDate);
-            java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(this);
+            java.text.DateFormat dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(this);
            return dateFormat.format(date);
         } catch (Exception e) {
             return stringDate;

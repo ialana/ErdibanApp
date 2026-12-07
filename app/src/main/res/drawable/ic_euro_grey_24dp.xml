@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Euro coin: circle with a euro sign cut out (euro from Material Icons "euro", Apache 2.0) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="#999999"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM13.925,15.575c-1.381,0 -2.574,-0.781 -3.168,-1.925L13.925,13.65l0.55,-1.1L10.394,12.55c-0.028,-0.182 -0.044,-0.363 -0.044,-0.55s0.017,-0.369 0.044,-0.55L13.925,11.45l0.55,-1.1L10.757,10.35C11.351,9.206 12.55,8.425 13.925,8.425c0.886,0 1.7,0.325 2.327,0.864L17.225,8.315C16.351,7.529 15.19,7.05 13.925,7.05c-2.156,0 -3.982,1.381 -4.664,3.3L7.325,10.35l-0.55,1.1h2.233c-0.022,0.182 -0.033,0.363 -0.033,0.55s0.011,0.369 0.033,0.55L7.325,12.55l-0.55,1.1h2.486c0.682,1.92 2.508,3.3 4.664,3.3c1.271,0 2.426,-0.479 3.3,-1.265l-0.979,-0.974C15.625,15.251 14.816,15.575 13.925,15.575z" />
+</vector>

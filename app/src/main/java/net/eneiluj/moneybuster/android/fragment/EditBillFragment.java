@@ -1294,7 +1294,7 @@ public class EditBillFragment extends ThemedFragment {
         this.isoDate = isoDate;
         try {
             Date date = sdfDate.parse(isoDate);
-            java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(db.getContext());
+            java.text.DateFormat dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(db.getContext());
             editDate.setText(dateFormat.format(date));
         } catch (Exception e) {
             editDate.setText(isoDate);

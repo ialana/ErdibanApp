@@ -103,7 +103,7 @@ class SyncWorker(
 
         val builder: NotificationCompat.Builder =
             NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(R.drawable.ic_dollar_grey_24dp)
+                .setSmallIcon(R.drawable.ic_euro_grey_24dp)
                 .setContentTitle(context.getString(R.string.app_name))
                 .setContentText(text)
                 .setPriority(NotificationCompat.PRIORITY_MIN)

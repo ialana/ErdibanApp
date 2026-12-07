@@ -1118,7 +1118,7 @@ public class MoneyBusterServerSyncHelper {
 
         String chanId = String.valueOf(MAIN_CHANNEL_ID + projectId);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(appContext, chanId)
-                .setSmallIcon(R.drawable.ic_dollar_grey_24dp)
+                .setSmallIcon(R.drawable.ic_euro_grey_24dp)
                 .setContentTitle(appContext.getString(R.string.app_name))
                 .setContentText(notificationContent)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
