@@ -250,7 +250,7 @@ public class NextcloudClient {
         }
         // https://github.com/square/retrofit/issues/805#issuecomment-93426183
         con.setRequestProperty( "Connection", "Close");
-        con.setRequestProperty("User-Agent", "phonetrack-android/" + SupportUtil.getAppVersionName(context));
+        con.setRequestProperty("User-Agent", "ErdibanApp-android/" + SupportUtil.getAppVersionName(context));
         if (lastETag != null && METHOD_GET.equals(method)) {
             con.setRequestProperty("If-None-Match", lastETag);
         }
@@ -314,7 +314,7 @@ public class NextcloudClient {
         }
         // https://github.com/square/retrofit/issues/805#issuecomment-93426183
         con.setRequestProperty( "Connection", "Close");
-        con.setRequestProperty("User-Agent", "Moneybuster-android/" + SupportUtil.getAppVersionName(context));
+        con.setRequestProperty("User-Agent", "ErdibanApp-android/" + SupportUtil.getAppVersionName(context));
         if (lastETag != null && METHOD_GET.equals(method)) {
             con.setRequestProperty("If-None-Match", lastETag);
         }
