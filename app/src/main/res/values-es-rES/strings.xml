@@ -393,4 +393,6 @@
     <string name="reminder_you_owe">Tú → %1$s: %2$s</string>
     <string name="reminder_owes_you">%1$s → tú: %2$s</string>
     <string name="reminder_action_open">Abrir</string>
+    <string name="reminders_test">Probar ahora</string>
+    <string name="reminder_no_debts">No tienes deudas pendientes en este proyecto</string>
 </resources>

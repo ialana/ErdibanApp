@@ -393,4 +393,6 @@
     <string name="reminder_you_owe">Zu → %1$s: %2$s</string>
     <string name="reminder_owes_you">%1$s → zu: %2$s</string>
     <string name="reminder_action_open">Ireki</string>
+    <string name="reminders_test">Probatu orain</string>
+    <string name="reminder_no_debts">Ez duzu zor pendienterik proiektu honetan</string>
 </resources>

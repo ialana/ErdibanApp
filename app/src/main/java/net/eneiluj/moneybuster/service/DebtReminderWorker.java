@@ -41,6 +41,9 @@ import java.util.Map;
 public class DebtReminderWorker extends Worker {
 
     public static final String CHANNEL_ID = "debt_reminders";
+    /** Input for a test run: notify this project now, for this member, ignoring the schedule */
+    public static final String KEY_TEST_PROJECT = "test_project_id";
+    public static final String KEY_TEST_MEMBER = "test_member_id";
     private static final int NOTIFICATION_ID_BASE = 700000;
 
     public DebtReminderWorker(@NonNull Context context, @NonNull WorkerParameters params) {
@@ -52,6 +55,20 @@ public class DebtReminderWorker extends Worker {
     public Result doWork() {
         Context ctx = getApplicationContext();
         MoneyBusterSQLiteOpenHelper db = MoneyBusterSQLiteOpenHelper.getInstance(ctx);
+
+        long testProject = getInputData().getLong(KEY_TEST_PROJECT, 0);
+        if (testProject != 0) {
+            DBProject project = db.getProject(testProject);
+            if (project != null) {
+                List<String> lines = myDebts(ctx, db, project, getInputData().getLong(KEY_TEST_MEMBER, 0));
+                if (lines.isEmpty()) {
+                    lines.add(ctx.getString(R.string.reminder_no_debts));
+                }
+                notify(ctx, db, project, lines);
+            }
+            return Result.success();
+        }
+
         LocalDate today = LocalDate.now();
         for (long projectId : DebtReminders.projectsWithReminders(ctx)) {
             DebtReminders.Config config = DebtReminders.get(ctx, projectId);

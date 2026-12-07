@@ -134,6 +134,17 @@ public final class DebtReminders {
         }
     }
 
+    /** Runs the reminder of a project now, for the given member, to check the notification. */
+    public static void testNow(@NonNull Context context, long projectId, long memberId) {
+        androidx.work.OneTimeWorkRequest request = new androidx.work.OneTimeWorkRequest.Builder(DebtReminderWorker.class)
+                .setInputData(new androidx.work.Data.Builder()
+                        .putLong(DebtReminderWorker.KEY_TEST_PROJECT, projectId)
+                        .putLong(DebtReminderWorker.KEY_TEST_MEMBER, memberId)
+                        .build())
+                .build();
+        WorkManager.getInstance(context.getApplicationContext()).enqueue(request);
+    }
+
     /**
      * Schedules the daily check around REMINDER_HOUR if any project has a reminder,
      * and cancels it otherwise. Safe to call often (keeps an existing schedule).

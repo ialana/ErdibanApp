@@ -131,26 +131,38 @@ public class ProjectRemindersDialogBuilder {
                 .setView(view)
                 .setNegativeButton(R.string.simple_cancel, null)
                 .setPositiveButton(R.string.simple_ok, null)
+                .setNeutralButton(R.string.reminders_test, null)
                 .create();
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            int mode = frequency.getSelectedItemPosition();
-            UserItem me = (UserItem) memberSpinner.getSelectedItem();
-            if (mode != DebtReminders.MODE_NONE && me == null) {
-                Toast.makeText(context, R.string.reminders_need_member, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            DebtReminders.Config c = new DebtReminders.Config();
-            c.mode = mode;
-            c.memberId = me == null ? 0 : me.getId();
-            c.date = date.toString();
-            c.dayOfWeek = dayOfWeek.getSelectedItemPosition() + 1;
-            c.dayOfMonth = dayOfMonth.getSelectedItemPosition() + 1;
-            c.lastFired = null;
-            DebtReminders.save(context, project.getId(), c);
-            Toast.makeText(context, mode == DebtReminders.MODE_NONE
-                    ? R.string.reminders_removed : R.string.reminders_saved, Toast.LENGTH_SHORT).show();
-            dialog.dismiss();
-        }));
+        dialog.setOnShowListener(d -> {
+            // test: show the notification now for the chosen member, without saving
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+                UserItem me = (UserItem) memberSpinner.getSelectedItem();
+                if (me == null) {
+                    Toast.makeText(context, R.string.reminders_need_member, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                DebtReminders.testNow(context, project.getId(), me.getId());
+            });
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                int mode = frequency.getSelectedItemPosition();
+                UserItem me = (UserItem) memberSpinner.getSelectedItem();
+                if (mode != DebtReminders.MODE_NONE && me == null) {
+                    Toast.makeText(context, R.string.reminders_need_member, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                DebtReminders.Config c = new DebtReminders.Config();
+                c.mode = mode;
+                c.memberId = me == null ? 0 : me.getId();
+                c.date = date.toString();
+                c.dayOfWeek = dayOfWeek.getSelectedItemPosition() + 1;
+                c.dayOfMonth = dayOfMonth.getSelectedItemPosition() + 1;
+                c.lastFired = null;
+                DebtReminders.save(context, project.getId(), c);
+                Toast.makeText(context, mode == DebtReminders.MODE_NONE
+                        ? R.string.reminders_removed : R.string.reminders_saved, Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
+        });
         dialog.show();
     }
 
