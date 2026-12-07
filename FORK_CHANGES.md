@@ -40,6 +40,12 @@ GPLv3+ license. This file lists what the fork changes.
 - **Debts card** above the bill list: who owes how much to whom (optimal settlement), with member
   avatars and a "Kitatu" (settle) button that opens the settlement dialog.
 - **Bills grouped by month**, with the month total (reimbursements and settlement bills excluded).
+  Tap a month header to collapse or expand it; only the most recent month is expanded by default
+  (search results are always expanded).
+- **Debt reminders** per project (project options > Debt reminders): choose which member you are
+  and when to be reminded (on a given day, every week or every month). Around 10:00 that day a
+  notification on this phone lists what you owe and what you are owed, with actions to open the
+  project and to share the settlement. Stored on the device only; nothing is sent to the server.
 - **Delete project on the server** from the project management dialog, with confirmation.
 - **Settlement sharing**: the shared text also lists every bill (date, amount, description,
   payer → owers), the total and a web link to the Cospend project.
@@ -58,6 +64,7 @@ GPLv3+ license. This file lists what the fork changes.
 - "+€" button to add a bill.
 - The settle icon (two arrows) is replaced by a check mark across the app.
 - Settlement dialog: short "Who?" column header, "Apply settlement" as the main action, "Close" last.
+  The settlement modes explanation moved to an info button next to the mode selector.
 - Navigation drawer: rounded gradient header, section titles, tinted selection, balances as colored pills.
 - Project options in a Material 3 bottom sheet instead of a popup menu.
 - Forms: chip-style choice buttons, rounded outlined text fields and spinners, Material 3 error state

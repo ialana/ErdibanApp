@@ -1,1 +1,1 @@
-ErdibanApp-en lehen bertsioa: liburutegiak eguneratuta, euskarazko itzulpena, interfaze berria (txartelak, hilabeteak, zorrak, Material You), proiektua zerbitzarian ezabatu, kitapena gastuekin partekatu, Cospend estekak.
+ErdibanApp-en lehen bertsioa: liburutegiak eguneratuta, euskarazko itzulpena, interfaze berria (txartelak, hilabete tolesgarriak, zorrak, Material You), zorren gogorarazpenak jakinarazpen bidez, proiektua zerbitzarian ezabatu, kitapena gastuekin partekatu, Cospend estekak.

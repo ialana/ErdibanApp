@@ -321,6 +321,8 @@ public class BillsListViewActivity
         }
 
         handleCospendLink(getIntent());
+        // keep the daily debt reminder check scheduled (no-op if there are no reminders)
+        net.eneiluj.moneybuster.util.DebtReminders.schedule(this);
 
         long projectToSelect = getIntent().getLongExtra(PARAM_PROJECT_TO_SELECT, 0);
         if (projectToSelect != 0) {
@@ -1010,6 +1012,14 @@ public class BillsListViewActivity
     public void onProjectStatisticsClick(long projectId) {
         final DBProject proj = db.getProject(projectId);
         new ProjectStatisticsDialogBuilder(this, db, proj).show();
+    }
+
+    @Override
+    public void onProjectRemindersClick(long projectId) {
+        DBProject project = db.getProject(projectId);
+        if (project != null) {
+            new net.eneiluj.moneybuster.android.dialogs.ProjectRemindersDialogBuilder(this, db, project).show();
+        }
     }
 
     @Override
@@ -1785,6 +1795,11 @@ public class BillsListViewActivity
         }
         super.onNewIntent(intent);
         handleCospendLink(intent);
+        // debt reminder notification while the app is already open
+        long projectToSelect = intent.getLongExtra(PARAM_PROJECT_TO_SELECT, 0);
+        if (projectToSelect != 0 && db.getProject(projectToSelect) != null) {
+            onProjectClick(projectToSelect);
+        }
     }
 
     private static final java.util.regex.Pattern COSPEND_LINK =

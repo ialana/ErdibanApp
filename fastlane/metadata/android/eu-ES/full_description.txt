@@ -7,7 +7,8 @@ Proiektuak mugikorrean gera daitezke edo Nextcloud Cospend edo IHateMoney-rekin 
 <ul>
 <li>Proiektuak, kideak eta gastuak: gehitu, editatu, ezabatu eta bilatu</li>
 <li>Zorren txartela pantaila nagusian, kontuak kitatzeko modurik onenarekin eta kitapena aplikatzeko botoiarekin</li>
-<li>Gastuak hilabeteka taldekatuta, hileko guztirarekin</li>
+<li>Gastuak hilabeteka taldekatuta, hileko guztirarekin; sakatu hilabete bat tolesteko</li>
+<li>Zorren gogorarazpenak: jakinarazpen bat egun jakin batean, astero edo hilero, zuk zor duzunarekin eta zor dizutenarekin</li>
 <li>Kitapena partekatu gastuen zerrendarekin, guztirarekin eta Cospend proiekturako estekarekin</li>
 <li>Cospend proiektuen estekak aplikazioan ireki (esteka ErdibanApp-ekin partekatuta)</li>
 <li>Proiektua zerbitzarian ezabatu aplikaziotik</li>

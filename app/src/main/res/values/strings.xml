@@ -254,7 +254,6 @@
     <string name="settle_who">Who pays?</string>
     <string name="settle_to_whom">To whom?</string>
     <string name="settle_how_much">How much?</string>
-    <string name="settle_member_center_explanation">Settlement mode: optimal or centered on a member.\nOptimal has the least number of transactions. Centering on a member makes all transactions go through this member. This is useful if you have a treasurer centrally handling money.</string>
     <string name="total_payed">Total payed by all the members: %s</string>
     <string name="stats_table_title">Statistics table</string>
     <string name="stats_date_min">Minimum date</string>
@@ -434,4 +433,24 @@
     <string name="about_translators">Basque: ialana&lt;br>Other languages: MoneyBuster community on &lt;a href="%1$s">Crowdin&lt;/a></string>
     <string name="about_copyright" translatable="false">© Julien Veyssier and the MoneyBuster contributors\n© 2026 ialana (ErdibanApp changes)</string>
     <string name="cospend_link_none">The shared text does not contain a Cospend project link</string>
+    <string name="settle_modes_title">Settlement modes</string>
+    <string name="settle_modes_explanation">Optimal: the fewest possible transactions.\n\nCentered on a member: all payments go through the chosen member. Useful when that person manages the money for the group.</string>
+    <string name="reminders_title">Debt reminders</string>
+    <string name="reminders_who_are_you">Who are you?</string>
+    <string name="reminders_when">When?</string>
+    <string name="reminders_freq_none">No reminders</string>
+    <string name="reminders_freq_once">On a specific day</string>
+    <string name="reminders_freq_weekly">Every week</string>
+    <string name="reminders_freq_monthly">Every month</string>
+    <string name="reminders_day_of_month">Day %1$d</string>
+    <string name="reminders_hint">The notification appears on this phone around 10:00, only if you owe money or someone owes you money. If the month is shorter, the last day is used.</string>
+    <string name="reminders_saved">Reminder saved</string>
+    <string name="reminders_removed">Reminders turned off</string>
+    <string name="reminders_need_member">Choose who you are</string>
+    <string name="reminder_notification_title">%1$s: pending debts</string>
+    <string name="reminder_you_owe">You → %1$s: %2$s</string>
+    <string name="reminder_owes_you">%1$s → you: %2$s</string>
+    <string name="reminder_action_open">Open</string>
+    <string name="reminders_test">Test now</string>
+    <string name="reminder_no_debts">You have no pending debts in this project</string>
 </resources>
