@@ -42,6 +42,10 @@ GPLv3+ license. This file lists what the fork changes.
 - **Bills grouped by month**, with the month total (reimbursements and settlement bills excluded).
   Tap a month header to collapse or expand it; only the most recent month is expanded by default
   (search results are always expanded).
+- **Debt reminders** per project (project options > Debt reminders): choose which member you are
+  and when to be reminded (on a given day, every week or every month). Around 10:00 that day a
+  notification on this phone lists what you owe and what you are owed, with actions to open the
+  project and to share the settlement. Stored on the device only; nothing is sent to the server.
 - **Delete project on the server** from the project management dialog, with confirmation.
 - **Settlement sharing**: the shared text also lists every bill (date, amount, description,
   payer → owers), the total and a web link to the Cospend project.

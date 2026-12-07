@@ -159,41 +159,11 @@ public class ProjectSettlementDialogBuilder {
                 }
         );
         builder.setNegativeButton(R.string.simple_settle_share, (DialogInterface dialog, int which) -> {
-                    String text = context.getString(R.string.share_settle_intro, projectName) + "\n";
                     UserItem item = (UserItem) centerMemberSpinner.getSelectedItem();
-                    final List<Transaction> transactions = settleBills(membersSortedByName, membersBalance, item.getId());
-                    if (transactions == null || transactions.size() == 0) {
-                        return;
+                    Intent chooserIntent = buildShareIntent(context, db, proj, item.getId());
+                    if (chooserIntent != null) {
+                        startActivity(context, chooserIntent, null);
                     }
-                    // generate text to share
-                    for (Transaction t : transactions) {
-                        double amount = Math.round(t.getAmount() * 100.0) / 100.0;
-                        Log.v(TAG, "TRANSAC " + memberIdToName.get(t.getOwerMemberId()) + " => "
-                                + memberIdToName.get(t.getReceiverMemberId()) + " ("
-                                + amount + ")"
-                        );
-                        text += "\n" + context.getString(
-                                R.string.share_settle_sentence,
-                                memberIdToName.get(t.getOwerMemberId()),
-                                memberIdToName.get(t.getReceiverMemberId()),
-                                amount
-                        );
-                    }
-                    // list of all the project bills
-                    text += buildBillsTable(memberIdToName);
-                    // link to the project in Cospend (opens in the app if installed)
-                    String serverUrl = proj.getServerUrl();
-                    if (serverUrl != null && serverUrl.contains("/apps/cospend")) {
-                        text += "\n\nCospend: " + serverUrl.replaceAll("/+$", "") + "/p/" + proj.getRemoteId();
-                    }
-                    // share it
-                    Intent shareIntent = new Intent();
-                    shareIntent.setAction(Intent.ACTION_SEND);
-                    shareIntent.setType("text/plain");
-                    shareIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, context.getString(R.string.share_settle_title, projectName));
-                    shareIntent.putExtra(android.content.Intent.EXTRA_TEXT, text);
-                    Intent chooserIntent = Intent.createChooser(shareIntent, context.getString(R.string.share_settle_title, projectName));
-                    startActivity(context, chooserIntent, null);
                 }
         );
 
@@ -221,11 +191,65 @@ public class ProjectSettlementDialogBuilder {
     }
 
     /**
+     * Chooser intent to share the settlement of a project: the transactions, the list of bills
+     * and the link to the Cospend project. Null if there is nothing to settle.
+     * Also used by the debt reminder notifications.
+     */
+    @androidx.annotation.Nullable
+    public static Intent buildShareIntent(
+            @NonNull Context context, @NonNull MoneyBusterSQLiteOpenHelper db,
+            @NonNull DBProject proj, long centerMemberId
+    ) {
+        String projectName = proj.getName() == null ? proj.getRemoteId() : proj.getName();
+        Map<Long, Integer> membersNbBills = new HashMap<>();
+        HashMap<Long, Double> membersBalance = new HashMap<>();
+        HashMap<Long, Double> membersPaid = new HashMap<>();
+        HashMap<Long, Double> membersSpent = new HashMap<>();
+        SupportUtil.getStatsOfProject(
+                proj.getId(), db,
+                membersNbBills, membersBalance, membersPaid, membersSpent,
+                -1000, -1000, null, null
+        );
+        List<DBMember> members = db.getMembersOfProject(proj.getId(), MoneyBusterSQLiteOpenHelper.key_name);
+        Map<Long, String> memberIdToName = new HashMap<>();
+        for (DBMember m : members) {
+            memberIdToName.put(m.getId(), m.getName());
+        }
+        List<Transaction> transactions = settleBills(members, membersBalance, centerMemberId);
+        if (transactions == null || transactions.isEmpty()) {
+            return null;
+        }
+        StringBuilder text = new StringBuilder(context.getString(R.string.share_settle_intro, projectName)).append("\n");
+        for (Transaction t : transactions) {
+            double amount = Math.round(t.getAmount() * 100.0) / 100.0;
+            text.append("\n").append(context.getString(
+                    R.string.share_settle_sentence,
+                    memberIdToName.get(t.getOwerMemberId()),
+                    memberIdToName.get(t.getReceiverMemberId()),
+                    amount
+            ));
+        }
+        // list of all the project bills
+        text.append(buildBillsTable(context, db, proj, memberIdToName));
+        // link to the project in Cospend (opens in the app if installed)
+        String serverUrl = proj.getServerUrl();
+        if (serverUrl != null && serverUrl.contains("/apps/cospend")) {
+            text.append("\n\nCospend: ").append(serverUrl.replaceAll("/+$", "")).append("/p/").append(proj.getRemoteId());
+        }
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_settle_title, projectName));
+        shareIntent.putExtra(Intent.EXTRA_TEXT, text.toString());
+        return Intent.createChooser(shareIntent, context.getString(R.string.share_settle_title, projectName));
+    }
+
+    /**
      * List of all the project bills for the shared text:
      * "• 03/12/26 · 17,00 €", "   - Aterkia Maren", "   - Imanol → Imanol, Olatz".
      */
-    private String buildBillsTable(Map<Long, String> memberIdToName) {
-        List<DBBill> bills = db.getBillsOfProject(projectId);
+    private static String buildBillsTable(Context context, MoneyBusterSQLiteOpenHelper db, DBProject proj,
+                                          Map<Long, String> memberIdToName) {
+        List<DBBill> bills = db.getBillsOfProject(proj.getId());
         String currency = proj.getCurrencyName();
         String currencySuffix = (currency == null || currency.trim().isEmpty()) ? "" : " " + currency.trim();
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT);

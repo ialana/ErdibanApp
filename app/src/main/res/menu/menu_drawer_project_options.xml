@@ -26,6 +26,11 @@
         android:orderInCategory="50"
         android:title="@string/fab_settle" />
     <item
+        android:id="@+id/opt_project_reminders"
+        android:icon="@drawable/ic_notifications_black_24dp_daynight"
+        android:orderInCategory="55"
+        android:title="@string/reminders_title" />
+    <item
         android:id="@+id/opt_share_project"
         android:icon="@drawable/ic_share_black_24dp_daynight"
         android:orderInCategory="60"

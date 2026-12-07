@@ -377,4 +377,20 @@
     <string name="cospend_link_none">Partekatutako testuak ez du Cospend proiektu baten estekarik</string>
     <string name="settle_modes_title">Kitatze moduak</string>
     <string name="settle_modes_explanation">Optimoa: ahalik eta transakzio gutxien.\n\nKide batean zentratua: ordainketa guztiak aukeratutako kidearen bidez egiten dira. Erabilgarria da pertsona horrek taldearen dirua kudeatzen duenean.</string>
+    <string name="reminders_title">Zorren gogorarazpenak</string>
+    <string name="reminders_who_are_you">Nor zara zu?</string>
+    <string name="reminders_when">Noiz?</string>
+    <string name="reminders_freq_none">Gogorarazpenik ez</string>
+    <string name="reminders_freq_once">Egun jakin batean</string>
+    <string name="reminders_freq_weekly">Astero</string>
+    <string name="reminders_freq_monthly">Hilero</string>
+    <string name="reminders_day_of_month">%1$d. eguna</string>
+    <string name="reminders_hint">Jakinarazpena mugikor honetan agertuko da, 10:00 inguruan, zuk zorrak badituzu edo norbaitek zor badizu bakarrik. Hilabetea laburragoa bada, azken eguna erabiliko da.</string>
+    <string name="reminders_saved">Gogorarazpena gordeta</string>
+    <string name="reminders_removed">Gogorarazpenak desaktibatuta</string>
+    <string name="reminders_need_member">Aukeratu nor zaren</string>
+    <string name="reminder_notification_title">%1$s: zor pendienteak</string>
+    <string name="reminder_you_owe">Zu → %1$s: %2$s</string>
+    <string name="reminder_owes_you">%1$s → zu: %2$s</string>
+    <string name="reminder_action_open">Ireki</string>
 </resources>

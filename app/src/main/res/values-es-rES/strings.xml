@@ -136,7 +136,7 @@
   <string name="simple_edit_project">Editar proyecto</string>
   <string name="simple_about">Acerca de</string>
   <string name="share_impossible">Imposible compartir este proyecto</string>
-  <string name="simple_settle_share">Compartir acuerdo</string>
+  <string name="simple_settle_share">Compartir liquidación</string>
   <string name="simple_create_bills">Aplicar liquidación</string>
   <string name="settle_bill_what">Factura de liquidación</string>
   <string name="simple_stats_share">Compartir estadísticas</string>
@@ -377,4 +377,20 @@
     <string name="cospend_link_none">El texto compartido no contiene ningún enlace a un proyecto de Cospend</string>
     <string name="settle_modes_title">Modos de liquidación</string>
     <string name="settle_modes_explanation">Óptimo: el menor número posible de transacciones.\n\nCentrado en un miembro: todos los pagos pasan por el miembro elegido. Útil cuando esa persona gestiona el dinero del grupo.</string>
+    <string name="reminders_title">Recordatorios de deudas</string>
+    <string name="reminders_who_are_you">¿Quién eres tú?</string>
+    <string name="reminders_when">¿Cuándo?</string>
+    <string name="reminders_freq_none">Sin recordatorios</string>
+    <string name="reminders_freq_once">Un día concreto</string>
+    <string name="reminders_freq_weekly">Cada semana</string>
+    <string name="reminders_freq_monthly">Cada mes</string>
+    <string name="reminders_day_of_month">Día %1$d</string>
+    <string name="reminders_hint">La notificación aparece en este móvil hacia las 10:00, solo si debes dinero o te lo deben. Si el mes es más corto, se usa el último día.</string>
+    <string name="reminders_saved">Recordatorio guardado</string>
+    <string name="reminders_removed">Recordatorios desactivados</string>
+    <string name="reminders_need_member">Elige quién eres</string>
+    <string name="reminder_notification_title">%1$s: deudas pendientes</string>
+    <string name="reminder_you_owe">Tú → %1$s: %2$s</string>
+    <string name="reminder_owes_you">%1$s → tú: %2$s</string>
+    <string name="reminder_action_open">Abrir</string>
 </resources>

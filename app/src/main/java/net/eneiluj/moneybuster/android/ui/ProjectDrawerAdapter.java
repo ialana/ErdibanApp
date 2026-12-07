@@ -114,6 +114,8 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
 
         void onSettleProjectClick(long projectId);
 
+        void onProjectRemindersClick(long projectId);
+
         void onShareProjectClick(long projectId);
 
         void onExportProjectClick(long projectId);
@@ -226,7 +228,7 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
                     handleOption(itemId, projectId);
                 });
                 options.addView(row);
-                if (itemId == R.id.opt_manage_currencies || itemId == R.id.opt_settle_project) {
+                if (itemId == R.id.opt_manage_currencies || itemId == R.id.opt_project_reminders) {
                     View sep = new View(context);
                     float dp = context.getResources().getDisplayMetrics().density;
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -260,6 +262,8 @@ public class ProjectDrawerAdapter extends RecyclerView.Adapter<ProjectDrawerAdap
                 callback.onProjectStatisticsClick(projectId);
             } else if (itemId == R.id.opt_settle_project) {
                 callback.onSettleProjectClick(projectId);
+            } else if (itemId == R.id.opt_project_reminders) {
+                callback.onProjectRemindersClick(projectId);
             } else if (itemId == R.id.opt_share_project) {
                 callback.onShareProjectClick(projectId);
             } else if (itemId == R.id.opt_export_project) {
