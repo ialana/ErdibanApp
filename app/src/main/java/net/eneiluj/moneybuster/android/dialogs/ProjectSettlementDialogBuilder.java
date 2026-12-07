@@ -222,7 +222,7 @@ public class ProjectSettlementDialogBuilder {
         String currency = proj.getCurrencyName();
         String currencySuffix = (currency == null || currency.trim().isEmpty()) ? "" : " " + currency.trim();
         java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT);
-        java.text.DateFormat dateFormat = android.text.format.DateFormat.getDateFormat(context);
+        java.text.DateFormat dateFormat = net.eneiluj.moneybuster.util.DateUtils.getDateFormat(context);
 
         StringBuilder sb = new StringBuilder();
         double total = 0;
