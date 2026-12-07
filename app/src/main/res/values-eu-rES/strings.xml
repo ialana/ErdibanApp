@@ -375,4 +375,5 @@
     <string name="about_source">Proiektu hau GitHub-en dago ostatatuta: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_issues">Akatsen berri emateko, hobekuntzak proposatzeko eta ezaugarri berriak eskatzeko, erabili GitHub-eko arazoen jarraipena: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate">Itzulpenak ongi etorriak dira: ireki issue edo pull request bat GitHub-en zure hizkuntzako testuekin: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="cospend_link_none">Partekatutako testuak ez du Cospend proiektu baten estekarik</string>
 </resources>

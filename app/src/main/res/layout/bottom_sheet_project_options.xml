@@ -54,7 +54,7 @@
                 android:singleLine="true"
                 android:textColor="@color/fg_default_low"
                 android:textSize="13sp"
-                tools:text="hileroko-gastuak@cloud.example.com" />
+                tools:text="project@cloud.example.com" />
         </LinearLayout>
     </LinearLayout>
 

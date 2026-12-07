@@ -375,4 +375,5 @@
     <string name="about_source">Este proyecto está alojado en GitHub: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
     <string name="about_issues">Puedes notificar errores, propuestas de mejora y solicitudes de funcionalidades en el gestor de incidencias de GitHub: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
     <string name="about_translate">Las traducciones son bienvenidas: abre una incidencia o un pull request en GitHub con los textos de tu idioma: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
+    <string name="cospend_link_none">El texto compartido no contiene ningún enlace a un proyecto de Cospend</string>
 </resources>

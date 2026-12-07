@@ -35,15 +35,22 @@
             android:launchMode="singleTask"
             android:exported="true">
 
-            <!-- Cospend project web links: opened in the app -->
+            <!-- Cospend project web links from any server: offered in "Open with" -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
-                <data android:host="${cospendHost}" />
+                <data android:host="*" />
                 <data android:pathPattern="/index.php/apps/cospend/p/.*" />
                 <data android:pathPattern="/apps/cospend/p/.*" />
+            </intent-filter>
+
+            <!-- Text shared to the app (e.g. a Cospend link shared from the browser) -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
 
             <intent-filter>

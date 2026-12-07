@@ -43,10 +43,12 @@ GPLv3+ license. This file lists what the fork changes.
 - **Delete project on the server** from the project management dialog, with confirmation.
 - **Settlement sharing**: the shared text also lists every bill (date, amount, description,
   payer → owers), the total and a web link to the Cospend project.
-- **Cospend links**: `https://<server>/index.php/apps/cospend/p/<project>` opens the project in the app.
-  The server is set at build time in `app/build.gradle` (`manifestPlaceholders`, `cospendHost`).
-  On Android 12+ the domain must be allowed in the app's "Open by default" settings unless the server
-  publishes `/.well-known/assetlinks.json`.
+- **Cospend links**: a link `https://<server>/index.php/apps/cospend/p/<project>` from any server
+  opens the project in the app if it has been added there, otherwise it opens in the browser.
+  Links can be opened with the app ("Open with", on apps that offer it) or shared to it
+  (Share → ErdibanApp), which also works with any text that contains such a link. On Android 12+
+  the system only opens web links directly in apps for verified domains, so sharing is the
+  reliable way there.
 
 ## User interface
 

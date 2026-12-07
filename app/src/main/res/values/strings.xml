@@ -433,4 +433,5 @@
     <string name="about_based_on">ErdibanApp is a fork of MoneyBuster by Julien Veyssier (gitlab.com/eneiluj/moneybuster), under the GPLv3 license.</string>
     <string name="about_translators">Basque: ialana&lt;br>Other languages: MoneyBuster community on &lt;a href="%1$s">Crowdin&lt;/a></string>
     <string name="about_copyright" translatable="false">© Julien Veyssier and the MoneyBuster contributors\n© 2026 ialana (ErdibanApp changes)</string>
+    <string name="cospend_link_none">The shared text does not contain a Cospend project link</string>
 </resources>

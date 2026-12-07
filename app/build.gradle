@@ -12,9 +12,6 @@ android {
         versionName "0.2.0"
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
-        // Nextcloud server whose Cospend links (https://SERVER/.../apps/cospend/p/PROJECT)
-        // are opened by ErdibanApp. Change it if you use another server.
-        manifestPlaceholders = [cospendHost: "cloud.example.com"]
     }
     buildTypes {
         release {

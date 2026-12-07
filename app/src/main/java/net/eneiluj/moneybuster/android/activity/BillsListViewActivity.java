@@ -1787,15 +1787,35 @@ public class BillsListViewActivity
         handleCospendLink(intent);
     }
 
+    private static final java.util.regex.Pattern COSPEND_LINK =
+            java.util.regex.Pattern.compile("https://[^\\s/]+(/[^\\s]*)?/apps/cospend/p/[^\\s/?#]+");
+
     /**
-     * Opens the project of a Cospend web link (https://server/index.php/apps/cospend/p/ID).
+     * Opens the project of a Cospend web link (https://server/index.php/apps/cospend/p/ID),
+     * received as a link (ACTION_VIEW) or inside shared text (ACTION_SEND).
      * If the project is not in the app, the link is opened in the browser.
      */
     private void handleCospendLink(Intent intent) {
-        if (intent == null || !Intent.ACTION_VIEW.equals(intent.getAction()) || intent.getData() == null) {
+        if (intent == null) {
             return;
         }
-        android.net.Uri uri = intent.getData();
+        android.net.Uri uri = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) {
+            uri = intent.getData();
+        } else if (Intent.ACTION_SEND.equals(intent.getAction())) {
+            String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+            java.util.regex.Matcher m = COSPEND_LINK.matcher(text == null ? "" : text);
+            if (m.find()) {
+                uri = android.net.Uri.parse(m.group());
+            } else {
+                setIntent(new Intent(this, BillsListViewActivity.class));
+                showToast(getString(R.string.cospend_link_none), Toast.LENGTH_LONG);
+                return;
+            }
+        }
+        if (uri == null) {
+            return;
+        }
         List<String> segments = uri.getPathSegments();
         int p = segments.indexOf("p");
         if (p < 1 || p + 1 >= segments.size() || !"cospend".equals(segments.get(p - 1))) {
