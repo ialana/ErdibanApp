@@ -31,7 +31,7 @@ GPLv3+ license. This file lists what the fork changes.
 ## Identity
 
 - `applicationId` `eus.alana.erdibanapp` (dev flavor: `eus.alana.erdibanapp.dev`), app name "ErdibanApp".
-- Version 0.2.0 (`versionCode` 200).
+- Version 0.1.0 (`versionCode` 100; scheme: major*10000 + minor*100 + patch).
 - Internal sync broadcasts are restricted to the app's own package, so they do not reach MoneyBuster
   when both apps are installed.
 
