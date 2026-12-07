@@ -48,7 +48,9 @@ GPLv3+ license. This file lists what the fork changes.
   Links can be opened with the app ("Open with", on apps that offer it) or shared to it
   (Share → ErdibanApp), which also works with any text that contains such a link. On Android 12+
   the system only opens web links directly in apps for verified domains, so sharing is the
-  reliable way there.
+  reliable way there. To have the links of your own server open directly, add
+  `cospendHost=your.server` to `local.properties` (not committed) and rebuild; then enable the
+  domain in the app's "Open by default" settings.
 
 ## User interface
 

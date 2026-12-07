@@ -1,6 +1,18 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 
+// Optional: Nextcloud server whose Cospend links open directly in the app.
+// Set "cospendHost=your.server" in local.properties (not committed). Without it
+// the app accepts links from any server, but Android 12+ only opens them in the
+// app when shared to it, because a wildcard host cannot be approved in
+// "Open by default".
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def cospendHost = localProps.getProperty('cospendHost', '*').trim()
+
 android {
     compileSdkVersion 36
     // buildToolsVersion '31.0.0'
@@ -10,6 +22,7 @@ android {
         targetSdkVersion 34   // 35+ forces edge-to-edge and the old UI ends up under the system bars
         versionCode 200
         versionName "0.2.0"
+        manifestPlaceholders = [cospendHost: cospendHost]
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
     }

@@ -35,13 +35,14 @@
             android:launchMode="singleTask"
             android:exported="true">
 
-            <!-- Cospend project web links from any server: offered in "Open with" -->
+            <!-- Cospend project web links. Host "*" (any server) unless cospendHost is
+                 set in local.properties; see app/build.gradle -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
-                <data android:host="*" />
+                <data android:host="${cospendHost}" />
                 <data android:pathPattern="/index.php/apps/cospend/p/.*" />
                 <data android:pathPattern="/apps/cospend/p/.*" />
             </intent-filter>
