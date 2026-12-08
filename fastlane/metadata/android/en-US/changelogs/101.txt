@@ -1,0 +1,1 @@
+Smaller app: unused code is now removed from the APK (R8). Reproducible builds: the APK published on F-Droid is signed by the developer.

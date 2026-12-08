@@ -13,3 +13,9 @@ app/release/
 /gradle/verification-keyring.gpg
 /crowdin.*
 gradle/verification-keyring.gpg
+
+# Release signing keys: never commit them
+*.jks
+*.keystore
+keystore.properties
+dist/

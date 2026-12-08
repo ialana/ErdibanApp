@@ -1,0 +1,1 @@
+Aplikazio arinagoa: erabiltzen ez den kodea APKtik kentzen da (R8). Konpilazio erreproduzigarriak: F-Droiden argitaratutako APKa garatzaileak sinatuta dago.
