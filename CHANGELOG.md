@@ -1,25 +1,60 @@
-# Change Log
+# Changelog
 
-> This is the change log of MoneyBuster, the app ErdibanApp is based on.
-> For the changes made in ErdibanApp, see [FORK_CHANGES.md](FORK_CHANGES.md); release notes are in
-> `fastlane/metadata/android/<locale>/changelogs/`.
-All notable changes to this project will be documented in this file.
+All notable changes to ErdibanApp are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/)
+and this project adheres to [Semantic Versioning](https://semver.org/).
 
-The format is based on [Keep a Changelog](http://keepachangelog.com/)
-and this project adheres to [Semantic Versioning](http://semver.org/).
+ErdibanApp is a fork of [MoneyBuster](https://gitlab.com/eneiluj/moneybuster). The MoneyBuster
+history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-history).
 
 ## [Unreleased]
 
-### Added
-
-- Basque (euskara) translation: `values-eu-rES` and fastlane `eu-ES` metadata
+## [0.1.1] - 2026-12-08
 
 ### Changed
 
-- Bump Kotlin to 2.3.20
-- Bump AndroidX: appcompat 1.7.1, core-ktx 1.17.0, recyclerview 1.4.0, swiperefreshlayout 1.2.0, work 2.11.2
-- Bump Material 1.14.0, Gson 2.14.0, commons-codec 1.22.0, opencsv 5.12.0, desugar_jdk_libs 2.1.5
-- Replace deprecated `kotlinOptions {}` block (jvmToolchain(21) already sets the JVM target)
+- Release builds use R8 to remove unused code (without obfuscation): the APK goes from 25 MB to 14 MB.
+- Reproducible builds: F-Droid publishes the APK signed by the developer when its own build is identical.
+- The F-Droid icon is also included in the Spanish and Basque store listings.
+
+### Fixed
+
+- Projects added from the Nextcloud account appear in the side menu right away, without restarting the screen.
+
+## [0.1.0] - 2026-12-08
+
+First ErdibanApp release, based on MoneyBuster `master` at commit `fc5baeb` (0.1.20 plus unreleased
+changes). See [FORK_CHANGES.md](FORK_CHANGES.md) for the details.
+
+### Added
+
+- Debts card on the main screen with the optimal settlement and a button to apply it.
+- Bills grouped by month with the month total; tap a month header to collapse or expand it.
+- Per-project debt reminders by notification (on a given day, every week or every month), with
+  actions to open the project and share the settlement.
+- Delete a project on the server from the app.
+- Settlement sharing includes the list of bills, the total and a link to the Cospend project.
+- Cospend project links from any server can be opened in the app or shared to it.
+- Settlement mode explanation behind an info button.
+- Optional Material You colors (Android 12+).
+- Complete Basque translation and store listings in Basque, Spanish and English.
+
+### Changed
+
+- New application ID (`eus.alana.erdibanapp`), name and launcher icon.
+- Redesigned interface: bill cards, navigation drawer, project options sheet, forms.
+- Euro icons instead of dollar icons; dates with a four-digit year in the order of the app language.
+- Updated libraries (Kotlin 2.3.20, AndroidX, Material 1.14, Gson 2.14, opencsv 5.12, among others);
+  cert4android included as a local module; targetSdk 34.
+- About screen, README and community files describe ErdibanApp and credit MoneyBuster.
+- HTTP requests identify the app as ErdibanApp.
+
+### Removed
+
+- Unused strings inherited from PhoneTrack.
+- MoneyBuster store texts in languages without an ErdibanApp translation.
+
+## MoneyBuster history
 
 ## 0.1.20 – 2024-08-11
 
