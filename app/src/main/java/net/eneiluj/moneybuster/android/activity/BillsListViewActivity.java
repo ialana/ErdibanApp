@@ -1609,6 +1609,9 @@ public class BillsListViewActivity
         } else {
             subtitle = getString(R.string.app_name);
         }
+        // reload the drawer project list: projects can be added in the background
+        // (e.g. when the Nextcloud account projects are synced)
+        projectAdapter.setItems(db.getProjects(), selectedProjectId);
         // to display correct name on project selector when project was just added
         setSelectedProject(selectedProjectId);
 
@@ -2401,6 +2404,8 @@ public class BillsListViewActivity
                     }
                     break;
                 case BROADCAST_ACCOUNT_PROJECTS_SYNCED:
+                    // the account projects were added in the background: show them in the drawer
+                    setupDrawerProjects();
                     // show account projects sync success toast
                     LayoutInflater inflater2 = getLayoutInflater();
                     View layout2 = inflater2.inflate(R.layout.sync_success_toast,
