@@ -1,12 +1,11 @@
-# MoneyBuster Privacy Policy
+# ErdibanApp privacy policy
 
-MoneyBuster does not collect any personal data.
-This is a Free/Libre software so you can verify no data is collected
-by reading the source code or asking someone to do it.
+ErdibanApp does not collect any personal data and contains no analytics or tracking. It is free software, so anyone can verify this in the source code.
 
-Members and bills are synchronized with
-the IHateMoney/Cospend server of your choice.
+- Projects, members and bills are stored on the device. If you choose to sync a project, they are exchanged only with the Nextcloud Cospend or IHateMoney server you configure.
+- Debt reminders are stored and run only on the device.
+- The CAMERA permission is used only to scan QR codes when importing a project.
+- The GET_ACCOUNTS permission is used by the Nextcloud Single Sign-On library to access the accounts of the Nextcloud Files app.
+- The POST_NOTIFICATIONS permission is used for sync events and debt reminders.
 
-CAMERA permission is used to read QR-codes.
-
-GET\_ACCOUNTS permission is used by Single-Sign-On library to access accounts from Nextcloud Files app.
+ErdibanApp is based on MoneyBuster, which has the same privacy principles.
