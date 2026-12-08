@@ -20,16 +20,34 @@ android {
         applicationId "eus.alana.erdibanapp"
         minSdkVersion 26
         targetSdkVersion 34   // 35+ forces edge-to-edge and the old UI ends up under the system bars
-        versionCode 100   // major*10000 + minor*100 + patch
-        versionName "0.1.0"
+        versionCode 101   // major*10000 + minor*100 + patch
+        versionName "0.1.1"
         manifestPlaceholders = [cospendHost: cospendHost]
         vectorDrawables.useSupportLibrary = true
         resValue "string", "applicationId", applicationId
     }
     buildTypes {
         release {
-            minifyEnabled false
+            // R8 removes unused code (no obfuscation, see proguard-rules.pro).
+            // The resource shrinker is not used: it can make builds non-reproducible.
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // Reproducible builds: PNG crunching is not deterministic
+            crunchPngs false
+        }
+    }
+
+    // Reproducible builds (F-Droid verifies that its build matches the APK signed by the
+    // developer, see https://f-droid.org/docs/Reproducible_Builds/):
+    // - no dependency metadata block (encrypted with a Google key) in the APK
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+    // - do not strip the prebuilt native libraries (stripping is not always deterministic)
+    packaging {
+        jniLibs {
+            keepDebugSymbols.add('**/*.so')
         }
     }
     compileOptions {
@@ -107,3 +125,10 @@ dependencies {
         options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
     }
 }*/
+
+// Reproducible builds: the ART baseline profile (assets/dexopt/baseline.prof) is not deterministic
+tasks.whenTaskAdded { task ->
+    if (task.name.contains("ArtProfile")) {
+        task.enabled = false
+    }
+}

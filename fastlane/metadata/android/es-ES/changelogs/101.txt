@@ -1,0 +1,1 @@
+App más ligera: se elimina de la APK el código no usado (R8). Compilaciones reproducibles: la APK publicada en F-Droid va firmada por el desarrollador.
