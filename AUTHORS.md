@@ -1,5 +1,11 @@
 # Authors
 
+## ErdibanApp
+
+* ialana (maintainer, Basque translation)
+
+## MoneyBuster (original app)
+
 * Julien Veyssier <eneiluj@posteo.net> (Developer)
 * @AndyScherzinger (Developer, play store release)
 * Matthias Weis @ma11753 (Developer)

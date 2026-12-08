@@ -1,4 +1,8 @@
 # Change Log
+
+> This is the change log of MoneyBuster, the app ErdibanApp is based on.
+> For the changes made in ErdibanApp, see [FORK_CHANGES.md](FORK_CHANGES.md); release notes are in
+> `fastlane/metadata/android/<locale>/changelogs/`.
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)

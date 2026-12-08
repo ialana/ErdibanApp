@@ -1,36 +1,46 @@
-# Contributing guide
+# Contributing to ErdibanApp
 
-## Submitting bug reports
+Thanks for your interest in ErdibanApp! Bug reports, ideas, translations and code are all welcome.
 
-If you find a bug, feel free to [open an issue](https://gitlab.com/eneiluj/moneybuster/issues). But please provide these information in the comment:
+## Reporting bugs
 
-### Copy & Paste
-    **Android version:** e. g. 6.0.1 Marshmallow
-    
-    **Device**: e. g. LG G4
-    
-    **System language**: English (US), French, ...
-    
-    **App version:** e. g. v0.0.1
-    
-    **App source:** self-built, Gitlab CI build, F-droid ?
+[Open an issue](https://github.com/ialana/ErdibanApp/issues/new/choose) using the bug report template. Please include:
 
-    **Steps to reproduce:**
-      1. open the app
-      2. click on a bill
-      3. use the top left back-arrow
-      4. ...
+- App version (About screen) and where you installed it from (F-Droid or self-built)
+- Android version and device
+- Server type: Nextcloud Cospend (and its version), IHateMoney, or local project
+- Steps to reproduce, what you expected and what happened
 
-## Adding new features
+Never paste passwords, tokens or private project links in an issue.
 
-If you want to contribute on the code, you can fork the project, commit your changes and make a pull request.
-For bigger features/changes, it's better to first [open an issue](https://gitlab.com/eneiluj/moneybuster/issues) and ask if this feature is needed or wanted
-– it would be very disappointing if you add a new cool feature and your pull request will be rejected by some reasons you didn't thought about.
+## Suggesting features
 
-If you add a new Gradle dependency or update an existing one, you may need to pin the PGP keys and SHA256 checksums.
-To do this, run:
+Open an issue with the feature request template. For bigger changes, please open an issue first to discuss the idea before writing code.
+
+## Translations
+
+Translations live in `app/src/main/res/values-<lang>/strings.xml`. To add or improve a language, open a pull request with the updated file, or an issue with the texts.
+Basque (`values-eu-rES`) and Spanish (`values-es-rES`) are maintained in this repository; other languages come from the MoneyBuster community and may be incomplete.
+
+## Code contributions
+
+1. Fork the repository and create a branch from `main`.
+2. Build and test with `./gradlew assembleNormalDebug` (JDK 21 and the Android SDK are required; see the README).
+3. Write commit messages, code comments and documentation in English.
+4. Open a pull request against `main` and fill in the template.
+
+`main` is protected: every change goes through a pull request.
+
+### Dependencies
+
+Dependencies are checked with Gradle dependency verification. If you add or update a dependency, regenerate the verification metadata and commit it:
 
 ```
-./gradlew clean
-./gradlew --write-verification-metadata pgp,sha256 --export-keys
+./gradlew --write-verification-metadata pgp,sha256 --export-keys assembleNormalRelease assembleDevDebug
 ```
+
+Only free software dependencies are accepted (the app is distributed on F-Droid).
+
+## Releases
+
+Releases are tagged `vX.Y.Z` on `main`; F-Droid builds them automatically. Before tagging, bump `versionCode` (`major*10000 + minor*100 + patch`) and `versionName` in `app/build.gradle` and add `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`.
