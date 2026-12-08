@@ -31,7 +31,7 @@ GPLv3+ license. This file lists what the fork changes.
 ## Identity
 
 - `applicationId` `eus.alana.erdibanapp` (dev flavor: `eus.alana.erdibanapp.dev`), app name "ErdibanApp".
-- Version 0.1.0 (`versionCode` 100; scheme: major*10000 + minor*100 + patch).
+- Versions follow `versionCode` = major*10000 + minor*100 + patch; see [CHANGELOG.md](CHANGELOG.md) for each release.
 - Internal sync broadcasts are restricted to the app's own package, so they do not reach MoneyBuster
   when both apps are installed.
 
@@ -78,16 +78,4 @@ GPLv3+ license. This file lists what the fork changes.
 
 ## Building
 
-See the [build section of the technical specification](https://claude.ai/artifact/U7xZXa2SCHhCJikz3nJZDp)
-or, in short:
-
-```bash
-echo "sdk.dir=$HOME/android-sdk" > local.properties
-./gradlew assembleDevDebug        # APK in app/build/outputs/apk/dev/debug/
-```
-
-After changing any dependency version, regenerate the dependency verification metadata once:
-
-```bash
-./gradlew --write-verification-metadata pgp,sha256 --export-keys assembleDevDebug
-```
+See the [README](README.md#build) and the [wiki](https://github.com/ialana/ErdibanApp/wiki/Building-from-source).

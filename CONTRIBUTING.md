@@ -45,7 +45,7 @@ Only free software dependencies are accepted (the app is distributed on F-Droid)
 
 ErdibanApp uses [reproducible builds](https://f-droid.org/docs/Reproducible_Builds/): F-Droid builds each tag and publishes the APK signed by the maintainer only if both are identical.
 
-1. Bump `versionCode` (`major*10000 + minor*100 + patch`) and `versionName` in `app/build.gradle`, and add `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`. Merge into `main`.
+1. Bump `versionCode` (`major*10000 + minor*100 + patch`) and `versionName` in `app/build.gradle`, add `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`, and move the `[Unreleased]` entries of `CHANGELOG.md` under the new version. Merge into `main`.
 2. Tag the merge commit and push the tag: `git tag -a vX.Y.Z -m "ErdibanApp X.Y.Z" && git push origin vX.Y.Z`.
 3. With the tag checked out and a clean tree, run `tools/release-apk.sh KEYSTORE KEY_ALIAS`. It checks JDK 21, build-tools 34 and the absence of local settings, builds and signs `dist/ErdibanApp-X.Y.Z.apk`.
 4. Create the GitHub release for the tag and upload that APK with the same file name.
