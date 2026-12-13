@@ -453,4 +453,5 @@
     <string name="reminder_action_open">Open</string>
     <string name="reminders_test">Test now</string>
     <string name="reminder_no_debts">You have no pending debts in this project</string>
+    <string name="reminders_choose_member">Choose who you are…</string>
 </resources>

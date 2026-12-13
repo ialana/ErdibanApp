@@ -395,4 +395,5 @@
     <string name="reminder_action_open">Ireki</string>
     <string name="reminders_test">Probatu orain</string>
     <string name="reminder_no_debts">Ez duzu zor pendienterik proiektu honetan</string>
+    <string name="reminders_choose_member">Aukeratu nor zaren…</string>
 </resources>

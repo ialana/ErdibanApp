@@ -395,4 +395,5 @@
     <string name="reminder_action_open">Abrir</string>
     <string name="reminders_test">Probar ahora</string>
     <string name="reminder_no_debts">No tienes deudas pendientes en este proyecto</string>
+    <string name="reminders_choose_member">Elige quién eres…</string>
 </resources>

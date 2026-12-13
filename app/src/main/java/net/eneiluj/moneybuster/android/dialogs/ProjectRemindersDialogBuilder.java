@@ -39,6 +39,9 @@ import java.util.Locale;
  */
 public class ProjectRemindersDialogBuilder {
 
+    /** Placeholder item of the member spinner: no member chosen yet */
+    private static final long NO_MEMBER = 0;
+
     private final Context context;
     private final MoneyBusterSQLiteOpenHelper db;
     private final DBProject project;
@@ -66,6 +69,11 @@ public class ProjectRemindersDialogBuilder {
             if (m.getId() == config.memberId) {
                 selectedMember = i;
             }
+        }
+        // No member is preselected: the user must choose who they are (with the first member
+        // preselected, a reminder saved without looking notified the debts of someone else).
+        if (selectedMember < 0) {
+            users.add(0, new UserItem(NO_MEMBER, context.getString(R.string.reminders_choose_member)));
         }
         memberSpinner.setAdapter(new UserAdapter(context, users));
         if (selectedMember >= 0) {
@@ -137,7 +145,7 @@ public class ProjectRemindersDialogBuilder {
             // test: show the notification now for the chosen member, without saving
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
                 UserItem me = (UserItem) memberSpinner.getSelectedItem();
-                if (me == null) {
+                if (me == null || me.getId() == NO_MEMBER) {
                     Toast.makeText(context, R.string.reminders_need_member, Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -146,13 +154,13 @@ public class ProjectRemindersDialogBuilder {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                 int mode = frequency.getSelectedItemPosition();
                 UserItem me = (UserItem) memberSpinner.getSelectedItem();
-                if (mode != DebtReminders.MODE_NONE && me == null) {
+                if (mode != DebtReminders.MODE_NONE && (me == null || me.getId() == NO_MEMBER)) {
                     Toast.makeText(context, R.string.reminders_need_member, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 DebtReminders.Config c = new DebtReminders.Config();
                 c.mode = mode;
-                c.memberId = me == null ? 0 : me.getId();
+                c.memberId = me == null ? NO_MEMBER : me.getId();
                 c.date = date.toString();
                 c.dayOfWeek = dayOfWeek.getSelectedItemPosition() + 1;
                 c.dayOfMonth = dayOfMonth.getSelectedItemPosition() + 1;

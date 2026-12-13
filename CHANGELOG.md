@@ -9,6 +9,11 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 
 ## [Unreleased]
 
+### Fixed
+
+- Debt reminders: no member is preselected in "Who are you?", so a reminder can no longer be saved
+  for another member by mistake.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed
