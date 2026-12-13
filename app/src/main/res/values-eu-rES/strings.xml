@@ -385,7 +385,7 @@
     <string name="reminders_freq_weekly">Astero</string>
     <string name="reminders_freq_monthly">Hilero</string>
     <string name="reminders_day_of_month">%1$d. eguna</string>
-    <string name="reminders_hint">Jakinarazpena mugikor honetan agertuko da, 10:00 inguruan, zuk zorrak badituzu edo norbaitek zor badizu bakarrik. Hilabetea laburragoa bada, azken eguna erabiliko da.</string>
+    <string name="reminders_hint">Kide bat zure Nextcloud kontuari lotuta badago Cospenden, automatikoki aukeratzen da. Jakinarazpena mugikor honetan agertuko da, 10:00 inguruan, zuk zorrak badituzu edo norbaitek zor badizu bakarrik. Hilabetea laburragoa bada, azken eguna erabiliko da.</string>
     <string name="reminders_saved">Gogorarazpena gordeta</string>
     <string name="reminders_removed">Gogorarazpenak desaktibatuta</string>
     <string name="reminders_need_member">Aukeratu nor zaren</string>

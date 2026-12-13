@@ -62,16 +62,18 @@ public class ProjectRemindersDialogBuilder {
         Spinner memberSpinner = view.findViewById(R.id.reminderMember);
         List<DBMember> members = db.getMembersOfProject(project.getId(), MoneyBusterSQLiteOpenHelper.key_name);
         List<UserItem> users = new ArrayList<>();
+        // the member chosen before, else the one linked to the Nextcloud account
+        long me0 = DebtReminders.effectiveMember(context, db, project.getId(), config);
         int selectedMember = -1;
         for (int i = 0; i < members.size(); i++) {
             DBMember m = members.get(i);
             users.add(new UserItem(m.getId(), m.getName()));
-            if (m.getId() == config.memberId) {
+            if (me0 != 0 && m.getId() == me0) {
                 selectedMember = i;
             }
         }
-        // No member is preselected: the user must choose who they are (with the first member
-        // preselected, a reminder saved without looking notified the debts of someone else).
+        // Unknown member: nothing is preselected, the user must choose who they are (with the
+        // first member preselected, a reminder saved without looking notified someone else's debts).
         if (selectedMember < 0) {
             users.add(0, new UserItem(NO_MEMBER, context.getString(R.string.reminders_choose_member)));
         }

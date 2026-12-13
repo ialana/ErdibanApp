@@ -443,7 +443,7 @@
     <string name="reminders_freq_weekly">Every week</string>
     <string name="reminders_freq_monthly">Every month</string>
     <string name="reminders_day_of_month">Day %1$d</string>
-    <string name="reminders_hint">The notification appears on this phone around 10:00, only if you owe money or someone owes you money. If the month is shorter, the last day is used.</string>
+    <string name="reminders_hint">If a member is linked to your Nextcloud account in Cospend, it is chosen automatically. The notification appears on this phone around 10:00, only if you owe money or someone owes you money. If the month is shorter, the last day is used.</string>
     <string name="reminders_saved">Reminder saved</string>
     <string name="reminders_removed">Reminders turned off</string>
     <string name="reminders_need_member">Choose who you are</string>

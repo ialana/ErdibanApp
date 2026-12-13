@@ -134,6 +134,52 @@ public final class DebtReminders {
         }
     }
 
+    /**
+     * Member of the project linked (in Cospend) to the Nextcloud account configured in the app,
+     * or 0 if there is none (projects joined by link and password, local or IHateMoney projects,
+     * members not linked to a Nextcloud user, no account).
+     */
+    public static long detectMyMember(@NonNull Context context,
+                                      @NonNull net.eneiluj.moneybuster.persistence.MoneyBusterSQLiteOpenHelper db,
+                                      long projectId) {
+        String user = accountUserId(context);
+        if (user == null || user.isEmpty()) {
+            return 0;
+        }
+        for (net.eneiluj.moneybuster.model.DBMember m : db.getMembersOfProject(projectId, null)) {
+            if (user.equalsIgnoreCase(m.getNcUserId())) {
+                return m.getId();
+            }
+        }
+        return 0;
+    }
+
+    /** Member used for the reminders of a project: the one chosen by the user, else the detected one. */
+    public static long effectiveMember(@NonNull Context context,
+                                       @NonNull net.eneiluj.moneybuster.persistence.MoneyBusterSQLiteOpenHelper db,
+                                       long projectId, @NonNull Config config) {
+        if (config.memberId != 0 && db.getMember(config.memberId) != null) {
+            return config.memberId;
+        }
+        return detectMyMember(context, db, projectId);
+    }
+
+    @androidx.annotation.Nullable
+    private static String accountUserId(@NonNull Context context) {
+        if (!net.eneiluj.moneybuster.persistence.MoneyBusterServerSyncHelper.isNextcloudAccountConfigured(context)) {
+            return null;
+        }
+        android.content.SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+        if (prefs.getBoolean(net.eneiluj.moneybuster.android.activity.AccountActivity.SETTINGS_USE_SSO, false)) {
+            try {
+                return com.nextcloud.android.sso.helper.SingleAccountHelper.getCurrentSingleSignOnAccount(context).userId;
+            } catch (Exception e) {
+                return null;
+            }
+        }
+        return prefs.getString(net.eneiluj.moneybuster.android.activity.AccountActivity.SETTINGS_USERNAME, null);
+    }
+
     /** Runs the reminder of a project now, for the given member, to check the notification. */
     public static void testNow(@NonNull Context context, long projectId, long memberId) {
         androidx.work.OneTimeWorkRequest request = new androidx.work.OneTimeWorkRequest.Builder(DebtReminderWorker.class)

@@ -11,8 +11,12 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 
 ### Fixed
 
-- Debt reminders: no member is preselected in "Who are you?", so a reminder can no longer be saved
-  for another member by mistake.
+- Debt reminders: "Who are you?" no longer preselects the first member, so a reminder can no longer
+  be saved for another member by mistake.
+
+### Changed
+
+- Debt reminders: the member linked in Cospend to your Nextcloud account is chosen automatically.
 
 ## [0.1.1] - 2026-12-08
 
