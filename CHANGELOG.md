@@ -18,6 +18,10 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 
 - Debt reminders: the member linked in Cospend to your Nextcloud account is chosen automatically.
 
+### Removed
+
+- GET_ACCOUNTS permission: only needed by Nextcloud SSO before Android 8, below the minimum version.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed
