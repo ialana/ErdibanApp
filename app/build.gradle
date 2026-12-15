@@ -30,10 +30,10 @@ android {
         release {
             // R8 removes unused code (no obfuscation, see proguard-rules.pro).
             // The resource shrinker is not used: it can make builds non-reproducible.
-            minifyEnabled true
+            minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             // Reproducible builds: PNG crunching is not deterministic
-            crunchPngs false
+            crunchPngs = false
         }
     }
 
