@@ -454,4 +454,7 @@
     <string name="reminders_test">Test now</string>
     <string name="reminder_no_debts">You have no pending debts in this project</string>
     <string name="reminders_choose_member">Choose who you are…</string>
+    <string name="whats_new_dialog_title">What\'s new in ErdibanApp v%s</string>
+    <string name="whats_new_no_notes">ErdibanApp has been updated.</string>
+    <string name="about_changelog">Changes in each version: &lt;a href="%1$s">CHANGELOG.md&lt;/a></string>
 </resources>

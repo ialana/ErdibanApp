@@ -9,6 +9,12 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 
 ## [Unreleased]
 
+### Added
+
+- After an update, a dialog shows what is new in the installed version (in English, Spanish or
+  Basque), with a button to the full change log.
+- About → Credits links to the change log.
+
 ## [0.1.2] - 2026-12-15
 
 ### Fixed

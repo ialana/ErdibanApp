@@ -374,21 +374,60 @@ public class BillsListViewActivity
         }
     }
 
+    /**
+     * Release notes of a version in the app language (English if missing), copied at build time
+     * from fastlane/metadata/android/LOCALE/changelogs/VERSION_CODE.txt to assets/whatsnew/LANG/.
+     */
+    @androidx.annotation.Nullable
+    private String readWhatsNew(int versionCode) {
+        String lang = getResources().getConfiguration().getLocales().get(0).getLanguage();
+        for (String l : new String[]{lang, "en"}) {
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(
+                    getAssets().open("whatsnew/" + l + "/" + versionCode + ".txt"),
+                    java.nio.charset.StandardCharsets.UTF_8))) {
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line).append('\n');
+                }
+                String text = sb.toString().trim();
+                if (!text.isEmpty()) {
+                    return text;
+                }
+            } catch (java.io.IOException ignored) {
+                // no notes for this language
+            }
+        }
+        return null;
+    }
+
     private void displayWelcomeDialog() {
         // WELCOME/NEWS dialog
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         //preferences.edit().putLong("last_welcome_dialog_displayed_at_version", -1).apply();
         long lastV = preferences.getLong("last_welcome_dialog_displayed_at_version", -1);
+        int currentV = SupportUtil.getVersionCode(this);
+        String dialogTitle = null;
         String dialogContent = null;
         if (lastV == -1) {
+            // first run
+            dialogTitle = getString(R.string.welcome_dialog_title, getVersionName(this));
             dialogContent = getString(R.string.first_welcome_dialog_content);
-            // save last version for which welcome dialog was shown
-            preferences.edit().putLong("last_welcome_dialog_displayed_at_version", 0).apply();
+        } else if (lastV < currentV) {
+            // the app was updated: show the notes of this version once
+            dialogTitle = getString(R.string.whats_new_dialog_title, getVersionName(this));
+            dialogContent = readWhatsNew(currentV);
+            if (dialogContent == null) {
+                dialogContent = getString(R.string.whats_new_no_notes);
+            }
+        }
+        if (lastV != currentV) {
+            // save last version for which the dialog was shown
+            preferences.edit().putLong("last_welcome_dialog_displayed_at_version", currentV).apply();
         }
 
         if (dialogContent != null) {
             // show the dialog
-            String dialogTitle = getString(R.string.welcome_dialog_title, getVersionName(this));
 
             AlertDialog.Builder builder= new ThemedMaterialAlertDialogBuilder(this);
             builder.setTitle(dialogTitle);

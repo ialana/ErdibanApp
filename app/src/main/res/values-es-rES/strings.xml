@@ -396,4 +396,7 @@
     <string name="reminders_test">Probar ahora</string>
     <string name="reminder_no_debts">No tienes deudas pendientes en este proyecto</string>
     <string name="reminders_choose_member">Elige quién eres…</string>
+    <string name="whats_new_dialog_title">Novedades de ErdibanApp v%s</string>
+    <string name="whats_new_no_notes">ErdibanApp se ha actualizado.</string>
+    <string name="about_changelog">Cambios de cada versión: &lt;a href="%1$s">CHANGELOG.md&lt;/a></string>
 </resources>
