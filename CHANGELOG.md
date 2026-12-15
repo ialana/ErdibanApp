@@ -13,6 +13,7 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 
 - Debt reminders: "Who are you?" no longer preselects the first member, so a reminder can no longer
   be saved for another member by mistake.
+- The changelog link shown after an update opens this change log instead of the list of fork changes.
 
 ### Changed
 
