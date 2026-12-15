@@ -1,9 +1,7 @@
 package net.eneiluj.moneybuster.android.activity;
 
-import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.net.http.SslCertificate;
@@ -12,7 +10,6 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.app.ActivityCompat;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -65,7 +62,6 @@ import java.util.Map;
 public class AccountActivity extends ThemedActivity {
 
     private static final String TAG = AccountActivity.class.getSimpleName();
-    private final static int PERMISSION_GET_ACCOUNTS = 42;
 
     public static final String SETTINGS_USE_SSO = "settingsUseSSO";
     public static final String SETTINGS_SSO_URL = "settingsSSOUrl";
@@ -124,19 +120,6 @@ public class AccountActivity extends ThemedActivity {
         password_wrapper = findViewById(R.id.settings_password_wrapper);
         btn_submit = findViewById(R.id.settings_submit);
         urlWarnHttp = findViewById(R.id.settings_url_warn_http);
-
-        // this appears not to be mandatory or even useless after API level 25... (for SSO)
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N_MR1 &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.GET_ACCOUNTS)
-                != PackageManager.PERMISSION_GRANTED) {
-
-            Log.d(TAG, "[request get accounts permission]");
-            ActivityCompat.requestPermissions(
-                    this,
-                    new String[]{Manifest.permission.GET_ACCOUNTS},
-                    PERMISSION_GET_ACCOUNTS
-            );
-        }
 
         preferences = PreferenceManager
                 .getDefaultSharedPreferences(getApplicationContext());

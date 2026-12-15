@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="preferExternal">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -14,8 +15,11 @@
         android:name="android.hardware.camera"
         android:required="false"/>
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- For SSO account import -->
-    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <!-- GET_ACCOUNTS was only needed by Nextcloud SSO up to Android 7.1 (API 25); minSdk is 26.
+         Removed also if a library declares it. -->
+    <uses-permission
+        android:name="android.permission.GET_ACCOUNTS"
+        tools:node="remove" />
 
     <application
         android:name="net.eneiluj.moneybuster.util.MoneyBuster"
