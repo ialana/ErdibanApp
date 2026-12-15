@@ -1,0 +1,1 @@
+Bill descriptions use up to three lines. Fewer syncs when returning to the main screen. Debt reminders pick your Cospend member automatically and no longer preselect someone else. Removed the GET_ACCOUNTS permission.
