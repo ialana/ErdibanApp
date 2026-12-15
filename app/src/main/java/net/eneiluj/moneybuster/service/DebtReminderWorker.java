@@ -80,7 +80,7 @@ public class DebtReminderWorker extends Worker {
             if (!DebtReminders.isDue(config, today)) {
                 continue;
             }
-            List<String> lines = myDebts(ctx, db, project, config.memberId);
+            List<String> lines = myDebts(ctx, db, project, DebtReminders.effectiveMember(ctx, db, projectId, config));
             if (!lines.isEmpty()) {
                 notify(ctx, db, project, lines);
             }
