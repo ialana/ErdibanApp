@@ -416,6 +416,9 @@ public class BillsListViewActivity
     @Override
     protected void onResume() {
         super.onResume();
+        // Coming back to this screen (from a bill, the settings, a dialog...) only syncs if the
+        // project has not been synced for a while: local changes are already pushed when saved,
+        // and opening a project or pulling down the list always syncs (issue #15).
         // refresh and sync every time the activity gets visible
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
         long selectedProjectId = preferences.getLong("selected_project", 0);
@@ -433,7 +436,7 @@ public class BillsListViewActivity
                 Log.d(TAG, "[onResume]");
             }
             boolean offlineMode = preferences.getBoolean(getString(R.string.pref_key_offline_mode), false);
-            if (!offlineMode) {
+            if (!offlineMode && isResumeSyncDue(selectedProjectId)) {
                 synchronize();
             }
         }
@@ -2165,6 +2168,16 @@ public class BillsListViewActivity
         }
     }
 
+    /** Minimum time between two automatic syncs of a project when coming back to the screen */
+    private static final long RESUME_SYNC_MIN_INTERVAL_MS = 5 * 60 * 1000L;
+    /** Last sync request per project (project id -> time), kept while the app runs */
+    private static final java.util.Map<Long, Long> lastSyncRequest = new java.util.HashMap<>();
+
+    private static boolean isResumeSyncDue(long projectId) {
+        Long last = lastSyncRequest.get(projectId);
+        return last == null || System.currentTimeMillis() - last >= RESUME_SYNC_MIN_INTERVAL_MS;
+    }
+
     private void synchronize() {
         StackTraceElement[] stackTraceElements = Thread.currentThread().getStackTrace();
         if (DEBUG) { Log.d(TAG, "CALLER : " + stackTraceElements[3].getMethodName()); }
@@ -2181,6 +2194,7 @@ public class BillsListViewActivity
                     }
                     db.getMoneyBusterServerSyncHelper().addCallbackPull(syncCallBack);
                     db.getMoneyBusterServerSyncHelper().scheduleSync(false, selectedProjectId);
+                    lastSyncRequest.put(selectedProjectId, System.currentTimeMillis());
                 } else {
                     swipeRefreshLayout.setRefreshing(false);
                 }

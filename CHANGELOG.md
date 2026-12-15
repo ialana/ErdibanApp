@@ -18,6 +18,10 @@ history up to 0.1.20 is kept below, under [MoneyBuster history](#moneybuster-his
 ### Changed
 
 - Debt reminders: the member linked in Cospend to your Nextcloud account is chosen automatically.
+- Bill descriptions are shown on up to three lines on the main screen ([#17](https://github.com/ialana/ErdibanApp/issues/17)).
+- Fewer syncs: coming back to the main screen only syncs if the project was not synced in the last
+  5 minutes; opening a project, pulling down the list and saving changes still sync at once
+  ([#15](https://github.com/ialana/ErdibanApp/issues/15)).
 
 ### Removed
 
