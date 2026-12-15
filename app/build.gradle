@@ -126,6 +126,21 @@ dependencies {
     }
 }*/
 
+// Release notes shown in the app after an update: the store changelogs of fastlane
+// (fastlane/metadata/android/LOCALE/changelogs/VERSION_CODE.txt) go to assets/whatsnew/LANG/
+def whatsNewDir = layout.buildDirectory.dir("generated/whatsnew")
+def copyWhatsNew = tasks.register("copyWhatsNew", Copy) {
+    ["en-US": "en", "es-ES": "es", "eu-ES": "eu"].each { locale, lang ->
+        from("${rootDir}/fastlane/metadata/android/${locale}/changelogs") {
+            include "*.txt"
+            into "whatsnew/${lang}"
+        }
+    }
+    into whatsNewDir
+}
+android.sourceSets.main.assets.srcDir(whatsNewDir.get().asFile)
+tasks.named("preBuild") { dependsOn copyWhatsNew }
+
 // Reproducible builds: the ART baseline profile (assets/dexopt/baseline.prof) is not deterministic
 tasks.whenTaskAdded { task ->
     if (task.name.contains("ArtProfile")) {

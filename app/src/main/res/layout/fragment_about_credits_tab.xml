@@ -48,6 +48,21 @@
             android:text="@string/about_version" />
 
         <TextView
+            android:id="@+id/about_changelog_title"
+            style="?android:attr/listSeparatorTextViewStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/changelog" />
+
+        <TextView
+            android:id="@+id/about_changelog"
+            style="?android:attr/editTextPreferenceStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@string/about_changelog" />
+
+        <TextView
             android:id="@+id/about_maintainer_title"
             style="?android:attr/listSeparatorTextViewStyle"
             android:layout_width="match_parent"

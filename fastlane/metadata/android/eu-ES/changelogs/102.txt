@@ -1,1 +1,4 @@
-Gastuen deskribapenak hiru lerrotan erakusten dira gehienez. Sinkronizazio gutxiago pantaila nagusira itzultzean. Zorren oroigarriek zure Cospend kidea automatikoki aukeratzen dute, eta jada ez dute beste inor aurrez hautatzen. GET_ACCOUNTS baimena kendu da.
+• Gastuen deskribapenak hiru lerrotan erakusten dira gehienez.
+• Sinkronizazio gutxiago pantaila nagusira itzultzean.
+• Zorren oroigarriek zure Cospend kidea automatikoki aukeratzen dute, eta jada ez dute beste inor aurrez hautatzen.
+• GET_ACCOUNTS baimena kendu da.

@@ -14,6 +14,7 @@ import net.eneiluj.moneybuster.util.SupportUtil;
 public class AboutFragmentCreditsTab extends ThemedFragment {
 
     TextView aboutVersion;
+    TextView aboutChangelog;
     TextView aboutMaintainer;
     TextView aboutTranslators;
 
@@ -21,11 +22,13 @@ public class AboutFragmentCreditsTab extends ThemedFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_about_credits_tab, container, false);
         aboutVersion = v.findViewById(R.id.about_version);
+        aboutChangelog = v.findViewById(R.id.about_changelog);
         aboutMaintainer = v.findViewById(R.id.about_maintainer);
         aboutTranslators = v.findViewById(R.id.about_translators);
 
         String versionName = SupportUtil.getAppVersionName(requireContext());
         SupportUtil.setHtml(aboutVersion, R.string.about_version, "v" + versionName);
+        SupportUtil.setHtml(aboutChangelog, R.string.about_changelog, getString(R.string.changelog_url));
         SupportUtil.setHtml(aboutMaintainer, R.string.about_maintainer);
         SupportUtil.setHtml(aboutTranslators, R.string.about_translators, getString(R.string.url_translations));
         return v;
@@ -35,5 +38,6 @@ public class AboutFragmentCreditsTab extends ThemedFragment {
     public void applyTheme(int color) {
         final var utils = ThemeUtils.of(color, requireContext());
         utils.platform.colorTextViewLinks(aboutTranslators);
+        utils.platform.colorTextViewLinks(aboutChangelog);
     }
 }
