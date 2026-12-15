@@ -1,0 +1,1 @@
+Las descripciones de los gastos ocupan hasta tres líneas. Menos sincronizaciones al volver a la pantalla principal. Los recordatorios de deudas eligen tu miembro de Cospend automáticamente y ya no preseleccionan a otra persona. Eliminado el permiso GET_ACCOUNTS.
